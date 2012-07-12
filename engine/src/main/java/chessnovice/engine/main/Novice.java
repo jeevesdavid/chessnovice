@@ -15,6 +15,14 @@ public class Novice
     {
     	logger.info("main - Loading novice!!");
         System.out.println( "Loading novice!!" );
+        GUIThread guiThread = new GUIThread();
+        guiThread.start();
+        try {
+			//guiThread.join();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+        
     }
     
     
