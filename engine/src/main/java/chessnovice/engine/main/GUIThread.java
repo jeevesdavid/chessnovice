@@ -19,17 +19,18 @@ public class GUIThread extends Thread  {
         	
         	try {
 				String command = br.readLine();
-				WinboardCommand winboardCommand = new WinboardCommand(command);
+				CECPCommand cecpCommand = new CECPCommand(command);
 				
 				logger.info("command received: "+command);
-				switch(winboardCommand.commandType) {
+				logger.info("command type received: "+cecpCommand.getCommandType());
+				switch(cecpCommand.getCommandType()) {
 				
 					case QUIT:
 						quit = true;
 						break;
-					case PROTOVER:
-						sendToGUI(WinboardEngineCommand.getFeaturesCommand());
 					default:
+						WorkerThread workerThread = new WorkerThread(cecpCommand);
+						workerThread.start();
 						break;
 				}
 				
