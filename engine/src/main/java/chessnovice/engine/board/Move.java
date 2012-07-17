@@ -1,0 +1,61 @@
+package chessnovice.engine.board;
+
+public class Move {
+	
+	int fromRank;
+	int fromCol;
+	
+	int toRank;
+	int toCol;
+	
+	Piece capturedPiece = null;
+	
+	private static int intOfA = (int)'a';
+	
+	Move(String move)
+	{
+		
+		fromCol=charToCol(move.charAt(0));
+		toCol=charToCol(move.charAt(2));
+		fromRank = charToRank(move.charAt(1)+"");
+		toRank = charToRank(move.charAt(3)+"");
+		
+	}
+	
+	
+	
+	public void setCapturedPiece(Piece capturedPiece) {
+		this.capturedPiece = capturedPiece;
+	}
+	
+	public Piece getCapturedPiece() {
+		return capturedPiece;
+	}
+	
+	private int charToRank(String rankChar){
+		return (Integer.parseInt(rankChar)-1);
+	}
+	
+	private static int charToCol(char colChar)
+	{
+		return (int)(colChar)-intOfA;
+	}
+	
+	@Override
+	public String toString() {
+		return "("+fromRank+","+fromCol+")==>("+toRank+","+toCol+")";
+	}
+	
+	public static void main(String[] args) {
+		
+		Move move = new Move("e2e4");
+		System.out.println(move.toString());
+		move = new Move("a2h8");
+		System.out.println(move.toString());		
+	}
+	
+
+	
+
+}
+

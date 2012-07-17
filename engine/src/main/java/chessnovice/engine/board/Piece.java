@@ -3,19 +3,19 @@ package chessnovice.engine.board;
 public enum Piece {
 	
 	
-	WHITE_PAWN(PieceType.PAWN,true),
-	WHITE_KNIGHT(PieceType.KNIGHT,true),
-	WHITE_BISHOP(PieceType.BISHOP,true),
-	WHITE_ROOK(PieceType.ROOK,true),
-	WHITE_QUEEN(PieceType.QUEEN,true),
-	WHITE_KING(PieceType.KING,true),
+	W_PN(PieceType.PN,true),
+	W_KT(PieceType.KT,true),
+	W_BP(PieceType.BP,true),
+	W_RK(PieceType.RK,true),
+	W_QN(PieceType.QN,true),
+	W_KG(PieceType.KG,true),
 	
-	BLACK_PAWN(PieceType.PAWN,true),
-	BLACK_KNIGHT(PieceType.KNIGHT,true),
-	BLACK_BISHOP(PieceType.BISHOP,true),
-	BLACK_ROOK(PieceType.ROOK,true),
-	BLACK_QUEEN(PieceType.QUEEN,true),
-	BLACK_KING(PieceType.KING,true);	
+	B_PN(PieceType.PN,false),
+	B_KT(PieceType.KT,false),
+	B_BP(PieceType.BP,true),
+	B_RK(PieceType.RK,false),
+	B_QN(PieceType.QN,false),
+	B_KG(PieceType.KG,false);	
 	
 	private PieceType pieceType;
 	private boolean white;

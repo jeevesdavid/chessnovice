@@ -2,7 +2,7 @@ package chessnovice.engine.board;
 
 public enum PieceType {
 	
-	PAWN(1),KNIGHT(3),BISHOP(3),ROOK(5),QUEEN(9),KING(1000);
+	PN(1),KT(3),BP(3),RK(5),QN(9),KG(1000);
 	
 	private int pieceValue;
 	
