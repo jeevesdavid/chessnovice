@@ -28,7 +28,7 @@ public enum Piece {
 		
 	}
 	
-	private boolean isWhite() {
+	public boolean isWhite() {
 		return white;
 	}
 

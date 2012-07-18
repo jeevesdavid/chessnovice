@@ -7,7 +7,9 @@ import java.util.List;
 public class Board {
 	
 	private boolean whiteMove = true;
-	List<Move> moveHistory = new ArrayList<>();
+	private List<Move> moveHistory = new ArrayList<>();
+	private List<Piece> whitePieces;
+	private List<Piece> blackPieces;
 	int historyIndex=-1;
 	
 	
@@ -46,7 +48,28 @@ public class Board {
 	
 	Board(){
 		
-		board = Arrays.copyOf(initPosition, initPosition.length);
+		
+		newGame();
+		
+	}
+	
+	public void newGame()
+	{
+		board = new Piece[8][8];
+		CopyWork  copyWork = new CopyWork(board);
+		arrayVisitor(initPosition, copyWork);
+		
+		whitePieces = new ArrayList<>();
+		blackPieces = new ArrayList<>();
+		
+		for(Piece piece: Piece.values()){
+			if(piece.isWhite()){
+				whitePieces.add(piece);
+			}
+			else{
+				blackPieces.add(piece);
+			}
+		}
 		
 	}
 	
@@ -90,7 +113,18 @@ public class Board {
 		board[move.toRank][move.toCol]=move.getCapturedPiece();
 		whiteMove=!whiteMove;
 		
-	}	
+	}
+	
+	public List<Move> getValidMoves()
+	{
+		
+		return new ArrayList<>();
+		
+	}
+	
+	public Piece[][] getBoard() {
+		return board;
+	}
 	
 	
 /////////////////////////////////////////////////////////////////////////
@@ -98,24 +132,43 @@ public class Board {
 //////////////////////////////////////////////////////////////////////
 	
 	
-	class Square{
-		
-		private int rank;
-		private int col;
-		Square(int rank,int col){
-			this.rank=rank;
-			this.col=col;
-			
+	private void arrayVisitor(Piece[][] array, ArrayWork arrayWork)
+	{
+		for(int rank=0;rank<array.length;rank++){
+			for(int col=0;col<array[0].length;col++){
+				arrayWork.work(array[rank][col], rank, col);
+			}
 		}
-		
-		public int getRank() {
-			return rank;
-		}
-		
-		public int getCol() {
-			return col;
-		}
+
 	}
+	
+	
+	public interface ArrayWork{
+		
+		Piece[][] getArray();
+		void work(Piece fromPiece, int rank,int col);
+	}
+	
+	public class CopyWork implements ArrayWork{
+		
+		private Piece[][] pieceArray;
+		
+		CopyWork(Piece[][] pieceArray){
+			this.pieceArray=pieceArray;
+		}
+
+		@Override
+		public Piece[][] getArray() {
+			return pieceArray;
+		}
+
+		@Override
+		public void work(Piece fromPiece, int rank, int col) {
+			pieceArray[rank][col]=fromPiece;
+		}
+		
+	}
+	
 	
 	public static void main(String[] args) {
 		Board b = new Board();
