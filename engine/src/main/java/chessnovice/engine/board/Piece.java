@@ -12,7 +12,7 @@ public enum Piece {
 	
 	B_PN(PieceType.PN,false),
 	B_KT(PieceType.KT,false),
-	B_BP(PieceType.BP,true),
+	B_BP(PieceType.BP,false),
 	B_RK(PieceType.RK,false),
 	B_QN(PieceType.QN,false),
 	B_KG(PieceType.KG,false);	

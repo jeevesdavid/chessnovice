@@ -8,7 +8,10 @@ public class Move {
 	int toRank;
 	int toCol;
 	
-	Piece capturedPiece = null;
+	private Piece capturedPiece = null;
+	
+	private boolean loosesLongCastling;
+	private boolean loosesShortCastling;
 	
 	private static int intOfA = (int)'a';
 	
@@ -30,6 +33,22 @@ public class Move {
 	
 	public Piece getCapturedPiece() {
 		return capturedPiece;
+	}
+	
+	public boolean isLoosesLongCastling() {
+		return loosesLongCastling;
+	}
+	
+	public boolean isLoosesShortCastling() {
+		return loosesShortCastling;
+	}
+	
+	public void setLoosesLongCastling(boolean loosesLongCastling) {
+		this.loosesLongCastling = loosesLongCastling;
+	}
+	
+	public void setLoosesShortCastling(boolean loosesShortCastling) {
+		this.loosesShortCastling = loosesShortCastling;
 	}
 	
 	private int charToRank(String rankChar){

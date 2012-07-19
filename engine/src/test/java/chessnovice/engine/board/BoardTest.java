@@ -1,5 +1,8 @@
 package chessnovice.engine.board;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -68,5 +71,55 @@ public class BoardTest
 			}
 		}
 
+    }
+    
+    
+    
+    public void testCapturedPieceList()
+    {
+    	
+    	Board.initializeStatic();
+		Board b = new Board();
+		List<Move> moveList = new ArrayList<>();
+		Move move = new Move("e2e4");
+		b.move(move);
+		
+		move = new Move("d7d5");
+		b.move(move);
+	
+		move = new Move("e4d5");
+		b.move(move);
+				
+		move = new Move("g8f6");
+		b.move(move);
+				
+		move = new Move("d5d6");
+		b.move(move);
+		
+		move = new Move("c7d6");
+		b.move(move);		
+		
+		System.out.println(b.toString()+System.lineSeparator());
+		
+		System.out.println("White Pieces "+b.getWhitePieces());
+		System.out.println("Black Pieces "+b.getBlackPieces());
+
+		assertEquals(15,b.getWhitePieces().size());
+		
+		assertEquals(15,b.getBlackPieces().size());		
+		
+		for(Move m: new ArrayList<Move>(b.getMoveHistory())){
+			b.undoMove();
+		}
+		
+		assertEquals(16,b.getWhitePieces().size());
+		assertEquals(16,b.getBlackPieces().size());
+		System.out.println("White Pieces "+b.getWhitePieces());
+		System.out.println("Black Pieces "+b.getBlackPieces());		
+		
+				
+			
+		
+    	
     }
 }

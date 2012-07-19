@@ -10,7 +10,14 @@ public class Board {
 	private List<Move> moveHistory = new ArrayList<>();
 	private List<Piece> whitePieces;
 	private List<Piece> blackPieces;
-	int historyIndex=-1;
+	private int historyIndex=-1;
+	private boolean whiteLongCastle = true;
+	private boolean whiteShortCastle = true;
+	private boolean blackLongCastle = true;
+	private boolean blackShortCastle = true;
+	
+	
+	
 	
 	
 	public static final Piece[][] initPosition = new Piece[8][8];
@@ -57,19 +64,17 @@ public class Board {
 	{
 		board = new Piece[8][8];
 		CopyWork  copyWork = new CopyWork(board);
-		arrayVisitor(initPosition, copyWork);
+		visitArray(initPosition, copyWork);
 		
 		whitePieces = new ArrayList<>();
 		blackPieces = new ArrayList<>();
 		
-		for(Piece piece: Piece.values()){
-			if(piece.isWhite()){
-				whitePieces.add(piece);
-			}
-			else{
-				blackPieces.add(piece);
-			}
-		}
+		PieceListWork pieceListWork = new PieceListWork();
+		
+		visitArray(initPosition, pieceListWork);
+		whitePieces = pieceListWork.getWhitePieces();
+		blackPieces = pieceListWork.getBlackPieces();		
+		
 		
 	}
 	
@@ -96,22 +101,110 @@ public class Board {
 	
 	
 	public void  move(Move move){
-		move.setCapturedPiece(board[move.toRank][move.toCol]);
+		Piece capturedPiece = board[move.toRank][move.toCol];
+		move.setCapturedPiece(capturedPiece);
 		board[move.toRank][move.toCol] = board[move.fromRank][move.fromCol];
 		board[move.fromRank][move.fromCol]=null;
 		moveHistory.add(move);
 		historyIndex++;
+		if(capturedPiece!=null){
+			if(capturedPiece.isWhite()){
+				whitePieces.remove(capturedPiece);
+			}
+			else{
+				blackPieces.remove(capturedPiece);
+			}
+		}
+		
+		//white castling
+		if(whiteMove && whiteLongCastle){
+		
+			if(move.fromCol == 0 && move.fromRank == 0){
+				whiteLongCastle = false;
+				move.setLoosesLongCastling(true);
+			}
+			if(move.fromCol == 4 && move.fromRank == 0){
+				whiteLongCastle = false;
+				move.setLoosesLongCastling(true);
+			}			
+		}
+		
+		if(whiteMove && whiteShortCastle){
+			
+			if(move.fromCol == 7 && move.fromRank == 0){
+				whiteShortCastle = false;
+				move.setLoosesShortCastling(true);
+			}
+			if(move.fromCol == 4 && move.fromRank == 0){
+				whiteShortCastle = false;
+				move.setLoosesShortCastling(true);
+			}			
+		}		
+		//black castling
+		if(!whiteMove && blackLongCastle){
+			
+			if(move.fromCol == 0 && move.fromRank == 7){
+				blackLongCastle = false;
+				move.setLoosesLongCastling(true);
+			}
+			if(move.fromCol == 4 && move.fromRank == 7){
+				blackLongCastle = false;
+				move.setLoosesLongCastling(true);
+			}			
+		}
+		
+		if(!whiteMove && blackShortCastle){
+			
+			if(move.fromCol == 7 && move.fromRank == 7){
+				blackShortCastle = false;
+				move.setLoosesShortCastling(true);
+			}
+			if(move.fromCol == 4 && move.fromRank == 7){
+				blackShortCastle = false;
+				move.setLoosesShortCastling(true);
+			}			
+		}		
+		// end castling code
+		
+		
+		
 		whiteMove=!whiteMove;
 	}
 	
 	public void  undoMove(){
+		whiteMove=!whiteMove;
 		
 		Move move = moveHistory.get(historyIndex);
 		moveHistory.remove(historyIndex);
 		historyIndex--;
-		board[move.fromRank][move.fromCol] = board[move.toRank][move.toCol]; 
+		board[move.fromRank][move.fromCol] = board[move.toRank][move.toCol];
+		Piece capturedPiece = move.getCapturedPiece();
 		board[move.toRank][move.toCol]=move.getCapturedPiece();
-		whiteMove=!whiteMove;
+		if(capturedPiece!=null){
+			if(capturedPiece.isWhite()){
+				whitePieces.add(capturedPiece);
+			}
+			else{
+				blackPieces.add(capturedPiece);
+			}			
+		}
+		//castling code
+		if(move.isLoosesLongCastling()){
+			if(whiteMove){
+				whiteLongCastle = true;
+			}
+			else{
+				blackLongCastle = true;
+			}
+		}
+		if(move.isLoosesShortCastling()){
+			if(whiteMove){
+				whiteLongCastle = true;
+			}
+			else{
+				blackLongCastle = true;
+			}			
+		}
 		
 	}
 	
@@ -122,9 +215,31 @@ public class Board {
 		
 	}
 	
+	public List<Move> getMoveHistory() {
+		return moveHistory;
+	}
+	
 	public Piece[][] getBoard() {
 		return board;
 	}
+	
+	public List<Piece> getWhitePieces() {
+		return whitePieces;
+	}
+	
+	public List<Piece> getBlackPieces() {
+		return blackPieces;
+	}
+	
+	public boolean canWhiteCastle()
+	{
+		return whiteLongCastle | whiteShortCastle;
+	}
+	
+	public boolean canBlackCastle()
+	{
+		return blackLongCastle | blackShortCastle;
+	}	
 	
 	
 /////////////////////////////////////////////////////////////////////////
@@ -132,7 +247,7 @@ public class Board {
 //////////////////////////////////////////////////////////////////////
 	
 	
-	private void arrayVisitor(Piece[][] array, ArrayWork arrayWork)
+	private void visitArray(Piece[][] array, ArrayWork arrayWork)
 	{
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
@@ -145,7 +260,6 @@ public class Board {
 	
 	public interface ArrayWork{
 		
-		Piece[][] getArray();
 		void work(Piece fromPiece, int rank,int col);
 	}
 	
@@ -157,14 +271,41 @@ public class Board {
 			this.pieceArray=pieceArray;
 		}
 
-		@Override
-		public Piece[][] getArray() {
-			return pieceArray;
-		}
 
 		@Override
 		public void work(Piece fromPiece, int rank, int col) {
 			pieceArray[rank][col]=fromPiece;
+		}
+		
+	}
+	
+	public class PieceListWork implements ArrayWork{
+		
+		private List<Piece> whitePieces = new ArrayList<>();
+		private List<Piece> blackPieces =  new ArrayList<>();
+		
+		PieceListWork(){
+		}
+
+
+		@Override
+		public void work(Piece fromPiece, int rank, int col) {
+			if(fromPiece!=null){
+				if(fromPiece.isWhite()){
+					whitePieces.add(fromPiece);
+				}
+				else{
+					blackPieces.add(fromPiece);
+				}
+			}
+		}
+		
+		public List<Piece> getWhitePieces() {
+			return whitePieces;
+		}
+		
+		public List<Piece> getBlackPieces() {
+			return blackPieces;
 		}
 		
 	}
