@@ -4,7 +4,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class Board {
+	
+	private static Logger log = LoggerFactory.getLogger(Board.class);
 	
 	private boolean whiteMove = true;
 	private List<Move> moveHistory = new ArrayList<>();
@@ -15,6 +20,7 @@ public class Board {
 	private boolean whiteShortCastle = true;
 	private boolean blackLongCastle = true;
 	private boolean blackShortCastle = true;
+	private boolean enpassant = false;
 	
 	
 	
@@ -107,6 +113,8 @@ public class Board {
 		int toCol = move.getToCol();
 		int fromCol = move.getFromCol();
 		
+		log.debug("move()- WHITE? "+whiteMove+": "+move.toString());
+		
 		Piece capturedPiece = board[toRank][toCol];
 		Piece movingPiece = board[fromRank][fromCol];
 		move.setCapturedPiece(capturedPiece);
@@ -120,6 +128,13 @@ public class Board {
 			}
 			else{
 				blackPieces.remove(capturedPiece);
+			}
+		}
+		
+		//check for enpassant
+		if(movingPiece.equals(Piece.W_PN)){
+			if((fromRank - toRank)==2){
+				
 			}
 		}
 		
@@ -140,13 +155,13 @@ public class Board {
 		if(fromRank == 7 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.B_KG) ){
 			move.setShortCastling(true);
 			board[7][7] = null;
-			board[7][5] = Piece.W_RK;
+			board[7][5] = Piece.B_RK;
 		}
 		
 		if(fromRank == 7 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.B_KG) ){
 			move.setLongCastling(true);
 			board[7][0] = null;
-			board[7][3] = Piece.W_RK;
+			board[7][3] = Piece.B_RK;
 		}		
 		
 		//short castle
@@ -155,7 +170,6 @@ public class Board {
 		
 		//white castling status
 		if(whiteMove && whiteLongCastle){
-		
 			if(fromCol == 0 && fromRank == 0){
 				whiteLongCastle = false;
 				move.setLoosesLongCastling(true);
@@ -232,6 +246,30 @@ public class Board {
 				blackPieces.add(capturedPiece);
 			}			
 		}
+		
+		//If it was a castle move the rook back to base.
+		if(move.isShortCastling()){
+			if(whiteMove){
+				board[0][7] = Piece.W_RK;
+				board[0][5] = null;				
+				
+			}
+			else{
+				board[7][7] = Piece.B_RK;
+				board[7][5] = null;						
+				
+			}
+		}
+		if(move.isLongCastling()){
+			if(whiteMove){
+				board[0][0] = Piece.W_RK;
+				board[0][3] = null;				
+			}
+			else{
+				board[7][0] = Piece.B_RK;
+				board[7][3] = null;						
+			}
+		}
 		//castling code
 		if(move.isLoosesLongCastling()){
 			if(whiteMove){
@@ -243,10 +281,10 @@ public class Board {
 		}
 		if(move.isLoosesShortCastling()){
 			if(whiteMove){
-				whiteLongCastle = true;
+				whiteShortCastle = true;
 			}
 			else{
-				blackLongCastle = true;
+				blackShortCastle = true;
 			}			
 		}
 		
@@ -284,6 +322,22 @@ public class Board {
 	{
 		return blackLongCastle | blackShortCastle;
 	}	
+	
+	public boolean isWhiteLongCastle() {
+		return whiteLongCastle;
+	}
+	
+	public boolean isWhiteShortCastle() {
+		return whiteShortCastle;
+	}
+	
+	public boolean isBlackLongCastle() {
+		return blackLongCastle;
+	}
+	
+	public boolean isBlackShortCastle() {
+		return blackShortCastle;
+	}
 	
 	
 /////////////////////////////////////////////////////////////////////////

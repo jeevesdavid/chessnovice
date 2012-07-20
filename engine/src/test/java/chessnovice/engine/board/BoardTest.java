@@ -120,14 +120,92 @@ public class BoardTest
     }
     
     
-    public void testCastlingRules(){
+    public void testShortCastle(){
     	
     	Board.initializeStatic();
 		Board b = new Board();
 		List<Move> moveList = new ArrayList<>();
-		//moveList.add(new Move())
-    	
+		moveList.add(new Move("e2e4"));
+		moveList.add(new Move("e7e5"));
+		moveList.add(new Move("g1f3"));
+		moveList.add(new Move("g8f6"));
+		moveList.add(new Move("f1c4"));
+		moveList.add(new Move("f8c5"));
+		moveList.add(new Move("e1g1"));
+		moveList.add(new Move("e8g8"));
+		for(Move m: moveList){
+			b.move(m);
+		}
+		System.out.println(b.toString()+System.lineSeparator());
+		assertEquals(Piece.W_RK,b.getBoard()[0][5]);
+		assertEquals(Piece.B_RK,b.getBoard()[7][5]);
+		assertEquals(false, b.canWhiteCastle());
+		assertEquals(false, b.canBlackCastle());
+		assertEquals(false, b.isWhiteLongCastle());
+		assertEquals(false, b.isBlackLongCastle());
+		assertEquals(false, b.isWhiteShortCastle());
+		assertEquals(false, b.isBlackShortCastle());
+		
+		for(Move m: moveList){
+			b.undoMove();
+		}
+		System.out.println(b.toString()+System.lineSeparator());
+		assertEquals(true, b.canWhiteCastle());
+		assertEquals(true, b.canBlackCastle());
+		assertEquals(true, b.isWhiteLongCastle());
+		assertEquals(true, b.isBlackLongCastle());
+		assertEquals(true, b.isWhiteShortCastle());
+		assertEquals(true, b.isBlackShortCastle());
+		assertEquals(Piece.W_RK,b.getBoard()[0][7]);
+		assertEquals(Piece.B_RK,b.getBoard()[7][7]);		
     	
     }
+    
+    public void testLongCastle(){
+    	
+    	Board.initializeStatic();
+		Board b = new Board();
+		List<Move> moveList = new ArrayList<>();
+		moveList.add(new Move("d2d4"));
+		moveList.add(new Move("d7d5"));
+		moveList.add(new Move("b1c3"));
+		moveList.add(new Move("b8c6"));
+		moveList.add(new Move("c1f4"));
+		moveList.add(new Move("c8f5"));
+		moveList.add(new Move("d1d3"));
+		moveList.add(new Move("d8d6"));
+		moveList.add(new Move("e1c1"));
+		moveList.add(new Move("e8c8"));
+		
+		for(Move m: moveList){
+			b.move(m);
+		}
+		System.out.println(b.toString()+System.lineSeparator());
+		assertEquals(Piece.W_RK,b.getBoard()[0][3]);
+		assertEquals(Piece.B_RK,b.getBoard()[7][3]);
+		assertEquals(false, b.canWhiteCastle());
+		assertEquals(false, b.canBlackCastle());
+		assertEquals(false, b.isWhiteLongCastle());
+		assertEquals(false, b.isBlackLongCastle());
+		assertEquals(false, b.isWhiteShortCastle());
+		assertEquals(false, b.isBlackShortCastle());
+		
+		for(Move m: moveList){
+			b.undoMove();
+		}
+		System.out.println(b.toString()+System.lineSeparator());
+		assertEquals(true, b.canWhiteCastle());
+		assertEquals(true, b.canBlackCastle());
+		assertEquals(true, b.isWhiteLongCastle());
+		assertEquals(true, b.isBlackLongCastle());
+		assertEquals(true, b.isWhiteShortCastle());
+		assertEquals(true, b.isBlackShortCastle());
+		assertEquals(Piece.W_RK,b.getBoard()[0][0]);
+		assertEquals(Piece.B_RK,b.getBoard()[7][0]);		
+		
+   	
+    	
+    }
+    
     
 }

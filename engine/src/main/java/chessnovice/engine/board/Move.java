@@ -8,6 +8,7 @@ public class Move {
 	int toRank;
 	int toCol;
 	
+	private String move = "";
 	private Piece capturedPiece = null;
 	
 	private boolean loosesLongCastling;
@@ -19,7 +20,7 @@ public class Move {
 	
 	Move(String move)
 	{
-		
+		this.move=move;
 		fromCol=charToCol(move.charAt(0));
 		toCol=charToCol(move.charAt(2));
 		fromRank = charToRank(move.charAt(1)+"");
@@ -99,7 +100,7 @@ public class Move {
 	
 	@Override
 	public String toString() {
-		return "("+fromRank+","+fromCol+")==>("+toRank+","+toCol+")";
+		return move + "("+fromRank+","+fromCol+")==>("+toRank+","+toCol+")";
 	}
 	
 	public static void main(String[] args) {
@@ -107,6 +108,8 @@ public class Move {
 		Move move = new Move("e2e4");
 		System.out.println(move.toString());
 		move = new Move("a2h8");
+		System.out.println(move.toString());		
+		move = new Move("e1g1");
 		System.out.println(move.toString());		
 	}
 	
