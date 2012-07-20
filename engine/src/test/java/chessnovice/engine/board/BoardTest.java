@@ -116,10 +116,18 @@ public class BoardTest
 		assertEquals(16,b.getBlackPieces().size());
 		System.out.println("White Pieces "+b.getWhitePieces());
 		System.out.println("Black Pieces "+b.getBlackPieces());		
-		
-				
-			
-		
     	
     }
+    
+    
+    public void testCastlingRules(){
+    	
+    	Board.initializeStatic();
+		Board b = new Board();
+		List<Move> moveList = new ArrayList<>();
+		//moveList.add(new Move())
+    	
+    	
+    }
+    
 }

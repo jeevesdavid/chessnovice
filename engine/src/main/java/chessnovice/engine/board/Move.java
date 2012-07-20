@@ -12,6 +12,8 @@ public class Move {
 	
 	private boolean loosesLongCastling;
 	private boolean loosesShortCastling;
+	private boolean shortCastling = false;
+	private boolean longCastling = false;
 	
 	private static int intOfA = (int)'a';
 	
@@ -50,6 +52,41 @@ public class Move {
 	public void setLoosesShortCastling(boolean loosesShortCastling) {
 		this.loosesShortCastling = loosesShortCastling;
 	}
+	
+	public boolean isLongCastling() {
+		return longCastling;
+	}
+	
+	public boolean isShortCastling() {
+		return shortCastling;
+	}
+	
+	public void setLongCastling(boolean longCastling) {
+		this.longCastling = longCastling;
+	}
+	
+	public void setShortCastling(boolean shortCastling) {
+		this.shortCastling = shortCastling;
+	}
+	
+	public int getFromCol() {
+		return fromCol;
+	}
+	
+	public int getToCol() {
+		return toCol;
+	}
+	
+	public int getFromRank() {
+		return fromRank;
+	}
+	
+	public int getToRank() {
+		return toRank;
+	}
+	
+	
+
 	
 	private int charToRank(String rankChar){
 		return (Integer.parseInt(rankChar)-1);

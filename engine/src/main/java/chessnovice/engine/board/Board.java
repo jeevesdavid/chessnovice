@@ -101,10 +101,17 @@ public class Board {
 	
 	
 	public void  move(Move move){
-		Piece capturedPiece = board[move.toRank][move.toCol];
+		
+		int toRank = move.getToRank();
+		int fromRank = move.getFromRank();
+		int toCol = move.getToCol();
+		int fromCol = move.getFromCol();
+		
+		Piece capturedPiece = board[toRank][toCol];
+		Piece movingPiece = board[fromRank][fromCol];
 		move.setCapturedPiece(capturedPiece);
-		board[move.toRank][move.toCol] = board[move.fromRank][move.fromCol];
-		board[move.fromRank][move.fromCol]=null;
+		board[toRank][toCol] = board[fromRank][fromCol];
+		board[fromRank][fromCol]=null;
 		moveHistory.add(move);
 		historyIndex++;
 		if(capturedPiece!=null){
@@ -116,14 +123,44 @@ public class Board {
 			}
 		}
 		
-		//white castling
+		//check if move is  a castle and move the rook.
+		
+		if(fromRank == 0 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.W_KG) ){
+			move.setShortCastling(true);
+			board[0][7] = null;
+			board[0][5] = Piece.W_RK;
+		}
+		
+		if(fromRank == 0 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.W_KG) ){
+			move.setLongCastling(true);
+			board[0][0] = null;
+			board[0][3] = Piece.W_RK;
+		}		
+		
+		if(fromRank == 7 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.B_KG) ){
+			move.setShortCastling(true);
+			board[7][7] = null;
+			board[7][5] = Piece.W_RK;
+		}
+		
+		if(fromRank == 7 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.B_KG) ){
+			move.setLongCastling(true);
+			board[7][0] = null;
+			board[7][3] = Piece.W_RK;
+		}		
+		
+		//short castle
+		
+		
+		
+		//white castling status
 		if(whiteMove && whiteLongCastle){
 		
-			if(move.fromCol == 0 && move.fromRank == 0){
+			if(fromCol == 0 && fromRank == 0){
 				whiteLongCastle = false;
 				move.setLoosesLongCastling(true);
 			}
-			if(move.fromCol == 4 && move.fromRank == 0){
+			if(fromCol == 4 && fromRank == 0){
 				whiteLongCastle = false;
 				move.setLoosesLongCastling(true);
 			}			
@@ -131,23 +168,23 @@ public class Board {
 		
 		if(whiteMove && whiteShortCastle){
 			
-			if(move.fromCol == 7 && move.fromRank == 0){
+			if(fromCol == 7 && fromRank == 0){
 				whiteShortCastle = false;
 				move.setLoosesShortCastling(true);
 			}
-			if(move.fromCol == 4 && move.fromRank == 0){
+			if(fromCol == 4 && fromRank == 0){
 				whiteShortCastle = false;
 				move.setLoosesShortCastling(true);
 			}			
 		}		
-		//black castling
+		//black castling status
 		if(!whiteMove && blackLongCastle){
 			
-			if(move.fromCol == 0 && move.fromRank == 7){
+			if(fromCol == 0 && fromRank == 7){
 				blackLongCastle = false;
 				move.setLoosesLongCastling(true);
 			}
-			if(move.fromCol == 4 && move.fromRank == 7){
+			if(fromCol == 4 && fromRank == 7){
 				blackLongCastle = false;
 				move.setLoosesLongCastling(true);
 			}			
@@ -155,11 +192,11 @@ public class Board {
 		
 		if(!whiteMove && blackShortCastle){
 			
-			if(move.fromCol == 7 && move.fromRank == 7){
+			if(fromCol == 7 && fromRank == 7){
 				blackShortCastle = false;
 				move.setLoosesShortCastling(true);
 			}
-			if(move.fromCol == 4 && move.fromRank == 7){
+			if(fromCol == 4 && fromRank == 7){
 				blackShortCastle = false;
 				move.setLoosesShortCastling(true);
 			}			
@@ -172,14 +209,21 @@ public class Board {
 	}
 	
 	public void  undoMove(){
-		whiteMove=!whiteMove;
 		
 		Move move = moveHistory.get(historyIndex);
+		int toRank = move.getToRank();
+		int fromRank = move.getFromRank();
+		int toCol = move.getToCol();
+		int fromCol = move.getFromCol();
+		
+		whiteMove=!whiteMove;
+		
+		
 		moveHistory.remove(historyIndex);
 		historyIndex--;
-		board[move.fromRank][move.fromCol] = board[move.toRank][move.toCol];
+		board[fromRank][fromCol] = board[toRank][toCol];
 		Piece capturedPiece = move.getCapturedPiece();
-		board[move.toRank][move.toCol]=move.getCapturedPiece();
+		board[toRank][toCol]=move.getCapturedPiece();
 		if(capturedPiece!=null){
 			if(capturedPiece.isWhite()){
 				whitePieces.add(capturedPiece);
