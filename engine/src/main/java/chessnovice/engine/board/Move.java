@@ -15,6 +15,7 @@ public class Move {
 	private boolean loosesShortCastling;
 	private boolean shortCastling = false;
 	private boolean longCastling = false;
+	private boolean enpassantCapture = false;
 	
 	private static int intOfA = (int)'a';
 	
@@ -84,6 +85,14 @@ public class Move {
 	
 	public int getToRank() {
 		return toRank;
+	}
+	
+	public boolean isEnpassantCapture() {
+		return enpassantCapture;
+	}
+	
+	public void setEnpassantCapture(boolean enpassantCapture) {
+		this.enpassantCapture = enpassantCapture;
 	}
 	
 	

@@ -21,6 +21,7 @@ public class Board {
 	private boolean blackLongCastle = true;
 	private boolean blackShortCastle = true;
 	private boolean enpassant = false;
+	private Move enpassantTrigger = null;
 	
 	
 	
@@ -117,6 +118,19 @@ public class Board {
 		
 		Piece capturedPiece = board[toRank][toCol];
 		Piece movingPiece = board[fromRank][fromCol];
+		
+		
+		//check if move is enpassant and remove the pawn
+		if(movingPiece.getPieceType().equals(PieceType.PN) && fromCol!=toCol && capturedPiece==null){
+			if(whiteMove){
+				capturedPiece = board[toRank-1][toCol];
+			}
+			else{
+				capturedPiece = board[toRank+1][toCol];
+			}
+			move.setEnpassantCapture(true);
+		}
+		
 		move.setCapturedPiece(capturedPiece);
 		board[toRank][toCol] = board[fromRank][fromCol];
 		board[fromRank][fromCol]=null;
@@ -131,13 +145,7 @@ public class Board {
 			}
 		}
 		
-		//check for enpassant
-		if(movingPiece.equals(Piece.W_PN)){
-			if((fromRank - toRank)==2){
-				
-			}
-		}
-		
+	
 		//check if move is  a castle and move the rook.
 		
 		if(fromRank == 0 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.W_KG) ){
@@ -164,7 +172,7 @@ public class Board {
 			board[7][3] = Piece.B_RK;
 		}		
 		
-		//short castle
+
 		
 		
 		
@@ -217,10 +225,31 @@ public class Board {
 		}		
 		// end castling code
 		
-		
+		//check for enpassant possibility
+		enpassant = false;
+		if(movingPiece.equals(Piece.W_PN)){
+			if((fromRank - toRank)==2){
+/*				int attackPawnCol = toCol + 1;
+				if(attackPawnCol<=7 && Piece.B_PN.equals(board[toRank][attackPawnCol])){
+					enpassant=true;
+				}
+				attackPawnCol = toCol + 1;*/
+				enpassant = true;
+				
+			}
+		}
+		if(movingPiece.equals(Piece.B_PN)){
+			if((fromRank - toRank)==-2){
+				enpassant=true;
+			}
+		}
+		if(enpassant){
+			enpassantTrigger = move;
+		}
 		
 		whiteMove=!whiteMove;
 	}
+	
 	
 	public void  undoMove(){
 		
@@ -237,7 +266,19 @@ public class Board {
 		historyIndex--;
 		board[fromRank][fromCol] = board[toRank][toCol];
 		Piece capturedPiece = move.getCapturedPiece();
-		board[toRank][toCol]=move.getCapturedPiece();
+		if(move.isEnpassantCapture()){
+			if(whiteMove){
+				board[toRank-1][toCol]=move.getCapturedPiece();
+				
+			}else{
+				board[toRank+1][toCol]=move.getCapturedPiece();
+			}
+			board[toRank][toCol]=null;
+			
+		}
+		else{
+			board[toRank][toCol]=move.getCapturedPiece();
+		}
 		if(capturedPiece!=null){
 			if(capturedPiece.isWhite()){
 				whitePieces.add(capturedPiece);
@@ -292,6 +333,13 @@ public class Board {
 	
 	public List<Move> getValidMoves()
 	{
+		List<Piece> pieceList = null;
+		if(whiteMove){
+			pieceList = whitePieces;
+		}
+		else{
+			pieceList = blackPieces;
+		}
 		
 		return new ArrayList<>();
 		
