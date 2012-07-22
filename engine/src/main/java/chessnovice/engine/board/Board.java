@@ -20,8 +20,6 @@ public class Board {
 	private boolean whiteShortCastle = true;
 	private boolean blackLongCastle = true;
 	private boolean blackShortCastle = true;
-	private boolean enpassant = false;
-	private Move enpassantTrigger = null;
 	
 	
 	
@@ -124,9 +122,11 @@ public class Board {
 		if(movingPiece.getPieceType().equals(PieceType.PN) && fromCol!=toCol && capturedPiece==null){
 			if(whiteMove){
 				capturedPiece = board[toRank-1][toCol];
+				board[toRank-1][toCol] = null;
 			}
 			else{
 				capturedPiece = board[toRank+1][toCol];
+				board[toRank-1][toCol] = null;
 			}
 			move.setEnpassantCapture(true);
 		}
@@ -226,9 +226,9 @@ public class Board {
 		// end castling code
 		
 		//check for enpassant possibility
-		enpassant = false;
+		boolean enpassant = false;
 		if(movingPiece.equals(Piece.W_PN)){
-			if((fromRank - toRank)==2){
+			if((fromRank - toRank)==-2){
 /*				int attackPawnCol = toCol + 1;
 				if(attackPawnCol<=7 && Piece.B_PN.equals(board[toRank][attackPawnCol])){
 					enpassant=true;
@@ -239,12 +239,12 @@ public class Board {
 			}
 		}
 		if(movingPiece.equals(Piece.B_PN)){
-			if((fromRank - toRank)==-2){
+			if((fromRank - toRank)== 2){
 				enpassant=true;
 			}
 		}
 		if(enpassant){
-			enpassantTrigger = move;
+			move.setAllowsEnpassant(true);
 		}
 		
 		whiteMove=!whiteMove;
@@ -263,7 +263,6 @@ public class Board {
 		
 		
 		moveHistory.remove(historyIndex);
-		historyIndex--;
 		board[fromRank][fromCol] = board[toRank][toCol];
 		Piece capturedPiece = move.getCapturedPiece();
 		if(move.isEnpassantCapture()){
@@ -311,7 +310,8 @@ public class Board {
 				board[7][3] = null;						
 			}
 		}
-		//castling code
+		
+		//castling status code
 		if(move.isLoosesLongCastling()){
 			if(whiteMove){
 				whiteLongCastle = true;
@@ -328,6 +328,8 @@ public class Board {
 				blackShortCastle = true;
 			}			
 		}
+		
+		historyIndex--;
 		
 	}
 	

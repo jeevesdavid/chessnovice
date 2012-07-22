@@ -16,7 +16,8 @@ public class Move {
 	private boolean shortCastling = false;
 	private boolean longCastling = false;
 	private boolean enpassantCapture = false;
-	
+	private boolean allowsEnpassant = false;
+
 	private static int intOfA = (int)'a';
 	
 	Move(String move)
@@ -95,7 +96,13 @@ public class Move {
 		this.enpassantCapture = enpassantCapture;
 	}
 	
+	public boolean isAllowsEnpassant() {
+		return allowsEnpassant;
+	}
 	
+	public void setAllowsEnpassant(boolean allowsEnpassant) {
+		this.allowsEnpassant = allowsEnpassant;
+	}
 
 	
 	private int charToRank(String rankChar){

@@ -202,8 +202,41 @@ public class BoardTest
 		assertEquals(true, b.isBlackShortCastle());
 		assertEquals(Piece.W_RK,b.getBoard()[0][0]);
 		assertEquals(Piece.B_RK,b.getBoard()[7][0]);		
-		
    	
+    }
+    
+    public void testEnpassant()
+    {
+    	Board.initializeStatic();
+		Board b = new Board();
+		Move move = new Move("d2d4");
+		b.move(move);
+		assertEquals(true, move.isAllowsEnpassant());
+		assertFalse(move.isEnpassantCapture());
+		move = new Move("d7d6");
+		b.move(move);
+		assertEquals(false, move.isAllowsEnpassant());
+		
+		List<Move> moveList = new ArrayList<>();
+		moveList.add(new Move("c2c4"));
+		moveList.add(new Move("d6d5"));
+		moveList.add(new Move("c4c5"));
+		moveList.add(new Move("b7b5"));
+		for(Move m: moveList){
+			b.move(m);
+		}
+		System.out.println(b.toString()+System.lineSeparator());
+		
+		move = new Move("c5b6");
+		assertEquals(Piece.B_PN, b.getBoard()[4][1]);
+		b.move(move);
+		assertTrue(move.isEnpassantCapture());
+		assertEquals(null, b.getBoard()[4][1]);
+		System.out.println(b.toString()+System.lineSeparator());
+		
+		b.undoMove();
+		assertEquals(Piece.B_PN, b.getBoard()[4][1]);
+		System.out.println(b.toString()+System.lineSeparator());		
     	
     }
     
