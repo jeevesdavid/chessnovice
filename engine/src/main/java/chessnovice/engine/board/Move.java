@@ -10,23 +10,29 @@ public class Move {
 	
 	private String move = "";
 	private Piece capturedPiece = null;
-	
+	private PieceType promotedPieceType = null;
 	private boolean loosesLongCastling;
 	private boolean loosesShortCastling;
 	private boolean shortCastling = false;
 	private boolean longCastling = false;
 	private boolean enpassantCapture = false;
 	private boolean allowsEnpassant = false;
+	private boolean pawnPromoted = false;
 
 	private static int intOfA = (int)'a';
 	
-	Move(String move)
+	Move(String moveInp)
 	{
-		this.move=move;
+		this.move=moveInp.toLowerCase().trim();
 		fromCol=charToCol(move.charAt(0));
 		toCol=charToCol(move.charAt(2));
 		fromRank = charToRank(move.charAt(1)+"");
 		toRank = charToRank(move.charAt(3)+"");
+		if(move.length()==5){
+			pawnPromoted=true;
+			promotedPieceType = PieceType.fromChar(move.charAt(4));
+			
+		}
 		
 	}
 	
@@ -102,6 +108,11 @@ public class Move {
 	
 	public void setAllowsEnpassant(boolean allowsEnpassant) {
 		this.allowsEnpassant = allowsEnpassant;
+	}
+	
+	
+	public PieceType getPromotedPieceType() {
+		return promotedPieceType;
 	}
 
 	

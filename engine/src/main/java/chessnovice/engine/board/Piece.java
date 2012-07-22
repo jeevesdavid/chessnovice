@@ -35,5 +35,17 @@ public enum Piece {
 	public PieceType getPieceType() {
 		return pieceType;
 	}
+	
+	public static Piece getPiece(PieceType pieceType, boolean color){
+		
+		for(Piece piece: values()){
+			if(piece.pieceType.equals(pieceType) && piece.white==color){
+				return piece;
+			}
+		}
+		
+		return null;
+		
+	}
 
 }

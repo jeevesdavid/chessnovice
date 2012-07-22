@@ -117,7 +117,11 @@ public class Board {
 		Piece capturedPiece = board[toRank][toCol];
 		Piece movingPiece = board[fromRank][fromCol];
 		
-		
+		if(whiteMove && !movingPiece.isWhite()){
+			log.error("move() - Invalid move. only white should move on white's turn");
+			System.out.println("Invalid move. only white should move on white's turn");
+			return;
+		}
 		//check if move is enpassant and remove the pawn
 		if(movingPiece.getPieceType().equals(PieceType.PN) && fromCol!=toCol && capturedPiece==null){
 			if(whiteMove){
@@ -126,7 +130,7 @@ public class Board {
 			}
 			else{
 				capturedPiece = board[toRank+1][toCol];
-				board[toRank-1][toCol] = null;
+				board[toRank+1][toCol] = null;
 			}
 			move.setEnpassantCapture(true);
 		}

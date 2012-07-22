@@ -222,6 +222,7 @@ public class BoardTest
 		moveList.add(new Move("d6d5"));
 		moveList.add(new Move("c4c5"));
 		moveList.add(new Move("b7b5"));
+
 		for(Move m: moveList){
 			b.move(m);
 		}
@@ -236,7 +237,25 @@ public class BoardTest
 		
 		b.undoMove();
 		assertEquals(Piece.B_PN, b.getBoard()[4][1]);
-		System.out.println(b.toString()+System.lineSeparator());		
+		System.out.println(b.toString()+System.lineSeparator());
+		
+		List<Move> moveList2 = new ArrayList<>();
+		moveList2.add(new Move("d1d3"));
+		moveList2.add(new Move("b5b4"));
+		moveList2.add(new Move("a2a4"));
+		for(Move m: moveList2){
+			b.move(m);
+		}
+		move = new Move("b4a3");
+		b.move(move);
+		System.out.println(b.toString()+System.lineSeparator());
+		assertTrue(move.isEnpassantCapture());
+		assertEquals(null, b.getBoard()[3][0]);
+		b.undoMove();
+		assertEquals(Piece.W_PN, b.getBoard()[3][0]);
+		System.out.println(b.toString()+System.lineSeparator());
+		
+		
     	
     }
     

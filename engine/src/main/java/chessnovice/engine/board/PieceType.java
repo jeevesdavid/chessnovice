@@ -19,6 +19,20 @@ public enum PieceType {
 	public int getPieceValue() {
 		return pieceValue;
 	}
+	
+	public static PieceType fromChar(char c){
+		switch(c){
+		
+		case('n'): return PieceType.KT;
+		case('b'): return PieceType.BP;
+		case ('q'): return PieceType.QN;
+		case ('r'): return PieceType.RK;
+		case ('p'): return PieceType.PN;
+		case ('k'): return PieceType.KG;
+		default: return null;
+		
+		}
+	}
 
 	
 
