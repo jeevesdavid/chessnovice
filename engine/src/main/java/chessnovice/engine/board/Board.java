@@ -1,8 +1,8 @@
 package chessnovice.engine.board;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+import java.util.StringTokenizer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,6 +67,15 @@ public class Board {
 	
 	public void newGame()
 	{
+		
+		whiteMove = true;
+		moveHistory = new ArrayList<>();
+		historyIndex=-1;
+		whiteLongCastle = true;
+		whiteShortCastle = true;
+		blackLongCastle = true;
+		blackShortCastle = true;
+		
 		board = new Piece[8][8];
 		CopyWork  copyWork = new CopyWork(board);
 		visitArray(initPosition, copyWork);
@@ -79,6 +88,76 @@ public class Board {
 		visitArray(initPosition, pieceListWork);
 		whitePieces = pieceListWork.getWhitePieces();
 		blackPieces = pieceListWork.getBlackPieces();		
+		
+		
+	}
+	
+	public void newGame(String fenString){
+		whiteMove = true;
+		moveHistory = new ArrayList<>();
+		historyIndex=-1;
+		whiteLongCastle = false;
+		whiteShortCastle = false;
+		blackLongCastle = false;
+		blackShortCastle = false;
+		board = new Piece[8][8];
+		whitePieces = new ArrayList<>();
+		blackPieces = new ArrayList<>();		
+		
+		StringTokenizer st = new StringTokenizer(fenString);
+		String pieces = st.nextToken();
+		
+		if(st.hasMoreTokens()){
+			if(st.nextToken().equalsIgnoreCase("b")){
+				whiteMove = false;
+			}
+		}
+		if(st.hasMoreTokens()){
+			String castlingInfo = st.nextToken();
+			if(castlingInfo.contains("K")){
+				whiteShortCastle = true;
+			}
+			if(castlingInfo.contains("k")){
+				blackShortCastle = true;
+			}
+			if(castlingInfo.contains("Q")){
+				whiteLongCastle = true;
+			}
+			if(castlingInfo.contains("q")){
+				blackLongCastle = true;
+			}			
+		}
+		
+		if(st.hasMoreTokens()){
+			String enpassantInfo = st.nextToken();
+		}
+
+		int rank = 7;
+		int col=0;
+		for(int i=0;i<pieces.length();i++){
+			Character  c = fenString.charAt(i);
+			if(Character.isDigit(c)){
+				int n = Integer.parseInt(c+"");
+				col = col+n;
+			}
+			else if(c.equals('/')){
+				col=0;
+				rank--;
+			}
+			else if(Character.isLowerCase(c)){
+				Piece piece = Piece.getPiece(PieceType.fromChar(c), false);
+				board[rank][col] = piece;
+				blackPieces.add(piece);
+				col++;
+			}
+			else{
+				Piece piece = Piece.getPiece(PieceType.fromChar(Character.toLowerCase(c)), true);
+				board[rank][col] = piece;
+				whitePieces.add(piece);
+				col++;
+			}
+			
+		}
 		
 		
 	}
@@ -117,7 +196,7 @@ public class Board {
 		Piece capturedPiece = board[toRank][toCol];
 		Piece movingPiece = board[fromRank][fromCol];
 		
-		if(whiteMove && !movingPiece.isWhite()){
+		if(whiteMove != movingPiece.isWhite()){
 			log.error("move() - Invalid move. only white should move on white's turn");
 			System.out.println("Invalid move. only white should move on white's turn");
 			return;
@@ -136,7 +215,13 @@ public class Board {
 		}
 		
 		move.setCapturedPiece(capturedPiece);
-		board[toRank][toCol] = board[fromRank][fromCol];
+		if(move.isPawnPromoted()){
+			board[toRank][toCol] = Piece.getPiece(move.getPromotedPieceType(),whiteMove);
+		}
+		else{
+			board[toRank][toCol] = board[fromRank][fromCol];
+		}
+		
 		board[fromRank][fromCol]=null;
 		moveHistory.add(move);
 		historyIndex++;
@@ -257,6 +342,9 @@ public class Board {
 	
 	public void  undoMove(){
 		
+		if(historyIndex==-1){
+			return;
+		}
 		Move move = moveHistory.get(historyIndex);
 		int toRank = move.getToRank();
 		int fromRank = move.getFromRank();

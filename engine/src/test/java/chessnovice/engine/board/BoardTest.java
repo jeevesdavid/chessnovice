@@ -256,6 +256,16 @@ public class BoardTest
 		System.out.println(b.toString()+System.lineSeparator());
 		
 		
+    }
+    
+    public void testFENString()
+    {
+    	String fen = "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+    	
     	
     }
     

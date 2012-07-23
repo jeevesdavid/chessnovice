@@ -114,6 +114,10 @@ public class Move {
 	public PieceType getPromotedPieceType() {
 		return promotedPieceType;
 	}
+	
+	public boolean isPawnPromoted() {
+		return pawnPromoted;
+	}
 
 	
 	private int charToRank(String rankChar){
