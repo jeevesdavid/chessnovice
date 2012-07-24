@@ -13,6 +13,7 @@ public class Board {
 	
 	private boolean whiteMove = true;
 	private List<Move> moveHistory = new ArrayList<>();
+	private List<PiecePosition> piecePositions;
 	private List<Piece> whitePieces;
 	private List<Piece> blackPieces;
 	private int historyIndex=-1;
@@ -82,6 +83,7 @@ public class Board {
 		
 		whitePieces = new ArrayList<>();
 		blackPieces = new ArrayList<>();
+		piecePositions = new ArrayList<>();
 		
 		PieceListWork pieceListWork = new PieceListWork();
 		
@@ -102,7 +104,8 @@ public class Board {
 		blackShortCastle = false;
 		board = new Piece[8][8];
 		whitePieces = new ArrayList<>();
-		blackPieces = new ArrayList<>();		
+		blackPieces = new ArrayList<>();	
+		piecePositions = new ArrayList<>();
 		
 		StringTokenizer st = new StringTokenizer(fenString);
 		String pieces = st.nextToken();
@@ -148,12 +151,14 @@ public class Board {
 				Piece piece = Piece.getPiece(PieceType.fromChar(c), false);
 				board[rank][col] = piece;
 				blackPieces.add(piece);
+				piecePositions.add(new PiecePosition(piece,rank,col));
 				col++;
 			}
 			else{
 				Piece piece = Piece.getPiece(PieceType.fromChar(Character.toLowerCase(c)), true);
 				board[rank][col] = piece;
 				whitePieces.add(piece);
+				piecePositions.add(new PiecePosition(piece,rank,col));
 				col++;
 			}
 			
@@ -206,6 +211,7 @@ public class Board {
 			if(whiteMove){
 				capturedPiece = board[toRank-1][toCol];
 				board[toRank-1][toCol] = null;
+				
 			}
 			else{
 				capturedPiece = board[toRank+1][toCol];
@@ -355,7 +361,14 @@ public class Board {
 		
 		
 		moveHistory.remove(historyIndex);
-		board[fromRank][fromCol] = board[toRank][toCol];
+		if(move.isPawnPromoted()){
+			board[fromRank][fromCol] = Piece.getPiece(PieceType.PN, whiteMove);
+			
+		}
+		else{
+			board[fromRank][fromCol] = board[toRank][toCol];
+		}
+		
 		Piece capturedPiece = move.getCapturedPiece();
 		if(move.isEnpassantCapture()){
 			if(whiteMove){
@@ -435,6 +448,15 @@ public class Board {
 			pieceList = blackPieces;
 		}
 		
+		for(Piece piece:pieceList){
+			switch(piece.getPieceType()){
+			
+			case PN:
+				
+				
+			}
+		}
+		
 		return new ArrayList<>();
 		
 	}
@@ -481,6 +503,10 @@ public class Board {
 		return blackShortCastle;
 	}
 	
+	public boolean isWhiteMove() {
+		return whiteMove;
+	}
+	
 	
 /////////////////////////////////////////////////////////////////////////
 //  private
@@ -523,6 +549,8 @@ public class Board {
 		
 		private List<Piece> whitePieces = new ArrayList<>();
 		private List<Piece> blackPieces =  new ArrayList<>();
+		private List<PiecePosition> piecePositions =  new ArrayList<>();
+		
 		
 		PieceListWork(){
 		}
@@ -537,6 +565,7 @@ public class Board {
 				else{
 					blackPieces.add(fromPiece);
 				}
+				piecePositions.add(new PiecePosition(fromPiece,rank,col));
 			}
 		}
 		

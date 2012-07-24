@@ -36,6 +36,22 @@ public class Move {
 		
 	}
 	
+	Move(int fromRank, int fromCol, int toRank, int toCol)
+	{
+
+		this.fromCol=fromCol;
+		this.toCol=toCol;
+		this.fromRank = fromRank;
+		this.toRank = toRank;
+		
+	}
+	
+	Move(int fromRank, int fromCol, int toRank, int toCol,PieceType promotedPieceType){
+		this(fromRank,fromCol,toRank,toCol);
+		pawnPromoted=true;
+		this.promotedPieceType = promotedPieceType;		
+	}
+	
 	
 	
 	public void setCapturedPiece(Piece capturedPiece) {
@@ -118,10 +134,17 @@ public class Move {
 	public boolean isPawnPromoted() {
 		return pawnPromoted;
 	}
+	
+	
+	
 
 	
-	private int charToRank(String rankChar){
+	private static int charToRank(String rankChar){
 		return (Integer.parseInt(rankChar)-1);
+	}
+	
+	private static String rankToChar(int rank){
+		return String.valueOf(rank+1);
 	}
 	
 	private static int charToCol(char colChar)
@@ -129,8 +152,17 @@ public class Move {
 		return (int)(colChar)-intOfA;
 	}
 	
+	private static String colToChar(int col){
+		
+		return (char)(intOfA+col)+"";
+	}
+	
 	@Override
 	public String toString() {
+		this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
+		if(promotedPieceType!=null){
+			move+=promotedPieceType.toString();
+		}
 		return move + "("+fromRank+","+fromCol+")==>("+toRank+","+toCol+")";
 	}
 	
@@ -142,6 +174,12 @@ public class Move {
 		System.out.println(move.toString());		
 		move = new Move("e1g1");
 		System.out.println(move.toString());		
+		
+		move = new Move(6,0,7,0,PieceType.QN);
+		System.out.println(move.toString());
+		
+		move = new Move(6,1,7,1);
+		System.out.println(move.toString());			
 	}
 	
 

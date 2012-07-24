@@ -258,6 +258,57 @@ public class BoardTest
 		
     }
     
+    public void testPawnPromotion()
+    {
+    	
+    	String fen = "5knr/PP1ppp2/8/2p5/4P3/5N2/2PP1Ppp/RNBKQB2 w KQkq - 1 2";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		List<Move> moveList = new ArrayList<>();
+		moveList.add(new Move("a7a8n"));
+		moveList.add(new Move("h2h1b"));
+		moveList.add(new Move("b7b8q"));
+		moveList.add(new Move("g2f1r"));
+		for(Move m: moveList){
+			b.move(m);
+		}		
+		System.out.println(b.toString()+System.lineSeparator());
+		
+		assertEquals(Piece.W_KT, b.getBoard()[7][0]);
+		assertEquals(Piece.B_BP, b.getBoard()[0][7]);
+		assertEquals(Piece.W_QN, b.getBoard()[7][1]);
+		assertEquals(Piece.B_RK, b.getBoard()[0][5]);
+		for(Move m: moveList){
+			b.undoMove();
+		}				
+		assertEquals(null, b.getBoard()[7][0]);
+		assertEquals(Piece.W_PN, b.getBoard()[6][0]);
+		assertEquals(null, b.getBoard()[0][7]);
+		assertEquals(null, b.getBoard()[7][1]);
+		assertEquals(Piece.W_BP, b.getBoard()[0][5]);		
+		assertEquals(Piece.B_PN, b.getBoard()[1][6]);
+		System.out.println(b.toString()+System.lineSeparator());
+		
+
+    	
+    }
+    
+    public void testMoveGeneration()
+    {
+    	
+    	String fen = "5knr/PP1ppp2/8/2p5/4P3/5N2/2PP1Ppp/RNBKQB2 b KQkq - 1 2";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		MoveGenerator mg = new MoveGenerator(b);
+		System.out.println(mg.getValidMoves());
+		    	
+    	
+    }
+    
     public void testFENString()
     {
     	String fen = "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2";
@@ -265,6 +316,19 @@ public class BoardTest
 		Board b = new Board();
 		b.newGame(fen);
 		System.out.println(b.toString()+System.lineSeparator());
+		assertEquals(Piece.B_RK, b.getBoard()[7][0]);
+		assertEquals(null, b.getBoard()[6][2]);
+		assertEquals(Piece.B_PN, b.getBoard()[4][2]);
+		assertEquals(Piece.W_PN, b.getBoard()[3][4]);
+		
+		fen = "r7/7p/8/8/8/8/7P/7K b KQkq - 1 2";
+		b.newGame(fen);
+		
+		System.out.println(b.getBlackPieces());
+		System.out.println(b.getWhitePieces());
+		
+		assertEquals(2, b.getBlackPieces().size());
+		assertEquals(2, b.getWhitePieces().size());
     	
     	
     }
