@@ -2,7 +2,7 @@ package chessnovice.engine.board;
 
 public enum PieceType {
 	
-	PN(1),KT(3),BP(3),RK(5),QN(9),KG(1000);
+	p(1),n(3),b(3),r(5),q(9),k(1000);
 	
 	private int pieceValue;
 	
@@ -23,12 +23,12 @@ public enum PieceType {
 	public static PieceType fromChar(char c){
 		switch(c){
 		
-		case('n'): return PieceType.KT;
-		case('b'): return PieceType.BP;
-		case ('q'): return PieceType.QN;
-		case ('r'): return PieceType.RK;
-		case ('p'): return PieceType.PN;
-		case ('k'): return PieceType.KG;
+		case('n'): return PieceType.n;
+		case('b'): return PieceType.b;
+		case ('q'): return PieceType.q;
+		case ('r'): return PieceType.r;
+		case ('p'): return PieceType.p;
+		case ('k'): return PieceType.k;
 		default: return null;
 		
 		}

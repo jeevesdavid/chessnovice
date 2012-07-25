@@ -7,6 +7,8 @@ import java.io.InputStreamReader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import chessnovice.engine.board.Board;
+
 public class GUIThread extends Thread  {
 	
 	private static Logger logger = LoggerFactory.getLogger(GUIThread.class);
@@ -20,6 +22,8 @@ public class GUIThread extends Thread  {
         	try {
 				String command = br.readLine();
 				CECPCommand cecpCommand = new CECPCommand(command);
+				
+				Board.initializeStatic();
 				
 				logger.info("command received: "+command);
 				logger.info("command type received: "+cecpCommand.getCommandType());

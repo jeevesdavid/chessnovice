@@ -21,7 +21,7 @@ public class Move {
 
 	private static int intOfA = (int)'a';
 	
-	Move(String moveInp)
+	public Move(String moveInp)
 	{
 		this.move=moveInp.toLowerCase().trim();
 		fromCol=charToCol(move.charAt(0));
@@ -36,7 +36,7 @@ public class Move {
 		
 	}
 	
-	Move(int fromRank, int fromCol, int toRank, int toCol)
+	public Move(int fromRank, int fromCol, int toRank, int toCol)
 	{
 
 		this.fromCol=fromCol;
@@ -46,7 +46,7 @@ public class Move {
 		
 	}
 	
-	Move(int fromRank, int fromCol, int toRank, int toCol,PieceType promotedPieceType){
+	public Move(int fromRank, int fromCol, int toRank, int toCol,PieceType promotedPieceType){
 		this(fromRank,fromCol,toRank,toCol);
 		pawnPromoted=true;
 		this.promotedPieceType = promotedPieceType;		
@@ -157,6 +157,15 @@ public class Move {
 		return (char)(intOfA+col)+"";
 	}
 	
+	public String getMoveString()
+	{
+		this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
+		if(promotedPieceType!=null){
+			move+=promotedPieceType.toString();
+		}
+		return move;
+	}
+	
 	@Override
 	public String toString() {
 		this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
@@ -164,6 +173,19 @@ public class Move {
 			move+=promotedPieceType.toString();
 		}
 		return move + "("+fromRank+","+fromCol+")==>("+toRank+","+toCol+")";
+	}
+	
+	public static boolean isValidMove(String moveString){
+		
+		if(moveString.length()>=4 && moveString.length()<=5){
+			if(Character.isLetter(moveString.charAt(0)) && 
+					Character.isDigit(moveString.charAt( 1)) &&
+					Character.isLetter(moveString.charAt(2)) &&
+					Character.isDigit(moveString.charAt( 3))){
+				return true;
+			}
+		}
+		return false;
 	}
 	
 	public static void main(String[] args) {
@@ -175,11 +197,20 @@ public class Move {
 		move = new Move("e1g1");
 		System.out.println(move.toString());		
 		
-		move = new Move(6,0,7,0,PieceType.QN);
+		move = new Move(6,0,7,0,PieceType.q);
 		System.out.println(move.toString());
 		
 		move = new Move(6,1,7,1);
-		System.out.println(move.toString());			
+		System.out.println(move.toString());	
+		
+		System.out.println(Move.isValidMove("a1a2"));
+		System.out.println(Move.isValidMove("a1a2b"));
+		System.out.println(Move.isValidMove("aaa2"));
+		System.out.println(Move.isValidMove("1a1a"));
+		
+		System.out.println(move.getMoveString());
+
+		
 	}
 	
 

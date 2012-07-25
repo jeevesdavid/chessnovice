@@ -7,10 +7,8 @@ public class MoveGenerator {
 	
 	private Board board;
 	private Piece[][] boardArray;
-	private boolean whiteMove;
-	MoveGenerator(Board board){
+	public MoveGenerator(Board board){
 		this.board=board;
-		this.whiteMove = board.isWhiteMove();
 		this.boardArray = board.getBoard();
 	}
 	
@@ -26,8 +24,10 @@ public class MoveGenerator {
 					if(!(board.isWhiteMove() ^ piece.isWhite())){
 						
 						switch(piece.getPieceType()){
-							case PN:validMoves.addAll(getPawnMoves(rank,col));
+							case p:validMoves.addAll(getPawnMoves(rank,col));
 							break;
+							default:
+								
 						}
 						
 					}
@@ -44,6 +44,7 @@ public class MoveGenerator {
 		List<Move> moves= new ArrayList<>();
 		int direction = 1;
 		int distance = 1;
+		boolean whiteMove   = board.isWhiteMove();
 		if(!whiteMove){
 			direction = -1;
 		}

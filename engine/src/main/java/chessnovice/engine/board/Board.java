@@ -12,6 +12,7 @@ public class Board {
 	private static Logger log = LoggerFactory.getLogger(Board.class);
 	
 	private boolean whiteMove = true;
+	private MoveGenerator moveGenerator;
 	private List<Move> moveHistory = new ArrayList<>();
 	private List<PiecePosition> piecePositions;
 	private List<Piece> whitePieces;
@@ -59,10 +60,11 @@ public class Board {
 	private Piece[][] board = null;
 	
 	
-	Board(){
-		
+	public Board(){
+
 		
 		newGame();
+		
 		
 	}
 	
@@ -89,7 +91,8 @@ public class Board {
 		
 		visitArray(initPosition, pieceListWork);
 		whitePieces = pieceListWork.getWhitePieces();
-		blackPieces = pieceListWork.getBlackPieces();		
+		blackPieces = pieceListWork.getBlackPieces();
+		this.moveGenerator = new MoveGenerator(this);
 		
 		
 	}
@@ -106,6 +109,7 @@ public class Board {
 		whitePieces = new ArrayList<>();
 		blackPieces = new ArrayList<>();	
 		piecePositions = new ArrayList<>();
+		this.moveGenerator = new MoveGenerator(this);
 		
 		StringTokenizer st = new StringTokenizer(fenString);
 		String pieces = st.nextToken();
@@ -207,7 +211,7 @@ public class Board {
 			return;
 		}
 		//check if move is enpassant and remove the pawn
-		if(movingPiece.getPieceType().equals(PieceType.PN) && fromCol!=toCol && capturedPiece==null){
+		if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
 			if(whiteMove){
 				capturedPiece = board[toRank-1][toCol];
 				board[toRank-1][toCol] = null;
@@ -362,7 +366,7 @@ public class Board {
 		
 		moveHistory.remove(historyIndex);
 		if(move.isPawnPromoted()){
-			board[fromRank][fromCol] = Piece.getPiece(PieceType.PN, whiteMove);
+			board[fromRank][fromCol] = Piece.getPiece(PieceType.p, whiteMove);
 			
 		}
 		else{
@@ -440,25 +444,8 @@ public class Board {
 	
 	public List<Move> getValidMoves()
 	{
-		List<Piece> pieceList = null;
-		if(whiteMove){
-			pieceList = whitePieces;
-		}
-		else{
-			pieceList = blackPieces;
-		}
-		
-		for(Piece piece:pieceList){
-			switch(piece.getPieceType()){
-			
-			case PN:
-				
-				
-			}
-		}
-		
-		return new ArrayList<>();
-		
+		return moveGenerator.getValidMoves();
+	
 	}
 	
 	public List<Move> getMoveHistory() {

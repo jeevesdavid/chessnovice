@@ -4,9 +4,16 @@ package chessnovice.engine.main;
 public enum CECPCommandType {
 	
 	QUIT("quit"),
+	NEW("new"),
 	PROTOVER("protover"),
 	PING("ping"),
+	FORCE("force"),
+	GO("go"),
+	DRAW("draw"),
+	SETBOARD("setboard"),
+	MOVENOW("?"),
 	NONE("");
+	
 	
 	private String startsWith;
 	
