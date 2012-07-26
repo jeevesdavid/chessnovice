@@ -54,24 +54,46 @@ public class MoveGenerator {
 
 		for(int i =1; i<= distance;i++ ){
 			if(boardArray[rank+i*direction][col]==null){
-				moves.add(new Move(rank, col, rank+i*direction, col));
+				moves.addAll(getAllPawnMoves(rank, col, rank+i*direction, col));
+			}
+			else{
+				//blocked
+				break;
 			}
 			
 		}
 		if(col<7){
 			Piece piece = boardArray[rank+direction][col+1];
 			if(piece!=null && piece.isWhite() ^ whiteMove){
-				moves.add(new Move(rank, col, rank+direction, col+1));
+				moves.addAll(getAllPawnMoves(rank, col, rank+direction, col+1));
 			}
 		}
 		if(col>0){
 			Piece piece = boardArray[rank+direction][col-1];
 			if(piece!=null && piece.isWhite() ^ whiteMove){
-				moves.add(new Move(rank, col, rank+direction, col-1));
+				moves.addAll(getAllPawnMoves(rank, col, rank+direction, col-1));
 			}
 			
 		}
 		
+		
+		
+		return moves;
+		
+	}
+	
+	private List<Move> getAllPawnMoves(int fromRank, int fromCol,int toRank, int toCol )
+	{
+		List<Move> moves = new ArrayList<>();
+		if(toRank == 7 || toRank==0){
+			moves.add(new Move(fromRank,fromCol,toRank,toCol,PieceType.q));
+			moves.add(new Move(fromRank,fromCol,toRank,toCol,PieceType.n));
+			moves.add(new Move(fromRank,fromCol,toRank,toCol,PieceType.r));
+			moves.add(new Move(fromRank,fromCol,toRank,toCol,PieceType.b));
+		}
+		else{
+			moves.add(new Move(fromRank,fromCol,toRank,toCol));
+		}
 		return moves;
 		
 	}

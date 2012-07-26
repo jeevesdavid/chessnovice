@@ -13,7 +13,7 @@ public class CECPCommand{
 		commandType=CECPCommandType.fromString(command);
 		if(command!=null){
 			if(command.length()>commandType.getStartsWith().length()){
-				commandParam =	command.substring(commandType.getStartsWith().length());
+				commandParam =	command.substring(commandType.getStartsWith().length()).trim();
 			}
 		}
 

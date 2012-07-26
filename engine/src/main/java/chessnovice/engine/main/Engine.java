@@ -68,6 +68,14 @@ public class Engine {
 		}
 	}
 	
+	public static void setBoard(String fenString)
+	{
+		logger.debug("setBoard() - "+fenString);
+		Engine.board.newGame(fenString);
+		forceMode = true;
+		logger.debug("\n"+board.toString());
+		
+	}
 	public static synchronized void sendBestMove()
 	{
 		if(bestMove!=null){

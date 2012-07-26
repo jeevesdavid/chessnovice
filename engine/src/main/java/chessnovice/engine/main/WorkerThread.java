@@ -7,7 +7,7 @@ import chessnovice.engine.board.Move;
 
 public class WorkerThread extends Thread {
 	
-	private static Logger logger = LoggerFactory.getLogger(GUIThread.class);
+	private static Logger logger = LoggerFactory.getLogger(WorkerThread.class);
 	
 	private CECPCommand command;
 	
@@ -19,27 +19,35 @@ public class WorkerThread extends Thread {
 	
 	@Override
 	public void run() {
-		switch(command.getCommandType()) {
-		case PROTOVER:
-			sendToGUI(Engine.getFeaturesCommand());
-			break;
-		case PING:
-			sendToGUI(Engine.getPingResponse(command));
-			break;
-		case NEW:
-			Engine.newGame();
-			break;
-		case FORCE:
-			Engine.setForceMode(true);
-			break;
-		case GO:
-			Engine.go();
-			
-		default:
-			if(Move.isValidMove(command.getCommand())){
-				Engine.move(command.getCommand());
+		
+		try {
+			switch(command.getCommandType()) {
+			case PROTOVER:
+				sendToGUI(Engine.getFeaturesCommand());
+				break;
+			case PING:
+				sendToGUI(Engine.getPingResponse(command));
+				break;
+			case NEW:
+				Engine.newGame();
+				break;
+			case FORCE:
+				Engine.setForceMode(true);
+				break;
+			case GO:
+				Engine.go();
+				break;
+			case SETBOARD:
+				Engine.setBoard(command.getCommandParam());
+				break;
+			default:
+				if(Move.isValidMove(command.getCommand())){
+					Engine.move(command.getCommand());
+				}
+				break;
 			}
-			break;
+		} catch (Exception e) {
+			logger.error("Unexpected error", e);
 		}
 	}
 	
