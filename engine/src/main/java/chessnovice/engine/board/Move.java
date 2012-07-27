@@ -36,6 +36,8 @@ public class Move {
 		
 	}
 	
+
+	
 	public Move(int fromRank, int fromCol, int toRank, int toCol)
 	{
 
@@ -136,7 +138,28 @@ public class Move {
 	}
 	
 	
-	
+	public static Move getLongPawnMove(String to,boolean white){
+		int direction = 1;
+		if(!white){
+			direction = -1;
+		}
+		int toCol=charToCol(to.charAt(0));
+		int toRank = charToRank(to.charAt(1)+"")+direction;
+		int fromCol = toCol;
+		int fromRank = 0;
+		if(white){
+			fromRank = 1;
+		}
+		else{
+			fromRank = 6;
+		}
+		fromCol = toCol;
+		Move move = new Move(fromRank, fromCol, toRank, toCol);
+		move.setAllowsEnpassant(true);
+		return move;
+		
+		
+	}
 
 	
 	private static int charToRank(String rankChar){
@@ -209,6 +232,8 @@ public class Move {
 		System.out.println(Move.isValidMove("1a1a"));
 		
 		System.out.println(move.getMoveString());
+		System.out.println(Move.getLongPawnMove("e3", true));
+		System.out.println(Move.getLongPawnMove("c6", false));
 
 		
 	}

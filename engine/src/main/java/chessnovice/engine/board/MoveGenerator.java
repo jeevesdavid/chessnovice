@@ -7,16 +7,26 @@ public class MoveGenerator {
 	
 	private Board board;
 	private Piece[][] boardArray;
+	private Move lastMove;
+	boolean enpassant = false;	
 	public MoveGenerator(Board board){
 		this.board=board;
 		this.boardArray = board.getBoard();
+		this.lastMove = board.getLastMove();
+		if(lastMove!=null && lastMove.isAllowsEnpassant()){
+			enpassant = true;
+		}				
 	}
 	
 	public List<Move> getValidMoves()
 	{
 		Piece[][] array = board.getBoard();
 		List<Move> validMoves = new ArrayList<>();
-		
+		Move lastMove = board.getLastMove();
+		boolean enpassant = false;
+		if(lastMove!=null && lastMove.isAllowsEnpassant()){
+			enpassant = true;
+		}		
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				if(array[rank][col]!=null){
@@ -75,7 +85,17 @@ public class MoveGenerator {
 			}
 			
 		}
-		
+		if(enpassant){
+			if(lastMove.toRank==rank){
+				if(lastMove.toCol - col == 1){
+					moves.add(new Move(rank,col,rank+direction,col+1));
+				}
+				else if(lastMove.toCol - col == -1){
+					moves.add(new Move(rank,col,rank+direction,col-1));
+				}				
+				
+			}
+		}
 		
 		
 		return moves;

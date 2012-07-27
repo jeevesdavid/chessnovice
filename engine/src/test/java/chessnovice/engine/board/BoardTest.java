@@ -329,6 +329,25 @@ public class BoardTest
 		
 		assertEquals(2, b.getBlackPieces().size());
 		assertEquals(2, b.getWhitePieces().size());
+		
+		//test white can capture enpassant
+		fen="5k2/8/2p5/2Pp4/8/8/8/3K4 w - d6 1 2";
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		Move lm = b.getLastMove();
+		System.out.println(lm);
+		System.out.println(lm.isAllowsEnpassant());
+		assertEquals("d7d5", lm.getMoveString());
+		
+		
+		//test black can capture enpassant
+		fen="8/5k2/8/6p1/P5Pp/7P/3K4/8 b - g3 0 2";
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		lm = b.getLastMove();
+		System.out.println(lm);
+		System.out.println(lm.isAllowsEnpassant());
+		assertEquals("g2g4", lm.getMoveString());		
     	
     	
     }

@@ -12,7 +12,7 @@ public class Board {
 	private static Logger log = LoggerFactory.getLogger(Board.class);
 	
 	private boolean whiteMove = true;
-	private MoveGenerator moveGenerator;
+	//private MoveGenerator moveGenerator;
 	private List<Move> moveHistory = new ArrayList<>();
 	private List<PiecePosition> piecePositions;
 	private List<Piece> whitePieces;
@@ -22,6 +22,9 @@ public class Board {
 	private boolean whiteShortCastle = true;
 	private boolean blackLongCastle = true;
 	private boolean blackShortCastle = true;
+	private int moves = 0;
+	private int halfMoves =0;
+	
 	
 	
 	
@@ -92,7 +95,7 @@ public class Board {
 		visitArray(initPosition, pieceListWork);
 		whitePieces = pieceListWork.getWhitePieces();
 		blackPieces = pieceListWork.getBlackPieces();
-		this.moveGenerator = new MoveGenerator(this);
+		//this.moveGenerator = new MoveGenerator(this);
 		
 		
 	}
@@ -109,7 +112,7 @@ public class Board {
 		whitePieces = new ArrayList<>();
 		blackPieces = new ArrayList<>();	
 		piecePositions = new ArrayList<>();
-		this.moveGenerator = new MoveGenerator(this);
+		//this.moveGenerator = new MoveGenerator(this);
 		
 		StringTokenizer st = new StringTokenizer(fenString);
 		String pieces = st.nextToken();
@@ -137,8 +140,20 @@ public class Board {
 		
 		if(st.hasMoreTokens()){
 			String enpassantInfo = st.nextToken();
+			if(!enpassantInfo.equals("-")){
+				addToHistory(Move.getLongPawnMove(enpassantInfo, !whiteMove));
+			}
+
+		}
+		
+		if(st.hasMoreTokens()){
+			halfMoves = Integer.parseInt(st.nextToken());
 		}
 
+		if(st.hasMoreTokens()){
+			moves = Integer.parseInt(st.nextToken());
+		}
+		
 		int rank = 7;
 		int col=0;
 		for(int i=0;i<pieces.length();i++){
@@ -363,8 +378,6 @@ public class Board {
 		
 		whiteMove=!whiteMove;
 		
-		
-		moveHistory.remove(historyIndex);
 		if(move.isPawnPromoted()){
 			board[fromRank][fromCol] = Piece.getPiece(PieceType.p, whiteMove);
 			
@@ -437,19 +450,30 @@ public class Board {
 				blackShortCastle = true;
 			}			
 		}
-		
+		moveHistory.remove(historyIndex);
 		historyIndex--;
 		
 	}
 	
 	public List<Move> getValidMoves()
 	{
+		MoveGenerator moveGenerator = new MoveGenerator(this);
 		return moveGenerator.getValidMoves();
 	
 	}
 	
 	public List<Move> getMoveHistory() {
 		return moveHistory;
+	}
+	
+	public Move getLastMove()
+	{
+		if(historyIndex>=0){
+			return moveHistory.get(historyIndex);
+		}
+		else{
+			return null;
+		}
 	}
 	
 	public Piece[][] getBoard() {
@@ -498,6 +522,19 @@ public class Board {
 /////////////////////////////////////////////////////////////////////////
 //  private
 //////////////////////////////////////////////////////////////////////
+	
+	
+	private void addToHistory(Move move)
+	{
+		moveHistory.add(move);
+		historyIndex++;		
+	}
+	
+	private void removeLastMoveFromHistory()
+	{
+		moveHistory.remove(historyIndex);
+		historyIndex--;		
+	}
 	
 	
 	private void visitArray(Piece[][] array, ArrayWork arrayWork)
