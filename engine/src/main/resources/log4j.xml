@@ -9,13 +9,13 @@
   </appender> 
 	<appender name="FILE" class="org.apache.log4j.FileAppender">
 		<param name="File" value="novice.log"/>
-		<param name="Threshold" value="debug"/>
+		<param name="Threshold" value="trace"/>
 		<layout class="org.apache.log4j.PatternLayout">
 		<param name="ConversionPattern" value="%-4r [%t] %-5p %c %x - %m%n" />
 		</layout>
 	</appender>
 	<logger name="chessnovice.engine">
-	  <level value="debug"/> 
+	  <level value="trace"/> 
 	</logger>	  	  
 	  <root> 
 	    <priority value ="ERROR" /> 

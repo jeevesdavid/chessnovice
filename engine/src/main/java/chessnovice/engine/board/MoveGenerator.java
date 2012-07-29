@@ -23,7 +23,6 @@ public class MoveGenerator {
 		Piece[][] array = board.getBoard();
 		List<Move> validMoves = new ArrayList<>();
 		Move lastMove = board.getLastMove();
-		boolean enpassant = false;
 		if(lastMove!=null && lastMove.isAllowsEnpassant()){
 			enpassant = true;
 		}		

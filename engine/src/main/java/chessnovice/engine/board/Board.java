@@ -215,7 +215,7 @@ public class Board {
 		int toCol = move.getToCol();
 		int fromCol = move.getFromCol();
 		
-		log.debug("move()- WHITE? "+whiteMove+": "+move.toString());
+		//log.trace("move()- WHITE? "+whiteMove+": "+move.toString());
 		
 		Piece capturedPiece = board[toRank][toCol];
 		Piece movingPiece = board[fromRank][fromCol];

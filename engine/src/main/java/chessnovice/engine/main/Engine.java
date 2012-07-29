@@ -1,10 +1,13 @@
 package chessnovice.engine.main;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import chessnovice.engine.board.Board;
 import chessnovice.engine.board.Move;
+import chessnovice.engine.board.Piece;
 
 
 
@@ -16,6 +19,7 @@ public class Engine {
 	public static final String FEATURE="feature";
 	public static final String PONG="pong";
 	public static final String SEPERATOR=" ";
+	public static final int INFINIY=10000;
 	
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
@@ -61,7 +65,7 @@ public class Engine {
 			Move move = new Move(moveString);
 			board.move(move);
 			if(!forceMode){
-				Engine.bestMove = board.getValidMoves().get(0);
+				search(ply);
 				sendBestMove();
 			}
 			
@@ -89,8 +93,101 @@ public class Engine {
 	public static final void go(){
 		
 		forceMode = false;
-		Engine.bestMove = board.getValidMoves().get(0);
+		search(ply);
 		sendBestMove();		
 	}
+	
+	public static int eval(boolean white){
+		int eval = 0;
+		Piece[][] array = board.getBoard();
+		for(int rank=0;rank<array.length;rank++){
+			for(int col=0;col<array[0].length;col++){
+				Piece piece = array[rank][col];
+				if(piece!=null){
+					if(piece.isWhite()){
+						eval = eval+piece.getPieceType().getPieceValue();
+					}
+					else{
+						eval = eval - piece.getPieceType().getPieceValue();
+					}
+				}
+			}
+		}
+		if(white){
+			return eval;
+		}
+		else{
+			return -eval;
+		}
+	}
+	
+	public static Move getBestMove()
+	{
+		search(ply);
+		return bestMove;
+		
+	}
+	
+	public static int search(int ply){
+
+		if(ply ==0){
+			return eval(true);
+
+		}
+		List<Move> validMoves = board.getValidMoves();
+		if(validMoves.size() == 0){
+			return eval(true);
+		}
+		int eval = INFINIY;
+		if(board.isWhiteMove()){
+			eval = -INFINIY ;
+		}
+		Move bestMove = null;
+
+		for(Move move:validMoves){
+			logger.trace("search - evaluating at ply  ("+ply+") move "+ move.getMoveString());
+			board.move(move);
+			int tempEval = search(ply - 1);
+			logger.trace("search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
+			board.undoMove();
+			if(board.isWhiteMove()){
+				if(tempEval>eval){
+					eval = tempEval;
+					bestMove = move;
+					logger.trace("search - new best move for white ply ("+ply+") "+ bestMove.getMoveString());
+					logger.trace("search - new position eval for white ply ("+ply+") "+eval);					
+				}
+			}
+			else{
+				if(tempEval<eval){
+					eval = tempEval;
+					bestMove = move;
+					logger.trace("search - new best move for black ply ("+ply+") "+ bestMove.getMoveString());
+					logger.trace("search - new position eval for black ply ("+ply+") "+eval);										
+				}				
+				
+			}
+		}
+		if(bestMove!=null){
+			logger.trace("search - final best move at ply ("+ply+") "+bestMove.getMoveString());
+			logger.trace("search - final position eval at ply  ("+ply+") "+eval);
+			Engine.bestMove=bestMove;
+		}
+		else{
+			logger.trace("search - no moves at ply ("+ply+") ");
+		}
+
+
+		return eval;
+		
+		
+	}
+	
+	public static final void setPly(int ply){
+		
+		Engine.ply=ply;
+	}
+	
+	
 
 }
