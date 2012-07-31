@@ -2,6 +2,7 @@ package chessnovice.engine.board;
 
 import java.util.ArrayList;
 import java.util.List;
+import static chessnovice.engine.board.Constants.*;
 
 public class MoveGenerator {
 	
@@ -9,8 +10,10 @@ public class MoveGenerator {
 	private Piece[][] boardArray;
 	private Move lastMove;
 	boolean enpassant = false;	
+	boolean whiteMove = false;
 	public MoveGenerator(Board board){
 		this.board=board;
+		this.whiteMove = board.isWhiteMove();
 		this.boardArray = board.getBoard();
 		this.lastMove = board.getLastMove();
 		if(lastMove!=null && lastMove.isAllowsEnpassant()){
@@ -35,6 +38,9 @@ public class MoveGenerator {
 						switch(piece.getPieceType()){
 							case p:validMoves.addAll(getPawnMoves(rank,col));
 							break;
+							case q:validMoves.addAll(getQueenMoves(rank, col));
+							break;
+							case k:validMoves.addAll(getKingMoves(rank, col));
 							default:
 								
 						}
@@ -48,6 +54,126 @@ public class MoveGenerator {
 	}
 	
 	
+	public List<Move> getKingMoves(int rank, int col){
+		
+		List<Move> moves= new ArrayList<>();
+		if(rank!=0){
+			addIfValid(moves,rank, col, rank-1, col);
+			if(col!=0){
+				addIfValid(moves,rank, col, rank-1, col-1);
+			}
+			if(col!=7){
+				addIfValid(moves,rank, col, rank-1, col+1);
+			}			
+		}
+		if(rank!=7){
+			addIfValid(moves,rank, col, rank+1, col);
+			if(col!=0){
+				addIfValid(moves,rank, col, rank+1, col-1);
+			}
+			if(col!=7){
+				addIfValid(moves,rank, col, rank+1, col+1);
+			}			
+		}
+		if(col!=7){
+			addIfValid(moves,rank, col, rank, col+1);
+		}
+		if(col!=0){
+			addIfValid(moves,rank, col, rank, col-1);
+		}				
+		return moves;
+		
+	}
+	public List<Move> getQueenMoves(int rank, int col)
+	{
+		
+		List<Move> moves= new ArrayList<>();
+
+		//S
+		moves.addAll(getNorthernMoves(rank, col, -1, 0));
+		//N
+		moves.addAll(getNorthernMoves(rank, col, 1, R));
+		//E
+		moves.addAll(getEasternMoves(rank, col, 1, C));
+		//W
+		moves.addAll(getEasternMoves(rank, col, -1, 0));
+		//NE
+		moves.addAll(getDiagonalMoves(rank, col, 1, 1, R, C));
+		//SW
+		moves.addAll(getDiagonalMoves(rank, col, -1, -1, 0, 0));
+		//NW
+		moves.addAll(getDiagonalMoves(rank, col, 1, -1, R, 0));
+		//SE
+		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C));
+		
+		return moves;
+		
+	}
+	
+	public List<Move> getNorthernMoves(int rank, int col, int direction, int limit)
+	{
+		List<Move> moves = new ArrayList<>();
+		for(int i =rank+direction; i*direction<= limit;i=i+direction ){
+			Piece piece = boardArray[i][col];
+			if(piece == null || (piece.isWhite() ^ whiteMove) ){
+				Move move = new Move(rank, col, i, col);
+				moves.add(move);
+				
+			}
+			if(piece!=null){
+				break;
+			}
+			
+		}
+		return moves;
+		
+	}
+	
+	public List<Move> getEasternMoves(int rank, int col, int direction, int limit)
+	{
+		List<Move> moves = new ArrayList<>();
+		for(int i =col+direction; direction*i<= limit;i=i+direction ){
+			Piece piece = boardArray[rank][i];
+			if(piece == null || (piece.isWhite() ^ whiteMove) ){
+				Move move = new Move(rank, col, rank, i);
+				moves.add(move);
+				
+			}
+			if(piece!=null){
+				break;
+			}
+			
+		}
+		return moves;
+		
+	}	
+	
+	public List<Move> getDiagonalMoves(int rank, int col, int rankDirection, int colDirection, int rankLimit, int colLimit)
+	{
+		List<Move> moves = new ArrayList<>();
+		for(int i=rank+rankDirection,j =col+colDirection; i*rankDirection<= rankLimit && colDirection*j<=colLimit ;i=i+rankDirection,j=j+colDirection ){
+			Piece piece = boardArray[i][j];
+			if(piece == null || (piece.isWhite() ^ whiteMove) ){
+				Move move = new Move(rank, col, i, j);
+				moves.add(move);
+				
+			}
+			if(piece!=null){
+				break;
+			}
+			
+		}
+		return moves;
+		
+	}	
+	
+	public void addIfValid(List<Move> moves, int fromRank, int fromCol, int toRank, int toCol){
+		Piece piece = boardArray[toRank][toCol];
+		if(piece == null || (piece.isWhite() ^ whiteMove) ){
+			moves.add(new Move(fromRank, fromCol, toRank, toCol));
+		}
+	}
+
 	public List<Move> getPawnMoves(int rank, int col)
 	{
 		List<Move> moves= new ArrayList<>();

@@ -295,6 +295,34 @@ public class BoardTest
     	
     }
     
+    public void testQueenMoveGeneration()
+    {
+    	
+    	String fen = "8/8/8/2Q5/8/8/88 w - - 1 2";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		MoveGenerator mg = new MoveGenerator(b);
+		printMoves(mg.getValidMoves());
+		    	
+    	
+    }
+    public void testKingMoveGeneration()
+    {
+    	
+    	String fen = "8/8/8/2k5/8/8/88 b - - 1 2";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		MoveGenerator mg = new MoveGenerator(b);
+		printMoves(mg.getValidMoves());
+		    	
+    	
+    }    
+    
+    
     public void testMoveGeneration()
     {
     	
@@ -307,8 +335,7 @@ public class BoardTest
 		System.out.println(mg.getValidMoves());
 		    	
     	
-    }
-    
+    }    
     public void testFENString()
     {
     	String fen = "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2";
@@ -351,6 +378,34 @@ public class BoardTest
     	
     	
     }
+    
+//////////////////////////////////////////////////
+// private methods
+////////////////////////////////////////////////
+    
+    private void printMoves(List<Move> moves){
+		for(int rank=0;rank<Constants.R;rank++){
+			for(int col=0;col<Constants.C;col++){
+				boolean print = false;
+				for(Move move: moves){
+					if(move.toRank==rank && move.toCol == col ){
+						print = true;
+					}
+				}
+				if(print){
+					System.out.print("*");
+				}
+				else{
+					System.out.print("-");
+				}
+				
+			}
+			System.out.println("");
+		}
+    	
+    	
+    }
+    
     
     
 }

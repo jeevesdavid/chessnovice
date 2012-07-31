@@ -15,7 +15,7 @@
 		</layout>
 	</appender>
 	<logger name="chessnovice.engine">
-	  <level value="trace"/> 
+	  <level value="INFO"/> 
 	</logger>	  	  
 	  <root> 
 	    <priority value ="ERROR" /> 

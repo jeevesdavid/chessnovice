@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import chessnovice.engine.board.Board;
 import chessnovice.engine.board.Move;
 import chessnovice.engine.board.Piece;
+import chessnovice.engine.board.PieceType;
 
 
 
@@ -20,6 +21,7 @@ public class Engine {
 	public static final String PONG="pong";
 	public static final String SEPERATOR=" ";
 	public static final int INFINIY=10000;
+	public static final int INVALID=999999;
 	
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
@@ -74,10 +76,10 @@ public class Engine {
 	
 	public static void setBoard(String fenString)
 	{
-		logger.debug("setBoard() - "+fenString);
+		logger.info("setBoard() - "+fenString);
 		Engine.board.newGame(fenString);
 		forceMode = true;
-		logger.debug("\n"+board.toString());
+		logger.info("\n"+board.toString());
 		
 	}
 	public static synchronized void sendBestMove()
@@ -147,9 +149,29 @@ public class Engine {
 		for(Move move:validMoves){
 			logger.trace("search - evaluating at ply  ("+ply+") move "+ move.getMoveString());
 			board.move(move);
-			int tempEval = search(ply - 1);
-			logger.trace("search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
+			int tempEval= 0;
+			Piece capturedPiece = move.getCapturedPiece();
+			if(capturedPiece!=null && capturedPiece.getPieceType().equals(PieceType.k)){
+				eval = INVALID;
+				bestMove = null;
+				board.undoMove();
+				break;
+			}
+			else{
+				tempEval = search(ply - 1);
+			}
 			board.undoMove();
+			if(tempEval == INVALID){
+				//ignore this move
+				continue;
+			}			
+			
+			logger.trace("search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
+
+			if(tempEval == INVALID){
+				//ignore this move
+				continue;
+			}			
 			if(board.isWhiteMove()){
 				if(tempEval>eval){
 					eval = tempEval;
