@@ -20,5 +20,16 @@ public class EngineTest extends TestCase{
 		
 		
 	}
+	
+	public void testMate()
+	{
+		Engine.setPly(5);
+		Engine.setBoard("8/8/8/8/8/5K2/1Q6/7k w - - 0 1");
+		Engine.go();
+		
+	}
+	
+	
+	
 
 }

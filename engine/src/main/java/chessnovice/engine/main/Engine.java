@@ -87,7 +87,8 @@ public class Engine {
 		if(bestMove!=null){
 			System.out.println("move "+bestMove.getMoveString());
 			board.move(bestMove);
-			logger.debug("\n"+board.toString());
+			logger.info("move "+bestMove.getMoveString());
+			logger.info("\n"+board.toString());
 			bestMove = null;
 		}
 	}
@@ -164,7 +165,7 @@ public class Engine {
 			if(tempEval == INVALID){
 				//ignore this move
 				continue;
-			}			
+			}	
 			
 			logger.trace("search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
 
@@ -173,7 +174,7 @@ public class Engine {
 				continue;
 			}			
 			if(board.isWhiteMove()){
-				if(tempEval>eval){
+				if(tempEval>=eval){
 					eval = tempEval;
 					bestMove = move;
 					logger.trace("search - new best move for white ply ("+ply+") "+ bestMove.getMoveString());
@@ -181,7 +182,7 @@ public class Engine {
 				}
 			}
 			else{
-				if(tempEval<eval){
+				if(tempEval<=eval){
 					eval = tempEval;
 					bestMove = move;
 					logger.trace("search - new best move for black ply ("+ply+") "+ bestMove.getMoveString());
@@ -199,7 +200,13 @@ public class Engine {
 			logger.trace("search - no moves at ply ("+ply+") ");
 		}
 
-
+		//this code is to make engine prefer the shortest mate.
+		if(eval > (INFINIY -1000) && eval <=INFINIY){
+			eval--;
+		}
+		else if(eval < -(INFINIY-1000) && eval >= -INFINIY){
+			eval++;
+		}
 		return eval;
 		
 		
