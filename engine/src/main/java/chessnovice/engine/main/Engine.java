@@ -29,8 +29,10 @@ public class Engine {
 	private static int ply=5;
 	private static Move bestMove = null;
 	//private  Queue<CECPEngineCommand> commandQueue = ;
-	
-	
+	static
+	{
+		Board.initializeStatic();
+	}
 	public static final CECPEngineCommand getPingResponse(CECPCommand command)
 	{
 		CECPEngineCommand engineCommand;

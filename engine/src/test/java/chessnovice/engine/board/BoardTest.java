@@ -311,13 +311,41 @@ public class BoardTest
     public void testKingMoveGeneration()
     {
     	
-    	String fen = "8/8/8/2k5/8/8/88 b - - 1 2";
+    	String fen = "8/8/8/2k5/8/8/8/8 b - - 1 2";
     	Board.initializeStatic();
 		Board b = new Board();
 		b.newGame(fen);
 		System.out.println(b.toString()+System.lineSeparator());
 		MoveGenerator mg = new MoveGenerator(b);
 		printMoves(mg.getValidMoves());
+		    	
+    	
+    }
+    
+    public void testKnightMoveGeneration()
+    {
+    	
+    	String fen = "8/8/8/2n5/8/8/8/8 b - - 1 2";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		MoveGenerator mg = new MoveGenerator(b);
+		printMoves(mg.getValidMoves());
+		System.out.println("");
+		
+		fen = "8/2n5/8/8/8/8/2n5/8 b - - 1 2";
+		b.newGame(fen);
+		mg = new MoveGenerator(b);
+		printMoves(mg.getValidMoves());
+		System.out.println("");
+
+		
+		fen = "2n5/8/8/8/8/8/8/2n5 b - - 1 2";
+		b.newGame(fen);
+		mg = new MoveGenerator(b);
+		printMoves(mg.getValidMoves());
+		System.out.println("");
 		    	
     	
     }    
@@ -384,7 +412,7 @@ public class BoardTest
 ////////////////////////////////////////////////
     
     private void printMoves(List<Move> moves){
-		for(int rank=0;rank<Constants.R;rank++){
+		for(int rank=Constants.R;rank>=0;rank--){
 			for(int col=0;col<Constants.C;col++){
 				boolean print = false;
 				for(Move move: moves){

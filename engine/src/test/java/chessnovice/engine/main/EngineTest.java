@@ -17,6 +17,9 @@ public class EngineTest extends TestCase{
 		//K+Q end game
 		//3q3k/4ppp1/8/P7/8/8/2PP4/2QK4 w - - 0 1
 		
+		// king in check
+		//8/8/1K6/4R3/6b1/8/3p1p2/3rkr2 b - - 27 1
+		
 		
 		
 	}
@@ -27,6 +30,16 @@ public class EngineTest extends TestCase{
 		Engine.setBoard("8/8/8/8/8/5K2/1Q6/7k w - - 0 1");
 		Engine.go();
 		
+	}
+	
+	public void testSpeed()
+	{
+		Engine.setPly(5);
+		Engine.newGame();
+		Engine.go();
+		Engine.go();
+		//Engine.go();
+		//Engine.go();
 	}
 	
 	

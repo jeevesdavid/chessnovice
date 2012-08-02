@@ -41,6 +41,13 @@ public class MoveGenerator {
 							case q:validMoves.addAll(getQueenMoves(rank, col));
 							break;
 							case k:validMoves.addAll(getKingMoves(rank, col));
+							break;
+							case r:validMoves.addAll(getRookMoves(rank, col));
+							break;
+							case b:validMoves.addAll(getBishopMoves(rank, col));
+							break;
+							case n:validMoves.addAll(getKnightMoves(rank, col));
+							break;
 							default:
 								
 						}
@@ -54,6 +61,50 @@ public class MoveGenerator {
 	}
 	
 	
+	public List<Move> getKnightMoves(int fromRank, int fromCol){
+		
+		List<Move> moves= new ArrayList<>();
+		if(fromRank > 1){
+			if(fromCol!=7){
+				addIfValid(moves, fromRank, fromCol, fromRank-2, fromCol+1);
+			}
+			if(fromCol!=0){
+				addIfValid(moves, fromRank, fromCol, fromRank-2, fromCol-1);
+			}			
+		}
+		
+		if(fromRank < 6){
+			if(fromCol!=7){
+				addIfValid(moves, fromRank, fromCol, fromRank+2, fromCol+1);
+			}
+			if(fromCol!=0){
+				addIfValid(moves, fromRank, fromCol, fromRank+2, fromCol-1);
+			}			
+		}		
+		
+		if(fromCol<6){
+			if(fromRank!=0){
+				addIfValid(moves, fromRank, fromCol, fromRank-1, fromCol+2);
+			}
+			if(fromRank!=7){
+				addIfValid(moves, fromRank, fromCol, fromRank+1, fromCol+2);
+			}
+			
+		}
+		
+		if(fromCol>1){
+			if(fromRank!=0){
+				addIfValid(moves, fromRank, fromCol, fromRank-1, fromCol-2);
+			}
+			if(fromRank!=7){
+				addIfValid(moves, fromRank, fromCol, fromRank+1, fromCol-2);
+			}
+			
+		}		
+		
+		return moves;
+		
+	}
 	public List<Move> getKingMoves(int rank, int col){
 		
 		List<Move> moves= new ArrayList<>();
@@ -106,6 +157,41 @@ public class MoveGenerator {
 		//SE
 		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C));
 		
+		return moves;
+		
+	}
+
+	public List<Move> getBishopMoves(int rank, int col)
+	{
+		
+		List<Move> moves= new ArrayList<>();
+		//NE
+		moves.addAll(getDiagonalMoves(rank, col, 1, 1, R, C));
+		//SW
+		moves.addAll(getDiagonalMoves(rank, col, -1, -1, 0, 0));
+		//NW
+		moves.addAll(getDiagonalMoves(rank, col, 1, -1, R, 0));
+		//SE
+		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C));
+		
+		return moves;
+		
+	}
+	
+	public List<Move> getRookMoves(int rank, int col)
+	{
+		
+		List<Move> moves= new ArrayList<>();
+
+		//S
+		moves.addAll(getNorthernMoves(rank, col, -1, 0));
+		//N
+		moves.addAll(getNorthernMoves(rank, col, 1, R));
+		//E
+		moves.addAll(getEasternMoves(rank, col, 1, C));
+		//W
+		moves.addAll(getEasternMoves(rank, col, -1, 0));
+	
 		return moves;
 		
 	}
