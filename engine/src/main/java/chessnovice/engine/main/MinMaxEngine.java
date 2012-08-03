@@ -12,9 +12,9 @@ import chessnovice.engine.board.PieceType;
 
 
 
-public class CopyOfEngine {
+public class MinMaxEngine {
 	
-	private static Logger logger = LoggerFactory.getLogger(CopyOfEngine.class);
+	private static Logger logger = LoggerFactory.getLogger(MinMaxEngine.class);
 	
 	public static final String NEWLINE=System.lineSeparator();
 	public static final String FEATURE="feature";
@@ -29,8 +29,10 @@ public class CopyOfEngine {
 	private static int ply=5;
 	private static Move bestMove = null;
 	//private  Queue<CECPEngineCommand> commandQueue = ;
-	
-	
+	static
+	{
+		Board.initializeStatic();
+	}
 	public static final CECPEngineCommand getPingResponse(CECPCommand command)
 	{
 		CECPEngineCommand engineCommand;
@@ -54,11 +56,10 @@ public class CopyOfEngine {
 	
 	public static final void setForceMode(boolean forceMode){
 		
-		CopyOfEngine.forceMode = forceMode;
+		MinMaxEngine.forceMode = forceMode;
 	}
 	
 	public static final void newGame(){
-		Board.initializeStatic();
 		board.newGame();
 		forceMode = false;
 	}
@@ -68,7 +69,7 @@ public class CopyOfEngine {
 			Move move = new Move(moveString);
 			board.move(move);
 			if(!forceMode){
-				search(ply,-INFINIY,INFINIY);
+				search(ply);
 				sendBestMove();
 			}
 			
@@ -78,7 +79,7 @@ public class CopyOfEngine {
 	public static void setBoard(String fenString)
 	{
 		logger.info("setBoard() - "+fenString);
-		CopyOfEngine.board.newGame(fenString);
+		MinMaxEngine.board.newGame(fenString);
 		forceMode = true;
 		logger.info("\n"+board.toString());
 		
@@ -97,7 +98,7 @@ public class CopyOfEngine {
 	public static final void go(){
 		
 		forceMode = false;
-		search(ply,-INFINIY,INFINIY);
+		search(ply);
 		sendBestMove();		
 	}
 	
@@ -127,12 +128,12 @@ public class CopyOfEngine {
 	
 	public static Move getBestMove()
 	{
-		search(ply,-INFINIY,INFINIY);
+		search(ply);
 		return bestMove;
 		
 	}
 	
-	public static int search(int ply, int maxCutoff, int minCutoff){
+	public static int search(int ply){
 
 		if(ply ==0){
 			return eval(true);
@@ -160,7 +161,7 @@ public class CopyOfEngine {
 				break;
 			}
 			else{
-				tempEval = search(ply - 1,maxCutoff,minCutoff);
+				tempEval = search(ply - 1);
 			}
 			board.undoMove();
 			if(tempEval == INVALID){
@@ -175,43 +176,27 @@ public class CopyOfEngine {
 				continue;
 			}			
 			if(board.isWhiteMove()){
-				//tempEval>=eval
-				if(tempEval > minCutoff){
-					eval = minCutoff;
-					bestMove = move;
-					break;
-				}
-				if(tempEval>=maxCutoff){
+				if(tempEval>=eval){
 					eval = tempEval;
-					maxCutoff=tempEval;
 					bestMove = move;
 					logger.trace("search - new best move for white ply ("+ply+") "+ bestMove.getMoveString());
 					logger.trace("search - new position eval for white ply ("+ply+") "+eval);					
 				}
-				
-				
 			}
 			else{
-				if(tempEval<= maxCutoff){
-					bestMove = move;
-					eval = maxCutoff;
-					break;
-				}				
-				if(tempEval<=minCutoff){
+				if(tempEval<=eval){
 					eval = tempEval;
-					minCutoff = tempEval;
 					bestMove = move;
 					logger.trace("search - new best move for black ply ("+ply+") "+ bestMove.getMoveString());
 					logger.trace("search - new position eval for black ply ("+ply+") "+eval);										
-				}
-
+				}				
 				
 			}
 		}
 		if(bestMove!=null){
 			logger.trace("search - final best move at ply ("+ply+") "+bestMove.getMoveString());
 			logger.trace("search - final position eval at ply  ("+ply+") "+eval);
-			CopyOfEngine.bestMove=bestMove;
+			MinMaxEngine.bestMove=bestMove;
 		}
 		else{
 			logger.trace("search - no moves at ply ("+ply+") ");
@@ -231,7 +216,7 @@ public class CopyOfEngine {
 	
 	public static final void setPly(int ply){
 		
-		CopyOfEngine.ply=ply;
+		MinMaxEngine.ply=ply;
 	}
 	
 	

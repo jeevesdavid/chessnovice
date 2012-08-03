@@ -56,7 +56,20 @@ public class MoveGenerator {
 				}
 			}
 		}		
-		return validMoves;
+		//List<Move> veryHigh = new ArrayList<>();
+		//basic sorting
+		List<Move> high = new ArrayList<>();
+		List<Move> low = new ArrayList<>();
+		for(Move move:validMoves){
+			if(move.getCapturedPiece()!=null){
+				high.add(move);
+			}
+			else{
+				low.add(move);
+			}
+		}
+		high.addAll(low);
+		return high;
 		
 	}
 	

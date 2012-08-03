@@ -24,6 +24,10 @@ public class GUIThread extends Thread  {
 				CECPCommand cecpCommand = new CECPCommand(command);
 				
 				Board.initializeStatic();
+				String ply = System.getProperty("chessnovice.ply");
+				if(ply !=null){
+					Engine.setPly(Integer.parseInt(ply));
+				}
 				
 				logger.info("command received: "+command);
 				logger.info("command type received: "+cecpCommand.getCommandType());

@@ -27,7 +27,7 @@ public class EngineTest extends TestCase{
 	public void testMate()
 	{
 		Engine.setPly(5);
-		Engine.setBoard("8/8/8/8/8/5K2/1Q6/7k w - - 0 1");
+		Engine.setBoard("rr6/3R1Q2/5pk1/P3p1p1/1B5p/4PP1N/P6P/5K2 b - - 4 36");
 		Engine.go();
 		
 	}
@@ -37,9 +37,7 @@ public class EngineTest extends TestCase{
 		Engine.setPly(5);
 		Engine.newGame();
 		Engine.go();
-		Engine.go();
-		//Engine.go();
-		//Engine.go();
+	
 	}
 	
 	

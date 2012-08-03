@@ -95,6 +95,8 @@ public class Board {
 		visitArray(initPosition, pieceListWork);
 		whitePieces = pieceListWork.getWhitePieces();
 		blackPieces = pieceListWork.getBlackPieces();
+		moves=0;
+		halfMoves=0;
 		//this.moveGenerator = new MoveGenerator(this);
 		
 		
@@ -225,6 +227,11 @@ public class Board {
 			System.out.println("Invalid move. only white should move on white's turn");
 			return;
 		}
+		if(!whiteMove){
+			moves++;
+		}
+		halfMoves++;
+		
 		//check if move is enpassant and remove the pawn
 		if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
 			if(whiteMove){
@@ -377,6 +384,10 @@ public class Board {
 		int fromCol = move.getFromCol();
 		
 		whiteMove=!whiteMove;
+		if(!whiteMove){
+			moves--;
+		}
+		halfMoves--;		
 		
 		if(move.isPawnPromoted()){
 			board[fromRank][fromCol] = Piece.getPiece(PieceType.p, whiteMove);
@@ -516,6 +527,10 @@ public class Board {
 	
 	public boolean isWhiteMove() {
 		return whiteMove;
+	}
+	
+	public int getMoves() {
+		return moves;
 	}
 	
 	
