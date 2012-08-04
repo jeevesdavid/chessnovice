@@ -25,15 +25,11 @@ public class MoveGenerator {
 	{
 		Piece[][] array = board.getBoard();
 		List<Move> validMoves = new ArrayList<>();
-		Move lastMove = board.getLastMove();
-		if(lastMove!=null && lastMove.isAllowsEnpassant()){
-			enpassant = true;
-		}		
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				if(array[rank][col]!=null){
 					Piece piece = array[rank][col];
-					if(!(board.isWhiteMove() ^ piece.isWhite())){
+					if(!(whiteMove ^ piece.isWhite())){
 						
 						switch(piece.getPieceType()){
 							case p:validMoves.addAll(getPawnMoves(rank,col));
@@ -278,7 +274,7 @@ public class MoveGenerator {
 		List<Move> moves= new ArrayList<>();
 		int direction = 1;
 		int distance = 1;
-		boolean whiteMove   = board.isWhiteMove();
+		boolean whiteMove   = this.whiteMove;
 		if(!whiteMove){
 			direction = -1;
 		}
@@ -324,6 +320,15 @@ public class MoveGenerator {
 		
 		return moves;
 		
+	}
+	
+	
+	public void setWhiteMove(boolean whiteMove) {
+		this.whiteMove = whiteMove;
+	}
+	
+	public void setEnpassant(boolean enpassant) {
+		this.enpassant = enpassant;
 	}
 	
 	private List<Move> getAllPawnMoves(int fromRank, int fromCol,int toRank, int toCol )

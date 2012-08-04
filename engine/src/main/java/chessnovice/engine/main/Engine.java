@@ -1,5 +1,6 @@
 package chessnovice.engine.main;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -8,6 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import chessnovice.engine.board.Board;
 import chessnovice.engine.board.Move;
+import chessnovice.engine.board.MoveGenerator;
 import chessnovice.engine.board.Piece;
 import chessnovice.engine.board.PieceType;
 import static chessnovice.engine.board.Constants.*;
@@ -31,6 +33,7 @@ public class Engine {
 	private static int ply=5;
 	private static Move bestMove = null;
 	private static float positionEval = -999999999;
+	private static List<Move> pvMoves = new ArrayList<>();
 	//private  Queue<CECPEngineCommand> commandQueue = ;
 	
 	
@@ -111,6 +114,19 @@ public class Engine {
 	public static float eval(){
 		float eval = 0;
 		Piece[][] array = board.getBoard();
+		int whiteSquares = 0;
+		MoveGenerator mgw = new MoveGenerator(board);
+		MoveGenerator mgb = new MoveGenerator(board);
+		mgb.setWhiteMove(false);
+		mgw.setWhiteMove(true);
+		if(board.isWhiteMove()){
+			mgb.setEnpassant(false);
+		}
+		else{
+			mgw.setEnpassant(false);
+		}
+		whiteSquares = mgw.getValidMoves().size() - mgb.getValidMoves().size();		
+		eval = eval +0.01f*whiteSquares;
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				Piece piece = array[rank][col];
