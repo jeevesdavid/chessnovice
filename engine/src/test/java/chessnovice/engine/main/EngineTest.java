@@ -40,6 +40,24 @@ public class EngineTest extends TestCase{
 	
 	}
 	
+	public void testEval()
+	{
+		Engine.newGame();
+		Engine.setForceMode(true);
+		System.out.println(Engine.eval());
+		Engine.move("e2e4");
+		System.out.println(Engine.eval());
+		Engine.move("e7e6");
+		System.out.println(Engine.eval());		
+		Engine.move("d1h5");
+		System.out.println(Engine.eval());		
+		Engine.move("d8f6");
+		System.out.println(Engine.eval());		
+		Engine.move("f1b5");
+		System.out.println(Engine.eval());		
+	}
+	
+	
 	
 	
 

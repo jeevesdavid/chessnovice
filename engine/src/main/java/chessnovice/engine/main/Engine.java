@@ -12,7 +12,6 @@ import chessnovice.engine.board.Move;
 import chessnovice.engine.board.MoveGenerator;
 import chessnovice.engine.board.Piece;
 import chessnovice.engine.board.PieceType;
-import static chessnovice.engine.board.Constants.*;
 
 
 
@@ -125,17 +124,17 @@ public class Engine {
 		else{
 			mgw.setEnpassant(false);
 		}
-		whiteSquares = mgw.getValidMoves().size() - mgb.getValidMoves().size();		
-		eval = eval +0.01f*whiteSquares;
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				Piece piece = array[rank][col];
 				if(piece!=null){
 					if(piece.isWhite()){
 						eval = eval+piece.getPieceType().getPieceValue();
+						whiteSquares += mgw.getValidMoves(piece, rank, col).size();
 					}
 					else{
 						eval = eval - piece.getPieceType().getPieceValue();
+						whiteSquares -= mgb.getValidMoves(piece, rank, col).size();
 					}
 /*					if(piece.getPieceType().equals(PieceType.p)){
 						if(piece.isWhite()){
@@ -148,7 +147,7 @@ public class Engine {
 				}
 			}
 		}
-		
+		eval = eval +0.01f*whiteSquares;		
 		return (float)(eval+(new Random().nextFloat())*0.01);
 	}
 	
@@ -160,6 +159,10 @@ public class Engine {
 	}
 	
 	public static float search(int ply, float maxCutoff, float minCutoff){
+		return search(ply, maxCutoff, minCutoff, pvMoves);
+	}
+	
+	public static float search(int ply, float maxCutoff, float minCutoff,List<Move>pvMoves){
 
 		if(ply ==0){
 			return eval();

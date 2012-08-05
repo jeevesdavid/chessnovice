@@ -29,26 +29,7 @@ public class MoveGenerator {
 			for(int col=0;col<array[0].length;col++){
 				if(array[rank][col]!=null){
 					Piece piece = array[rank][col];
-					if(!(whiteMove ^ piece.isWhite())){
-						
-						switch(piece.getPieceType()){
-							case p:validMoves.addAll(getPawnMoves(rank,col));
-							break;
-							case q:validMoves.addAll(getQueenMoves(rank, col));
-							break;
-							case k:validMoves.addAll(getKingMoves(rank, col));
-							break;
-							case r:validMoves.addAll(getRookMoves(rank, col));
-							break;
-							case b:validMoves.addAll(getBishopMoves(rank, col));
-							break;
-							case n:validMoves.addAll(getKnightMoves(rank, col));
-							break;
-							default:
-								
-						}
-						
-					}
+					validMoves.addAll(getValidMoves(piece, rank, col));
 				}
 			}
 		}		
@@ -68,6 +49,33 @@ public class MoveGenerator {
 		return high;
 		
 	}
+	
+	public List<Move> getValidMoves(Piece piece, int rank,int col){
+		List<Move> validMoves = new ArrayList<>();
+			if(!(whiteMove ^ piece.isWhite())){
+				
+				switch(piece.getPieceType()){
+					case p:validMoves.addAll(getPawnMoves(rank,col));
+					break;
+					case q:validMoves.addAll(getQueenMoves(rank, col));
+					break;
+					case k:validMoves.addAll(getKingMoves(rank, col));
+					break;
+					case r:validMoves.addAll(getRookMoves(rank, col));
+					break;
+					case b:validMoves.addAll(getBishopMoves(rank, col));
+					break;
+					case n:validMoves.addAll(getKnightMoves(rank, col));
+					break;
+					default:
+						
+				}
+				
+			}		
+			return validMoves;
+		
+	}
+	
 	
 	
 	public List<Move> getKnightMoves(int fromRank, int fromCol){
