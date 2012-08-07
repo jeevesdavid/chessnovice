@@ -472,7 +472,12 @@ public class Board {
 		return moveGenerator.getValidMoves();
 	
 	}
+	public List<Move> getCaptures()
+	{
+		MoveGenerator moveGenerator = new MoveGenerator(this);
+		return moveGenerator.getValidCaptures();
 	
+	}	
 	public List<Move> getMoveHistory() {
 		return moveHistory;
 	}

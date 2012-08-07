@@ -21,7 +21,14 @@ public class MoveGenerator {
 		}				
 	}
 	
-	public List<Move> getValidMoves()
+	public List<Move> getValidCaptures(){
+		return getValidMoves(true);
+	}
+	
+	public List<Move> getValidMoves(){
+		return getValidMoves(false);
+	}	
+	public List<Move> getValidMoves(boolean capturesOnly)
 	{
 		Piece[][] array = board.getBoard();
 		List<Move> validMoves = new ArrayList<>();
@@ -38,12 +45,17 @@ public class MoveGenerator {
 		List<Move> high = new ArrayList<>();
 		List<Move> low = new ArrayList<>();
 		for(Move move:validMoves){
+			board.move(move);
 			if(move.getCapturedPiece()!=null){
 				high.add(move);
 			}
 			else{
 				low.add(move);
 			}
+			board.undoMove();
+		}
+		if(capturesOnly){
+			return high;
 		}
 		high.addAll(low);
 		return high;

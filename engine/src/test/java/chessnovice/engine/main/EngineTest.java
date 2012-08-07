@@ -1,12 +1,21 @@
 package chessnovice.engine.main;
 
+import chessnovice.engine.board.Move;
 import junit.framework.TestCase;
 
 public class EngineTest extends TestCase{
 	
-	
+	public void testKingInCheck()
+	{
+		//Engine.setPly(3);
+		Engine.setBoard("4k2K/5qP1/8/8/8/8/8/8 w - - 0 1");
+		String move = Engine.getBestMove().getMoveString();
+		System.out.println("Best move is "+move);
+		assertEquals("g7g8q", move);
+		
+	}
 	public void testBasicSearch(){
-		Engine.setPly(5);
+		//Engine.setPly(5);
 		//Engine.setBoard("3k4/3pp3/8/8/8/8/3PP3/4K3 w - - 0 1");
 		//Engine.setBoard("8/P6k/8/5pp1/8/8/1P6/4K3 w - - 0 1");
 		
@@ -26,7 +35,7 @@ public class EngineTest extends TestCase{
 	
 	public void testMate()
 	{
-		Engine.setPly(5);
+		//Engine.setPly(5);
 		Engine.setBoard("rr6/3R1Q2/5pk1/P3p1p1/1B5p/4PP1N/P6P/5K2 b - - 4 36");
 		Engine.go();
 		
@@ -34,10 +43,26 @@ public class EngineTest extends TestCase{
 	
 	public void testSpeed()
 	{
-		Engine.setPly(5);
+		//Engine.setPly(3);
 		Engine.newGame();
 		Engine.go();
+		Engine.go();
 	
+	}
+	
+	public void testPV()
+	{
+		//Engine.setPly(5);
+		Engine.newGame();
+		Engine.getBestMove();
+		System.out.println("Evaluation "+Engine.getPositionEval());
+		System.out.println(Engine.getGlobalPvMoves());
+		Engine.setForceMode(true);
+		for(Move move:Engine.getGlobalPvMoves()){
+			Engine.move(move.getMoveString());
+			System.out.println(System.lineSeparator()+Engine.getBoard().toString());			
+		}
+
 	}
 	
 	public void testEval()

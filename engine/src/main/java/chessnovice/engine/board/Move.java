@@ -190,6 +190,26 @@ public class Move {
 	}
 	
 	@Override
+	public boolean equals(Object obj) {
+		
+		if(obj ==null){
+			return false;
+		}
+		else if(obj instanceof Move){
+			Move other = (Move)obj;
+			if(getMoveString().equals(other.getMoveString())){
+				return true;
+			}
+			else{
+				return false;
+			}
+		}
+		else{
+			return false;
+		}
+	}
+	
+	@Override
 	public String toString() {
 		this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
 		if(promotedPieceType!=null){
