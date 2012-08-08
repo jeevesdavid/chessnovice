@@ -17,7 +17,7 @@ public class Board {
 	private List<PiecePosition> piecePositions;
 	private List<Piece> whitePieces;
 	private List<Piece> blackPieces;
-	private int historyIndex=-1;
+	private int moveListIndex=-1;
 	private boolean whiteLongCastle = true;
 	private boolean whiteShortCastle = true;
 	private boolean blackLongCastle = true;
@@ -76,7 +76,7 @@ public class Board {
 		
 		whiteMove = true;
 		moveHistory = new ArrayList<>();
-		historyIndex=-1;
+		moveListIndex=-1;
 		whiteLongCastle = true;
 		whiteShortCastle = true;
 		blackLongCastle = true;
@@ -105,7 +105,7 @@ public class Board {
 	public void newGame(String fenString){
 		whiteMove = true;
 		moveHistory = new ArrayList<>();
-		historyIndex=-1;
+		moveListIndex=-1;
 		whiteLongCastle = false;
 		whiteShortCastle = false;
 		blackLongCastle = false;
@@ -256,7 +256,7 @@ public class Board {
 		
 		board[fromRank][fromCol]=null;
 		moveHistory.add(move);
-		historyIndex++;
+		moveListIndex++;
 		if(capturedPiece!=null){
 			if(capturedPiece.isWhite()){
 				whitePieces.remove(capturedPiece);
@@ -374,10 +374,10 @@ public class Board {
 	
 	public void  undoMove(){
 		
-		if(historyIndex==-1){
+		if(moveListIndex==-1){
 			return;
 		}
-		Move move = moveHistory.get(historyIndex);
+		Move move = moveHistory.get(moveListIndex);
 		int toRank = move.getToRank();
 		int fromRank = move.getFromRank();
 		int toCol = move.getToCol();
@@ -461,8 +461,8 @@ public class Board {
 				blackShortCastle = true;
 			}			
 		}
-		moveHistory.remove(historyIndex);
-		historyIndex--;
+		moveHistory.remove(moveListIndex);
+		moveListIndex--;
 		
 	}
 	
@@ -484,8 +484,8 @@ public class Board {
 	
 	public Move getLastMove()
 	{
-		if(historyIndex>=0){
-			return moveHistory.get(historyIndex);
+		if(moveListIndex>=0){
+			return moveHistory.get(moveListIndex);
 		}
 		else{
 			return null;
@@ -538,6 +538,10 @@ public class Board {
 		return moves;
 	}
 	
+	public int getMoveListIndex() {
+		return moveListIndex;
+	}
+	
 	
 /////////////////////////////////////////////////////////////////////////
 //  private
@@ -547,13 +551,13 @@ public class Board {
 	private void addToHistory(Move move)
 	{
 		moveHistory.add(move);
-		historyIndex++;		
+		moveListIndex++;		
 	}
 	
 	private void removeLastMoveFromHistory()
 	{
-		moveHistory.remove(historyIndex);
-		historyIndex--;		
+		moveHistory.remove(moveListIndex);
+		moveListIndex--;		
 	}
 	
 	

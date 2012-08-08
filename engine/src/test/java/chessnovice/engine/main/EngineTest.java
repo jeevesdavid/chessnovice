@@ -5,23 +5,32 @@ import junit.framework.TestCase;
 
 public class EngineTest extends TestCase{
 	
+	@Override
+	protected void setUp() throws Exception {
+		
+		Engine.setTimePerMove(1000*5);
+
+	}
+	
 	public void testKingInCheck()
 	{
-		//Engine.setPly(3);
+		Engine.setPly(5);
 		Engine.setBoard("4k2K/5qP1/8/8/8/8/8/8 w - - 0 1");
-		String move = Engine.getBestMove().getMoveString();
+		Engine.go();
+		Move move = Engine.getBestMove();
 		System.out.println("Best move is "+move);
-		assertEquals("g7g8q", move);
+		assertEquals("g7g8q", move.getMoveString());
 		
 	}
 	public void testBasicSearch(){
-		//Engine.setPly(5);
+		Engine.setPly(5);
 		//Engine.setBoard("3k4/3pp3/8/8/8/8/3PP3/4K3 w - - 0 1");
 		//Engine.setBoard("8/P6k/8/5pp1/8/8/1P6/4K3 w - - 0 1");
 		
 		Engine.setBoard("5k2/1p6/P7/8/8/3p4/2PP4/5K2 w - - 0 1");
 		
 		Engine.go();
+		System.out.println("Best move is "+Engine.getBestMove());
 		
 		//K+Q end game
 		//3q3k/4ppp1/8/P7/8/8/2PP4/2QK4 w - - 0 1
@@ -35,26 +44,31 @@ public class EngineTest extends TestCase{
 	
 	public void testMate()
 	{
-		//Engine.setPly(5);
+		Engine.setPly(5);
 		Engine.setBoard("rr6/3R1Q2/5pk1/P3p1p1/1B5p/4PP1N/P6P/5K2 b - - 4 36");
-		Engine.go();
+		Engine.go(1000*30);
+		System.out.println("Best move is "+Engine.getBestMove());
 		
 	}
 	
 	public void testSpeed()
 	{
-		//Engine.setPly(3);
+		Engine.setPly(7);
 		Engine.newGame();
-		Engine.go();
-		Engine.go();
+		Engine.getEngineMove(5*1000);
+		System.out.println(System.lineSeparator()+Engine.getBoard().toString());
+		System.out.println(Engine.getBestMove()+" : at ply "+Engine.getPositionDepth());
+		Engine.getEngineMove(10*1000);
+		System.out.println(System.lineSeparator()+Engine.getBoard().toString());
+		System.out.println(Engine.getBestMove()+" : at ply "+Engine.getPositionDepth());
 	
 	}
 	
 	public void testPV()
 	{
-		//Engine.setPly(5);
+		Engine.setPly(3);
 		Engine.newGame();
-		Engine.getBestMove();
+		Engine.getEngineMove(1000*5);
 		System.out.println("Evaluation "+Engine.getPositionEval());
 		System.out.println(Engine.getGlobalPvMoves());
 		Engine.setForceMode(true);
@@ -67,6 +81,7 @@ public class EngineTest extends TestCase{
 	
 	public void testEval()
 	{
+		Engine.setPly(3);
 		Engine.newGame();
 		Engine.setForceMode(true);
 		System.out.println(Engine.eval());
@@ -81,6 +96,9 @@ public class EngineTest extends TestCase{
 		Engine.move("f1b5");
 		System.out.println(Engine.eval());		
 	}
+	
+	
+		
 	
 	
 	

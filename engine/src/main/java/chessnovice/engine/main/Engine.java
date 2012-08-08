@@ -24,15 +24,19 @@ public class Engine {
 	public static final String PONG="pong";
 	public static final String SEPERATOR=" ";
 	public static final int INFINITY=10000;
-	public static final int INVALID=999999;
+	public static final int INVALID=-999999999;
 	
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
 	private static Board board =  new Board();
-	private static int ply=3;
+	private static int ply=9;
+	private static int qply=3;
+	private static long timePerMove = 1000*45;
 	private static Move bestMove = null;
-	private static float positionEval = -999999999;
+	private static float positionEval = INVALID;
+	private static float positionDepth = 0;
 	private static List<Move> globalPvMoves = new ArrayList<>();
+	private static boolean stopSearch = false;
 	//private  Queue<CECPEngineCommand> commandQueue = ;
 	
 	
@@ -73,9 +77,8 @@ public class Engine {
 			Move move = new Move(moveString);
 			board.move(move);
 			if(!forceMode){
-				bestMove = null;
-				Engine.positionEval = search(ply,-INFINITY,INFINITY);
-				sendBestMove();
+				
+				go();
 			}
 			
 		}
@@ -104,12 +107,16 @@ public class Engine {
 		}
 	}
 	
-	public static final void go(){
+	public static final void go(long millis){
 		
 		forceMode = false;
-		bestMove = null;
-		Engine.positionEval = search(ply,-INFINITY,INFINITY);
+		getEngineMove(millis);
 		sendBestMove();		
+	}	
+	
+	public static final void go(){
+		
+		go(timePerMove);
 	}
 	
 	public static float eval(){
@@ -159,36 +166,66 @@ public class Engine {
 	
 	public static Move getBestMove()
 	{
-		Engine.positionEval = search(ply,-INFINITY,INFINITY);
 		return bestMove;
 		
 	}
 	
 
 	
-	public static float search(int ply, float maxCutoff, float minCutoff){
-/*		for(int i = 1;i<=ply;i++){
-			List<Move> temp = new ArrayList<>();
-			Engine.positionEval = search(i, maxCutoff, minCutoff, temp,i);
-			globalPvMoves = temp;
-			logger.info("best move at ply "+i+" "+Engine.bestMove.toString());
-		}*/
-		List<Move> temp = new ArrayList<>();
+	public static float search(int ply){
+		int moveListIndex = board.getMoveListIndex();
+		Move lastBestMove = null;
+		try {
+			setStopSearch(false);
+			Engine.positionEval= INVALID;
+			Engine.positionDepth = 0;
+			for(int i = 1;i<=ply;i++){
+				lastBestMove  = Engine.bestMove;
+				Engine.bestMove = null;
+				List<Move> temp = new ArrayList<>();
+				Engine.positionEval = alphaBeta(i, -INFINITY, +INFINITY, temp, i);
+				Engine.positionDepth = i;
+				String bm ="";
+				if(positionEval == -INFINITY && Engine.bestMove!=null ){
+					logger.error("Mate detected best move should be null");
+				}
+				if(Engine.bestMove!=null){
+					bm = bestMove.getMoveString();
+				}
+				globalPvMoves = temp;
+				logger.info("best move at ply "+i+" "+bm+" : "+positionEval);
+			}
+		} catch (SearchStoppedException e) {
+			logger.info("search stopped exception thrown");
+			//reset the board
+			Engine.bestMove = lastBestMove;
+			for(int i = board.getMoveHistory().size()-1;i>moveListIndex;i--){
+				board.undoMove();
+			}
+			
+		}
+/*		List<Move> temp = new ArrayList<>();
 		if(board.isWhiteMove()){
 			
 			Engine.positionEval = alphaBeta(ply, -INFINITY, +INFINITY, temp, ply);
 		}
 		else{
 			Engine.positionEval = alphaBeta(ply, -INFINITY, +INFINITY, temp, ply);
-		}
+		}*/
 
 		return Engine.positionEval;
 	
 	}
+	public static void setStopSearch(boolean stopSearch) {
+		Engine.stopSearch = stopSearch;
+	}
 	
-	public static float quiescentSearch(float alpha, float beta){
+	public static float quiescentSearch(float alpha, float beta, int qPly){
 		
 		float stand_pat = eval();
+		if(qPly ==0){
+			return stand_pat;
+		}
 		if(stand_pat >= beta ){
 			return beta;
 		}
@@ -202,13 +239,16 @@ public class Engine {
 		
 		List<Move> captures = board.getCaptures();
 		for(Move capture: captures){
+			if(stopSearch){
+				throw new SearchStoppedException();
+			}
 			board.move(capture);
 			float tempEval= 0;
 			if(capture.getCapturedPiece().equals(PieceType.k)){
 				tempEval = INFINITY;
 			}
 			else{
-				tempEval = -quiescentSearch(-beta, -alpha);
+				tempEval = -quiescentSearch(-beta, -alpha,qPly-1);
 			}
 			board.undoMove();
 			if(tempEval >= beta){
@@ -222,23 +262,22 @@ public class Engine {
 		return alpha;
 	}
 	
-	public static float search(int ply, float maxCutoff, float minCutoff,List<Move>pvMoves,int maxPly){
+
+	public static float alphaBeta(int ply, float alpha, float beta,List<Move>pvMoves,int maxPly){
 
 		if(ply ==0){
-			return eval();
-
+			return quiescentSearch(alpha, beta,qply);
 		}
 		List<Move> downStreamMoves = null; 
 		List<Move> validMoves = board.getValidMoves();
 		if(validMoves.size() == 0){
 			return eval();
 		}
-		int losingKing = INFINITY;
+		String toMove = "black";
 		if(board.isWhiteMove()){
-			losingKing = -INFINITY ;
+			toMove="white";
 		}
 		Move bestMove = null;
-		float eval = losingKing;
 		Move pvMove = null;
 		int pvIndex = maxPly-ply;
 		if(pvIndex<globalPvMoves.size()){
@@ -251,113 +290,9 @@ public class Engine {
 		}
 
 		for(Move move:validMoves){
-			logger.trace("search - evaluating at ply  ("+ply+") move "+ move.getMoveString());
-			List<Move> localPvMoves = new ArrayList<>(); 
-			board.move(move);
-			float tempEval= 0;
-			Piece capturedPiece = move.getCapturedPiece();
-			if(capturedPiece!=null && capturedPiece.getPieceType().equals(PieceType.k)){
-				tempEval = -losingKing;
-			}
-			else{
-				tempEval = search(ply - 1,maxCutoff,minCutoff,localPvMoves,maxPly);
-			}
-			board.undoMove();
-			
-			logger.trace("search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
-
-
-			if(board.isWhiteMove()){
-				//tempEval>=eval
-				if(tempEval >= minCutoff){
-					eval = minCutoff;
-					bestMove = move;
-					break;
-				}
-				if(tempEval>maxCutoff){
-					eval = tempEval;
-					maxCutoff=tempEval;
-					bestMove = move;
-					downStreamMoves=localPvMoves;
-					logger.trace("search - new best move for white ply ("+ply+") "+ bestMove.getMoveString());
-					logger.trace("search - new position eval for white ply ("+ply+") "+eval);					
-				}
-				
-				
-			}
-			else{
-				if(tempEval<= maxCutoff){
-					bestMove = move;
-					eval = maxCutoff;
-					break;
-				}				
-				if(tempEval<minCutoff){
-					eval = tempEval;
-					minCutoff = tempEval;
-					bestMove = move;
-					downStreamMoves=localPvMoves;
-					logger.trace("search - new best move for black ply ("+ply+") "+ bestMove.getMoveString());
-					logger.trace("search - new position eval for black ply ("+ply+") "+eval);										
-				}
-
-			
-				
-			}
-		}
-		if(bestMove!=null){
-			logger.trace("search - final best move at ply ("+ply+") "+bestMove.getMoveString());
-			logger.trace("search - final position eval at ply  ("+ply+") "+eval);
-			pvMoves.add(bestMove);
-			if(downStreamMoves!=null){
-				pvMoves.addAll(downStreamMoves);
-			}
-			if(ply == maxPly){
-				Engine.bestMove=bestMove;
-			}
-		}
-		else{
-			logger.trace("search - no moves at ply ("+ply+") ");
-		}
-
-		//this code is to make engine prefer the shortest mate.
-/*		if(eval > (INFINIY -1000) && eval <=INFINIY){
-			eval--;
-		}
-		else if(eval < -(INFINIY-1000) && eval >= -INFINIY){
-			eval++;
-		}*/
-		return eval;
-		
-		
-	}
-	
-	public static float alphaBeta(int ply, float alpha, float beta,List<Move>pvMoves,int maxPly){
-
-		if(ply ==0){
-			return quiescentSearch(alpha, beta);
-		}
-		List<Move> downStreamMoves = null; 
-		List<Move> validMoves = board.getValidMoves();
-		if(validMoves.size() == 0){
-			return eval();
-		}
-		String toMove = "black";
-		if(board.isWhiteMove()){
-			toMove="white";
-		}
-		Move bestMove = null;
-/*		Move pvMove = null;
-		int pvIndex = maxPly-ply;
-		if(pvIndex<globalPvMoves.size()){
-			pvMove = globalPvMoves.get(pvIndex);
-			 if(validMoves.contains(pvMove)){
-				 validMoves.remove(pvMove) ;
-				 validMoves.add(0, pvMove);
-				 //System.out.println("PV move prioritized "+pvMove+" at ply "+ply+" maxPly "+maxPly);
-			 }
-		}*/
-
-		for(Move move:validMoves){
+			if(stopSearch){
+				throw new SearchStoppedException();
+			}			
 			logger.trace(toMove+">:search - evaluating at ply  ("+ply+") move "+ move.getMoveString());
 			List<Move> localPvMoves = new ArrayList<>(); 
 			board.move(move);
@@ -392,10 +327,10 @@ public class Engine {
 		if(bestMove!=null){
 			logger.trace(toMove+">:search - final best move at ply ("+ply+") "+bestMove.getMoveString());
 			logger.trace(toMove+">:search - final position eval at ply  ("+ply+") "+alpha);
-/*			pvMoves.add(bestMove);
+			pvMoves.add(bestMove);
 			if(downStreamMoves!=null){
 				pvMoves.addAll(downStreamMoves);
-			}*/
+			}
 			if(ply == maxPly){
 				Engine.bestMove=bestMove;
 			}
@@ -416,10 +351,42 @@ public class Engine {
 		
 	}
 	
+	public static Move getEngineMove(final long millis){
+
+		Thread thread = new Thread(new Runnable() {
+			
+			@Override
+			public void run() {
+				Engine.search(ply);
+
+			}
+		});
+		thread.start();
+		try {
+			Thread.sleep(millis);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		Engine.setStopSearch(true);
+		try {
+			thread.join();
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return Engine.getBestMove();
+	}
+	
+	
 	
 	public static final void setPly(int ply){
 		logger.info("Ply set to "+ply);
 		Engine.ply=ply;
+	}
+	
+	public static void setTimePerMove(long timePerMove) {
+		Engine.timePerMove = timePerMove;
 	}
 	
 	public static List<Move> getGlobalPvMoves() {
@@ -428,6 +395,10 @@ public class Engine {
 	
 	public static float getPositionEval() {
 		return positionEval;
+	}
+	
+	public static float getPositionDepth() {
+		return positionDepth;
 	}
 	
 	public static Board getBoard() {
