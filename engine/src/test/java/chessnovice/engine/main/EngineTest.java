@@ -12,6 +12,17 @@ public class EngineTest extends TestCase{
 
 	}
 	
+	public void testStalemate()
+	{
+		//2k5/2P5/8/2K5/8/8/8/8 w - - 6 30 
+		Engine.setPly(9);
+		Engine.setBoard("2k5/2P5/8/2K5/8/8/8/8 w - - 6 30");
+		Engine.go();
+		Move move = Engine.getBestMove();
+		System.out.println("Best move is "+move);
+		assertNotSame("c7c6", move.getMoveString());		
+	}
+	
 	public void testKingInCheck()
 	{
 		Engine.setPly(5);
@@ -49,6 +60,20 @@ public class EngineTest extends TestCase{
 		Engine.go(1000*30);
 		System.out.println("Best move is "+Engine.getBestMove());
 		
+	}
+	
+	public void testMateSearch()
+	{
+		Engine.setPly(6);
+		Engine.setBoard("8/4k2K/8/6q1/8/8/8/8 w - - 35 37");
+		System.out.println(System.lineSeparator()+Engine.getBoard().toString());		
+		System.out.println(Engine.getBoard().getValidMoves());
+		Engine.go(-1);
+		System.out.println("Best move is "+Engine.getBestMove());
+		assertEquals(null, Engine.getBestMove());
+		
+		
+		 
 	}
 	
 	public void testSpeed()

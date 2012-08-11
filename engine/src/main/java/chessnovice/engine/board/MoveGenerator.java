@@ -11,6 +11,7 @@ public class MoveGenerator {
 	private Move lastMove;
 	boolean enpassant = false;	
 	boolean whiteMove = false;
+	
 	public MoveGenerator(Board board){
 		this.board=board;
 		this.whiteMove = board.isWhiteMove();
@@ -20,6 +21,7 @@ public class MoveGenerator {
 			enpassant = true;
 		}				
 	}
+
 	
 	public List<Move> getValidCaptures(){
 		return getValidMoves(true);
@@ -45,14 +47,13 @@ public class MoveGenerator {
 		List<Move> high = new ArrayList<>();
 		List<Move> low = new ArrayList<>();
 		for(Move move:validMoves){
-			board.move(move);
+			move = Board.populateMoveDetails(move, boardArray, whiteMove);
 			if(move.getCapturedPiece()!=null){
 				high.add(move);
 			}
 			else{
 				low.add(move);
 			}
-			board.undoMove();
 		}
 		if(capturesOnly){
 			return high;

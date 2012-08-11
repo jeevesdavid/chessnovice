@@ -210,6 +210,29 @@ public class Board {
 	}
 	
 	
+	public static Move populateMoveDetails(Move move, Piece[][] board, boolean whiteMove)
+	{
+		int toRank = move.getToRank();
+		int fromRank = move.getFromRank();
+		int toCol = move.getToCol();
+		int fromCol = move.getFromCol();		
+		
+		Piece capturedPiece = board[toRank][toCol];
+		Piece movingPiece = board[fromRank][fromCol];		
+		
+		if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
+			if(whiteMove){
+				capturedPiece = board[toRank-1][toCol];
+			}
+			else{
+				capturedPiece = board[toRank+1][toCol];
+			}
+			move.setEnpassantCapture(true);
+		}
+		move.setCapturedPiece(capturedPiece);
+		return move;
+	}
+	
 	public void  move(Move move){
 		
 		int toRank = move.getToRank();
@@ -464,6 +487,24 @@ public class Board {
 		moveHistory.remove(moveListIndex);
 		moveListIndex--;
 		
+	}
+	
+	/**
+	 * 
+	 * @return true if the side to move is in check
+	 */
+	public boolean isInCheck()
+	{
+		MoveGenerator mg = new MoveGenerator(this);
+		// we need the moves of the side which is not moving
+		mg.setWhiteMove(!whiteMove);
+		for(Move move: mg.getValidMoves()){
+			Piece piece = move.getCapturedPiece();
+			if(piece!=null && piece.getPieceType().equals(PieceType.k)){
+				return true;
+			}
+		}
+		return false;
 	}
 	
 	public List<Move> getValidMoves()

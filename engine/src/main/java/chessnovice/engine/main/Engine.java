@@ -24,12 +24,12 @@ public class Engine {
 	public static final String PONG="pong";
 	public static final String SEPERATOR=" ";
 	public static final int INFINITY=10000;
-	public static final int INVALID=-999999999;
+	public static final float INVALID=999999999;
 	
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
 	private static Board board =  new Board();
-	private static int ply=9;
+	private static int ply=11;
 	private static int qply=3;
 	private static long timePerMove = 1000*45;
 	private static Move bestMove = null;
@@ -120,6 +120,7 @@ public class Engine {
 	}
 	
 	public static float eval(){
+		boolean endGame = false;
 		float eval = 0;
 		Piece[][] array = board.getBoard();
 		int whiteSquares = 0;
@@ -133,6 +134,7 @@ public class Engine {
 		else{
 			mgw.setEnpassant(false);
 		}
+		//int pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				Piece piece = array[rank][col];
@@ -156,7 +158,7 @@ public class Engine {
 				}
 			}
 		}
-		eval = eval +0.01f*whiteSquares;		
+		eval = eval +0.1f*whiteSquares;		
 		eval =  (float)(eval+(new Random().nextFloat())*0.01);
 		if(!board.isWhiteMove()){
 			eval = -eval;
@@ -193,8 +195,11 @@ public class Engine {
 					bm = bestMove.getMoveString();
 				}
 				globalPvMoves = temp;
+				logger.info("PV at ply "+i+" "+bm+" : "+globalPvMoves.toString());
 				logger.info("best move at ply "+i+" "+bm+" : "+positionEval);
 			}
+			
+			logger.info("search() - search ended normally at ply  "+ply);
 		} catch (SearchStoppedException e) {
 			logger.info("search stopped exception thrown");
 			//reset the board
@@ -203,6 +208,9 @@ public class Engine {
 				board.undoMove();
 			}
 			
+		}
+		catch (Exception e) {
+			logger.error("search - unexpected error", e);
 		}
 /*		List<Move> temp = new ArrayList<>();
 		if(board.isWhiteMove()){
@@ -217,6 +225,7 @@ public class Engine {
 	
 	}
 	public static void setStopSearch(boolean stopSearch) {
+		logger.info("stopSearch set to "+stopSearch);
 		Engine.stopSearch = stopSearch;
 	}
 	
@@ -288,34 +297,60 @@ public class Engine {
 				 //System.out.println("PV move prioritized "+pvMove+" at ply "+ply+" maxPly "+maxPly);
 			 }
 		}
-
+		boolean noValidMoves = true;
+		int moveIndex = 0;
+		int moveCount = validMoves.size();
 		for(Move move:validMoves){
 			if(stopSearch){
 				throw new SearchStoppedException();
-			}			
+			}
+			moveIndex++;
 			logger.trace(toMove+">:search - evaluating at ply  ("+ply+") move "+ move.getMoveString());
 			List<Move> localPvMoves = new ArrayList<>(); 
 			board.move(move);
 			float tempEval= 0;
 			Piece capturedPiece = move.getCapturedPiece();
 			if(capturedPiece!=null && capturedPiece.getPieceType().equals(PieceType.k)){
-				tempEval = INFINITY;
+				tempEval = INVALID;
+				board.undoMove();
 			}
 			else{
 				tempEval = -alphaBeta(ply - 1,-beta,-alpha,localPvMoves,maxPly);
+				board.undoMove();
+				if(noValidMoves && tempEval != -INVALID){
+					// we have atleast one move which does not
+					// result in the king being captured.
+					noValidMoves = false;
+				}
+				// this is to differentiate between a illegal and a move which leads to mate
+				if(tempEval == -INVALID){
+					tempEval = -INFINITY;
+					
+				}	
+				// this is to make shorter mate preferable
+/*				if(tempEval >= INFINITY){
+					tempEval = tempEval-1;
+					
+				}	*/				
+				if(noValidMoves && (moveIndex == moveCount) && !board.isInCheck()){
+					// this is the last move and we stil have no valid move
+					//  so flag a stalemate if king is not in check
+					tempEval = 0;
+				}				
+
 			}
-			board.undoMove();
+			
 			
 			logger.trace(toMove+">:search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
-
 			if(tempEval >= beta){
 				bestMove = move;
 				logger.trace(toMove+">:search - beta cutoff triggered at ply ("+ply+") "+bestMove.getMoveString()+" beta: "+beta);
 				if(ply == maxPly && Engine.bestMove==null){
 					Engine.bestMove=bestMove;
 				}				
-				return beta;				
+				return tempEval;				
 			}
+
 			if(tempEval > alpha){
 				alpha=tempEval;
 				bestMove = move;
@@ -323,6 +358,7 @@ public class Engine {
 				logger.trace(toMove+">:search - new best move for ply ("+ply+") "+ bestMove.getMoveString());
 				logger.trace(toMove+">:search - new position eval for ply ("+ply+") "+alpha);				
 			}
+
 		}
 		if(bestMove!=null){
 			logger.trace(toMove+">:search - final best move at ply ("+ply+") "+bestMove.getMoveString());
@@ -362,18 +398,22 @@ public class Engine {
 			}
 		});
 		thread.start();
-		try {
-			Thread.sleep(millis);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		if(millis>=0){
+			try {
+				Thread.sleep(millis);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+				logger.error("getEngineMove() - Thread interrupted ",e);
+			}
+			Engine.setStopSearch(true);
 		}
-		Engine.setStopSearch(true);
 		try {
 			thread.join();
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			logger.error("getEngineMove() - Thread interrupted ",e);			
 		}
 		return Engine.getBestMove();
 	}

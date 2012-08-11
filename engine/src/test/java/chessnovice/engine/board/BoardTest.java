@@ -407,6 +407,17 @@ public class BoardTest
     	
     }
     
+    
+    public void testKingInCheck()
+    {
+    	Board.initializeStatic();
+    	Board b = new Board();
+    	b.newGame("3KR3/8/2k5/8/3p3q/8/8/8 w - - 7 30 ");
+    	System.out.println(b.toString()+System.lineSeparator());
+    	assertTrue(b.isInCheck());
+    	
+    }
+    
 //////////////////////////////////////////////////
 // private methods
 ////////////////////////////////////////////////
