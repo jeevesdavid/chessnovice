@@ -120,20 +120,11 @@ public class Engine {
 	}
 	
 	public static float eval(){
-		boolean endGame = false;
 		float eval = 0;
 		Piece[][] array = board.getBoard();
 		int whiteSquares = 0;
 		MoveGenerator mgw = new MoveGenerator(board);
 		MoveGenerator mgb = new MoveGenerator(board);
-		mgb.setWhiteMove(false);
-		mgw.setWhiteMove(true);
-		if(board.isWhiteMove()){
-			mgb.setEnpassant(false);
-		}
-		else{
-			mgw.setEnpassant(false);
-		}
 		//int pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
@@ -141,11 +132,11 @@ public class Engine {
 				if(piece!=null){
 					if(piece.isWhite()){
 						eval = eval+piece.getPieceType().getPieceValue();
-						whiteSquares += mgw.getValidMoves(piece, rank, col).size();
+						whiteSquares += mgw.getValidMoves(piece, rank, col,true,true,board.isWhiteMove()).size();
 					}
 					else{
 						eval = eval - piece.getPieceType().getPieceValue();
-						whiteSquares -= mgb.getValidMoves(piece, rank, col).size();
+						whiteSquares -= mgb.getValidMoves(piece, rank, col,false,true,!board.isWhiteMove()).size();
 					}
 /*					if(piece.getPieceType().equals(PieceType.p)){
 						if(piece.isWhite()){

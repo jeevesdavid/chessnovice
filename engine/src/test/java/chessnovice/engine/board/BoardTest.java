@@ -363,7 +363,85 @@ public class BoardTest
 		System.out.println(mg.getValidMoves());
 		    	
     	
-    }    
+    }  
+    
+    public void testCastlingMoveGeneration()
+    {
+    	
+    	String fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 14 30";
+    	Board.initializeStatic();
+		Board b = new Board();
+		b.newGame(fen);
+		System.out.println(b.toString()+System.lineSeparator());
+		MoveGenerator mg = new MoveGenerator(b);
+		System.out.println(mg.getValidMoves());  
+		List<Move> moves =  mg.getValidMoves();
+		Move longCastleWhite = new Move("e1c1");
+		Move shortCastleWhite = new Move("e1g1");
+		Move longCastleBlack = new Move("e8c8");
+		Move shortCastleBlack = new Move("e8g8");		
+		
+		//no castling white move
+		assertFalse(moves.contains(shortCastleWhite));
+		assertFalse(moves.contains(longCastleWhite));
+		assertFalse(moves.contains(shortCastleBlack));
+		assertFalse(moves.contains(longCastleBlack));		
+		
+		
+		//no castling black move
+		b.newGame("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 14 30");
+		System.out.println(b.toString()+System.lineSeparator());
+		mg = new MoveGenerator(b);
+		moves =  mg.getValidMoves();
+		assertFalse(moves.contains(shortCastleWhite));
+		assertFalse(moves.contains(longCastleWhite));
+		assertFalse(moves.contains(shortCastleBlack));
+		assertFalse(moves.contains(longCastleBlack));
+		
+		
+		//only black short
+		b.newGame("r3k2r/7p/8/8/8/8/8/R3K2R b KQkq - 14 30");
+		System.out.println(b.toString()+System.lineSeparator());
+		mg = new MoveGenerator(b);	
+		moves =  mg.getValidMoves();
+		assertFalse(moves.contains(shortCastleWhite));
+		assertFalse(moves.contains(longCastleWhite));
+		assertTrue(moves.contains(shortCastleBlack));
+		assertFalse(moves.contains(longCastleBlack));
+		
+		//black short and long
+		b.newGame("r3k2r/p6p/8/8/8/8/8/R3K2R b KQkq - 14 30");
+		System.out.println(b.toString()+System.lineSeparator());
+		mg = new MoveGenerator(b);	
+		moves =  mg.getValidMoves();
+		assertFalse(moves.contains(shortCastleWhite));
+		assertFalse(moves.contains(longCastleWhite));
+		assertTrue(moves.contains(shortCastleBlack));
+		assertTrue(moves.contains(longCastleBlack));
+		
+		//white short
+		b.newGame("r3k2r/7p/8/8/8/8/8/R3K2R w KQkq - 14 30");
+		System.out.println(b.toString()+System.lineSeparator());
+		mg = new MoveGenerator(b);	
+		moves =  mg.getValidMoves();
+		assertTrue(moves.contains(shortCastleWhite));
+		assertFalse(moves.contains(longCastleWhite));
+		assertFalse(moves.contains(shortCastleBlack));
+		assertFalse(moves.contains(longCastleBlack));
+		
+		//white short and long
+		b.newGame("r3k2r/p6p/8/8/8/8/8/R3K2R w KQkq - 14 30");
+		System.out.println(b.toString()+System.lineSeparator());
+		mg = new MoveGenerator(b);	
+		moves =  mg.getValidMoves();
+		assertTrue(moves.contains(shortCastleWhite));
+		assertTrue(moves.contains(longCastleWhite));
+		assertFalse(moves.contains(shortCastleBlack));
+		assertFalse(moves.contains(longCastleBlack));		
+				
+
+    	 
+    }
     public void testFENString()
     {
     	String fen = "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2";

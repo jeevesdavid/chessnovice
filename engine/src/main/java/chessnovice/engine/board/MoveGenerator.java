@@ -24,13 +24,17 @@ public class MoveGenerator {
 
 	
 	public List<Move> getValidCaptures(){
-		return getValidMoves(true);
+		return getValidMoves(true,whiteMove,false,true);
 	}
 	
+	public List<Move> getValidMoves(boolean whiteMove){
+		return getValidMoves(false,whiteMove,false,false);
+	}		
+	
 	public List<Move> getValidMoves(){
-		return getValidMoves(false);
+		return getValidMoves(false,whiteMove,true,enpassant);
 	}	
-	public List<Move> getValidMoves(boolean capturesOnly)
+	public List<Move> getValidMoves(boolean capturesOnly, boolean whiteMove, boolean includeCastling,boolean enpassant)
 	{
 		Piece[][] array = board.getBoard();
 		List<Move> validMoves = new ArrayList<>();
@@ -38,7 +42,7 @@ public class MoveGenerator {
 			for(int col=0;col<array[0].length;col++){
 				if(array[rank][col]!=null){
 					Piece piece = array[rank][col];
-					validMoves.addAll(getValidMoves(piece, rank, col));
+					validMoves.addAll(getValidMoves(piece, rank, col,whiteMove,includeCastling,enpassant));
 				}
 			}
 		}		
@@ -63,22 +67,22 @@ public class MoveGenerator {
 		
 	}
 	
-	public List<Move> getValidMoves(Piece piece, int rank,int col){
+	public List<Move> getValidMoves(Piece piece, int rank,int col, boolean whiteMove,boolean includeCastling,boolean enpassant){
 		List<Move> validMoves = new ArrayList<>();
 			if(!(whiteMove ^ piece.isWhite())){
 				
 				switch(piece.getPieceType()){
-					case p:validMoves.addAll(getPawnMoves(rank,col));
+					case p:validMoves.addAll(getPawnMoves(rank,col,enpassant,whiteMove));
 					break;
-					case q:validMoves.addAll(getQueenMoves(rank, col));
+					case q:validMoves.addAll(getQueenMoves(rank, col,whiteMove));
 					break;
-					case k:validMoves.addAll(getKingMoves(rank, col));
+					case k:validMoves.addAll(getKingMoves(rank, col,includeCastling,whiteMove));
 					break;
-					case r:validMoves.addAll(getRookMoves(rank, col));
+					case r:validMoves.addAll(getRookMoves(rank, col,whiteMove));
 					break;
-					case b:validMoves.addAll(getBishopMoves(rank, col));
+					case b:validMoves.addAll(getBishopMoves(rank, col,whiteMove));
 					break;
-					case n:validMoves.addAll(getKnightMoves(rank, col));
+					case n:validMoves.addAll(getKnightMoves(rank, col,whiteMove));
 					break;
 					default:
 						
@@ -91,43 +95,43 @@ public class MoveGenerator {
 	
 	
 	
-	public List<Move> getKnightMoves(int fromRank, int fromCol){
+	public List<Move> getKnightMoves(int fromRank, int fromCol,boolean whiteMove){
 		
 		List<Move> moves= new ArrayList<>();
 		if(fromRank > 1){
 			if(fromCol!=7){
-				addIfValid(moves, fromRank, fromCol, fromRank-2, fromCol+1);
+				addIfValid(moves, fromRank, fromCol, fromRank-2, fromCol+1,whiteMove);
 			}
 			if(fromCol!=0){
-				addIfValid(moves, fromRank, fromCol, fromRank-2, fromCol-1);
+				addIfValid(moves, fromRank, fromCol, fromRank-2, fromCol-1,whiteMove);
 			}			
 		}
 		
 		if(fromRank < 6){
 			if(fromCol!=7){
-				addIfValid(moves, fromRank, fromCol, fromRank+2, fromCol+1);
+				addIfValid(moves, fromRank, fromCol, fromRank+2, fromCol+1,whiteMove);
 			}
 			if(fromCol!=0){
-				addIfValid(moves, fromRank, fromCol, fromRank+2, fromCol-1);
+				addIfValid(moves, fromRank, fromCol, fromRank+2, fromCol-1,whiteMove);
 			}			
 		}		
 		
 		if(fromCol<6){
 			if(fromRank!=0){
-				addIfValid(moves, fromRank, fromCol, fromRank-1, fromCol+2);
+				addIfValid(moves, fromRank, fromCol, fromRank-1, fromCol+2,whiteMove);
 			}
 			if(fromRank!=7){
-				addIfValid(moves, fromRank, fromCol, fromRank+1, fromCol+2);
+				addIfValid(moves, fromRank, fromCol, fromRank+1, fromCol+2,whiteMove);
 			}
 			
 		}
 		
 		if(fromCol>1){
 			if(fromRank!=0){
-				addIfValid(moves, fromRank, fromCol, fromRank-1, fromCol-2);
+				addIfValid(moves, fromRank, fromCol, fromRank-1, fromCol-2,whiteMove);
 			}
 			if(fromRank!=7){
-				addIfValid(moves, fromRank, fromCol, fromRank+1, fromCol-2);
+				addIfValid(moves, fromRank, fromCol, fromRank+1, fromCol-2,whiteMove);
 			}
 			
 		}		
@@ -135,98 +139,167 @@ public class MoveGenerator {
 		return moves;
 		
 	}
-	public List<Move> getKingMoves(int rank, int col){
+	public List<Move> getKingMoves(int rank, int col,boolean includeCastling,boolean whiteMove){
 		
 		List<Move> moves= new ArrayList<>();
 		if(rank!=0){
-			addIfValid(moves,rank, col, rank-1, col);
+			addIfValid(moves,rank, col, rank-1, col,whiteMove);
 			if(col!=0){
-				addIfValid(moves,rank, col, rank-1, col-1);
+				addIfValid(moves,rank, col, rank-1, col-1,whiteMove);
 			}
 			if(col!=7){
-				addIfValid(moves,rank, col, rank-1, col+1);
+				addIfValid(moves,rank, col, rank-1, col+1,whiteMove);
 			}			
 		}
 		if(rank!=7){
-			addIfValid(moves,rank, col, rank+1, col);
+			addIfValid(moves,rank, col, rank+1, col,whiteMove);
 			if(col!=0){
-				addIfValid(moves,rank, col, rank+1, col-1);
+				addIfValid(moves,rank, col, rank+1, col-1,whiteMove);
 			}
 			if(col!=7){
-				addIfValid(moves,rank, col, rank+1, col+1);
+				addIfValid(moves,rank, col, rank+1, col+1,whiteMove);
 			}			
 		}
 		if(col!=7){
-			addIfValid(moves,rank, col, rank, col+1);
+			addIfValid(moves,rank, col, rank, col+1,whiteMove);
 		}
 		if(col!=0){
-			addIfValid(moves,rank, col, rank, col-1);
-		}				
+			addIfValid(moves,rank, col, rank, col-1,whiteMove);
+		}	
+		
+		if(includeCastling){
+			boolean shortCastle = false;
+			boolean longCastle = false;
+			int castleRank = 0;
+			if(whiteMove && board.isWhiteLongCastle()){
+				longCastle = true;
+			}
+			if(!whiteMove && board.isBlackLongCastle()){
+				longCastle = true;
+				castleRank = R;
+			}
+			if(whiteMove && board.isWhiteShortCastle()){
+				shortCastle = true;
+			}		
+			
+			if(!whiteMove && board.isBlackShortCastle()){
+				shortCastle = true;
+				castleRank = R;
+			}				
+			
+			if(longCastle){
+				for(int i = 3;i>=1;i--){
+					if(boardArray[castleRank][i]!=null){
+						longCastle = false;
+						break;
+					}
+				}
+			}
+			
+			if(shortCastle){
+				for(int i = 5;i<=6;i++){
+					if(boardArray[castleRank][i]!=null){
+						shortCastle = false;
+						break;
+					}
+				}
+			}
+			
+			if(shortCastle || longCastle){
+				List<Move> opponentMoves = getValidMoves(!whiteMove);
+				System.out.println("opponent moves  "+opponentMoves);
+				for(Move move: opponentMoves){
+					if(longCastle){
+						for(int i = 4;i>=0;i--){
+							if(move.toCol == i && move.toRank==castleRank){
+								longCastle = false;
+							}
+						}
+					}
+					if(shortCastle){
+						for(int i = 4;i<=7;i++){
+							if(move.toCol == i && move.toRank==castleRank){
+								shortCastle = false;
+							}
+						}					
+					}
+					
+				}
+			}
+			
+			if(longCastle){
+				addIfValid(moves,rank, col, rank, col-2	,whiteMove);
+			}
+			if(shortCastle){
+				addIfValid(moves,rank, col, rank, col+2,whiteMove);
+			}		
+		}
+		
 		return moves;
 		
 	}
-	public List<Move> getQueenMoves(int rank, int col)
+	public List<Move> getQueenMoves(int rank, int col,boolean whiteMove)
 	{
 		
 		List<Move> moves= new ArrayList<>();
 
 		//S
-		moves.addAll(getNorthernMoves(rank, col, -1, 0));
+		moves.addAll(getNorthernMoves(rank, col, -1, 0,whiteMove));
 		//N
-		moves.addAll(getNorthernMoves(rank, col, 1, R));
+		moves.addAll(getNorthernMoves(rank, col, 1, R,whiteMove));
 		//E
-		moves.addAll(getEasternMoves(rank, col, 1, C));
+		moves.addAll(getEasternMoves(rank, col, 1, C,whiteMove));
 		//W
-		moves.addAll(getEasternMoves(rank, col, -1, 0));
+		moves.addAll(getEasternMoves(rank, col, -1, 0,whiteMove));
 		//NE
-		moves.addAll(getDiagonalMoves(rank, col, 1, 1, R, C));
+		moves.addAll(getDiagonalMoves(rank, col, 1, 1, R, C,whiteMove));
 		//SW
-		moves.addAll(getDiagonalMoves(rank, col, -1, -1, 0, 0));
+		moves.addAll(getDiagonalMoves(rank, col, -1, -1, 0, 0,whiteMove));
 		//NW
-		moves.addAll(getDiagonalMoves(rank, col, 1, -1, R, 0));
+		moves.addAll(getDiagonalMoves(rank, col, 1, -1, R, 0,whiteMove));
 		//SE
-		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C));
+		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C,whiteMove));
 		
 		return moves;
 		
 	}
 
-	public List<Move> getBishopMoves(int rank, int col)
+	public List<Move> getBishopMoves(int rank, int col,boolean whiteMove)
 	{
 		
 		List<Move> moves= new ArrayList<>();
 		//NE
-		moves.addAll(getDiagonalMoves(rank, col, 1, 1, R, C));
+		moves.addAll(getDiagonalMoves(rank, col, 1, 1, R, C,whiteMove));
 		//SW
-		moves.addAll(getDiagonalMoves(rank, col, -1, -1, 0, 0));
+		moves.addAll(getDiagonalMoves(rank, col, -1, -1, 0, 0,whiteMove));
 		//NW
-		moves.addAll(getDiagonalMoves(rank, col, 1, -1, R, 0));
+		moves.addAll(getDiagonalMoves(rank, col, 1, -1, R, 0,whiteMove));
 		//SE
-		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C));
+		moves.addAll(getDiagonalMoves(rank, col, -1, 1, 0, C,whiteMove));
 		
 		return moves;
 		
 	}
 	
-	public List<Move> getRookMoves(int rank, int col)
+	public List<Move> getRookMoves(int rank, int col,boolean whiteMove)
 	{
 		
 		List<Move> moves= new ArrayList<>();
 
 		//S
-		moves.addAll(getNorthernMoves(rank, col, -1, 0));
+		moves.addAll(getNorthernMoves(rank, col, -1, 0,whiteMove));
 		//N
-		moves.addAll(getNorthernMoves(rank, col, 1, R));
+		moves.addAll(getNorthernMoves(rank, col, 1, R,whiteMove));
 		//E
-		moves.addAll(getEasternMoves(rank, col, 1, C));
+		moves.addAll(getEasternMoves(rank, col, 1, C,whiteMove));
 		//W
-		moves.addAll(getEasternMoves(rank, col, -1, 0));
+		moves.addAll(getEasternMoves(rank, col, -1, 0,whiteMove));
 	
 		return moves;
 		
 	}
 	
-	public List<Move> getNorthernMoves(int rank, int col, int direction, int limit)
+	public List<Move> getNorthernMoves(int rank, int col, int direction, int limit,boolean whiteMove)
 	{
 		List<Move> moves = new ArrayList<>();
 		for(int i =rank+direction; i*direction<= limit;i=i+direction ){
@@ -245,7 +318,7 @@ public class MoveGenerator {
 		
 	}
 	
-	public List<Move> getEasternMoves(int rank, int col, int direction, int limit)
+	public List<Move> getEasternMoves(int rank, int col, int direction, int limit,boolean whiteMove)
 	{
 		List<Move> moves = new ArrayList<>();
 		for(int i =col+direction; direction*i<= limit;i=i+direction ){
@@ -264,7 +337,7 @@ public class MoveGenerator {
 		
 	}	
 	
-	public List<Move> getDiagonalMoves(int rank, int col, int rankDirection, int colDirection, int rankLimit, int colLimit)
+	public List<Move> getDiagonalMoves(int rank, int col, int rankDirection, int colDirection, int rankLimit, int colLimit,boolean whiteMove)
 	{
 		List<Move> moves = new ArrayList<>();
 		for(int i=rank+rankDirection,j =col+colDirection; i*rankDirection<= rankLimit && colDirection*j<=colLimit ;i=i+rankDirection,j=j+colDirection ){
@@ -283,19 +356,18 @@ public class MoveGenerator {
 		
 	}	
 	
-	public void addIfValid(List<Move> moves, int fromRank, int fromCol, int toRank, int toCol){
+	public void addIfValid(List<Move> moves, int fromRank, int fromCol, int toRank, int toCol,boolean whiteMove){
 		Piece piece = boardArray[toRank][toCol];
 		if(piece == null || (piece.isWhite() ^ whiteMove) ){
 			moves.add(new Move(fromRank, fromCol, toRank, toCol));
 		}
 	}
 
-	public List<Move> getPawnMoves(int rank, int col)
+	public List<Move> getPawnMoves(int rank, int col,boolean enpassant,boolean whiteMove)
 	{
 		List<Move> moves= new ArrayList<>();
 		int direction = 1;
 		int distance = 1;
-		boolean whiteMove   = this.whiteMove;
 		if(!whiteMove){
 			direction = -1;
 		}
@@ -343,14 +415,6 @@ public class MoveGenerator {
 		
 	}
 	
-	
-	public void setWhiteMove(boolean whiteMove) {
-		this.whiteMove = whiteMove;
-	}
-	
-	public void setEnpassant(boolean enpassant) {
-		this.enpassant = enpassant;
-	}
 	
 	private List<Move> getAllPawnMoves(int fromRank, int fromCol,int toRank, int toCol )
 	{

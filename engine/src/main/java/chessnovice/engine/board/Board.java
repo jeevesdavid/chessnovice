@@ -497,8 +497,7 @@ public class Board {
 	{
 		MoveGenerator mg = new MoveGenerator(this);
 		// we need the moves of the side which is not moving
-		mg.setWhiteMove(!whiteMove);
-		for(Move move: mg.getValidMoves()){
+		for(Move move: mg.getValidMoves(!whiteMove)){
 			Piece piece = move.getCapturedPiece();
 			if(piece!=null && piece.getPieceType().equals(PieceType.k)){
 				return true;

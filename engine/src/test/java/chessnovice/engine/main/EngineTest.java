@@ -76,6 +76,19 @@ public class EngineTest extends TestCase{
 		 
 	}
 	
+/*	public void testTwinBishopMate()
+	{
+		
+		Engine.setPly(12);
+		Engine.setBoard("8/5b1K/8/4b3/6k1/8/8/8 b - - 62 36");
+		System.out.println(System.lineSeparator()+Engine.getBoard().toString());		
+		System.out.println(Engine.getBoard().getValidMoves());
+		Engine.go(-1);
+		System.out.println("Best move is "+Engine.getBestMove());
+		assertEquals(null, Engine.getBestMove());		
+		
+	}*/
+	
 	public void testSpeed()
 	{
 		Engine.setPly(7);
