@@ -27,7 +27,7 @@ public class EngineTest extends TestCase{
 	{
 		Engine.setPly(5);
 		Engine.setBoard("4k2K/5qP1/8/8/8/8/8/8 w - - 0 1");
-		Engine.go();
+		Engine.go(-1);
 		Move move = Engine.getBestMove();
 		System.out.println("Best move is "+move);
 		assertEquals("g7g8q", move.getMoveString());
@@ -57,7 +57,7 @@ public class EngineTest extends TestCase{
 	{
 		Engine.setPly(5);
 		Engine.setBoard("rr6/3R1Q2/5pk1/P3p1p1/1B5p/4PP1N/P6P/5K2 b - - 4 36");
-		Engine.go(1000*30);
+		Engine.go(-1);
 		System.out.println("Best move is "+Engine.getBestMove());
 		
 	}
@@ -89,18 +89,6 @@ public class EngineTest extends TestCase{
 		
 	}*/
 	
-	public void testSpeed()
-	{
-		Engine.setPly(7);
-		Engine.newGame();
-		Engine.getEngineMove(5*1000);
-		System.out.println(System.lineSeparator()+Engine.getBoard().toString());
-		System.out.println(Engine.getBestMove()+" : at ply "+Engine.getPositionDepth());
-		Engine.getEngineMove(10*1000);
-		System.out.println(System.lineSeparator()+Engine.getBoard().toString());
-		System.out.println(Engine.getBestMove()+" : at ply "+Engine.getPositionDepth());
-	
-	}
 	
 	public void testPV()
 	{
@@ -134,6 +122,27 @@ public class EngineTest extends TestCase{
 		Engine.move("f1b5");
 		System.out.println(Engine.eval());		
 	}
+	
+    public void testCastlingInSearch()
+    {
+    	String fen ="b3k2r/1ppppppp/8/8/8/8/1PPPPPPP/R3K2R b KQk - 0 30";
+    	Engine.setBoard(fen);
+    	Engine.setPly(7);
+    	Engine.go(-1);
+    	Move move = Engine.getBestMove();
+    	assertEquals("e8g8", move.getMoveString());
+    	
+    }	
+     
+    public void testCastlingInSearch2()
+    {
+    	String fen ="r6r/pb1p3p/1ppb1kp1/4p3/N1PnB3/P2P1N2/1P3PPP/R3K2R w KQ - 2 18";
+    	Engine.setBoard(fen);
+    	Engine.setPly(6);
+    	Engine.go(-1);
+    	Move move = Engine.getBestMove();
+    	
+    }    
 	
 	
 		

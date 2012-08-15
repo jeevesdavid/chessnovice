@@ -4,8 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.StringTokenizer;
 
+import javax.swing.DebugGraphics;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.sun.corba.se.impl.orbutil.concurrent.DebugMutex;
 
 public class Board {
 	
@@ -24,10 +28,10 @@ public class Board {
 	private boolean blackShortCastle = true;
 	private int moves = 0;
 	private int halfMoves =0;
+	private boolean debug = false;
+	private List<Move> allMoves = new ArrayList<>();
 	
-	
-	
-	
+
 	
 	
 	public static final Piece[][] initPosition = new Piece[8][8];
@@ -192,6 +196,11 @@ public class Board {
 	
 	@Override
 	public String toString() {
+		String sideToMove ="black";
+		if(isWhiteMove()){
+			sideToMove ="white";
+		}
+		
 		StringBuffer sbuf = new StringBuffer();
 		for(int rank=board.length-1;rank>=0;rank--){
 			for(int col=0;col<board[0].length;col++){
@@ -205,7 +214,17 @@ public class Board {
 			sbuf.append(System.lineSeparator()+System.lineSeparator());
 			
 		}
-		
+		sbuf.append(System.lineSeparator()+"Moves: "+moves);
+		sbuf.append(System.lineSeparator()+"Move History: "+moveHistory);
+		sbuf.append(System.lineSeparator()+"Side To Move: "+sideToMove);		
+		sbuf.append(System.lineSeparator()+"White Long: "+isWhiteLongCastle());
+		sbuf.append(System.lineSeparator()+"White Short: "+isWhiteLongCastle());
+		sbuf.append(System.lineSeparator()+"Black Long: "+isBlackLongCastle());
+		sbuf.append(System.lineSeparator()+"White piece list: "+getWhitePieces());
+		sbuf.append(System.lineSeparator()+"Black piece list: "+getBlackPieces());
+		if(debug){
+			sbuf.append(System.lineSeparator()+"All Search Moves: "+allMoves);
+		}
 		return sbuf.toString();
 	}
 	
@@ -232,9 +251,95 @@ public class Board {
 		move.setCapturedPiece(capturedPiece);
 		return move;
 	}
+
+	public void checkBoardState(Move move, String  when){
+		
+
+		boolean mismatch = false;
+		for(int rank=0;rank<board.length;rank++){
+			for(int col=0;col<board[0].length;col++){
+				Piece piece = board[rank][col];
+				if(piece!=null){
+					if(piece.isWhite()){
+						if(!whitePieces.contains(piece)){
+							mismatch = true;
+							break;
+						}
+					}
+					if(!piece.isWhite()){
+						if(!blackPieces.contains(piece)){
+							mismatch = true;
+							break;
+						}
+					}
+				}
+			}
+		}
+		
+		if(mismatch){
+			
+
+			log.info("Inconsistency detected "+when+"move "+move.toBigString());
+
+			log.info(System.lineSeparator()+""+toString());
+			
+		}	
+	}
+	
+	public void checkBoardStateOld(Move move, String  when){
+		
+		int wpCount = 0;
+		int wkCount = 0;
+		int wqCount = 0;
+		int wbCount = 0;
+		int wnCount = 0;
+		int wrCount = 0;
+		int bpCount = 0;
+		int bkCount = 0;
+		int bqCount = 0;
+		int bbCount = 0;
+		int bnCount = 0;
+		int brCount = 0;
+		for(int rank=0;rank<board.length;rank++){
+			for(int col=0;col<board[0].length;col++){
+				Piece piece = board[rank][col];
+				if(piece!=null){
+					switch(piece){
+					case W_PN: wpCount++; break;
+					case B_PN: bpCount++; break;
+					case W_KT: wnCount++; break;
+					case B_KT: bnCount++; break;
+					case W_BP: wbCount++; break;
+					case B_BP: bbCount++;break;
+					case W_RK: wrCount++;break;
+					case B_RK: brCount++;break;
+					case W_QN: wqCount++;break;
+					case B_QN: bqCount++;break;
+					case W_KG: wkCount++;break;
+					case B_KG: bkCount++;break;
+					}					
+				}
+			}
+		}
+		
+		if(bpCount > 8 || wpCount > 8 || wrCount > 2 || brCount > 2 
+				|| wnCount > 2 || bnCount > 2 || wbCount > 2 || bbCount > 2
+				|| wqCount > 1 || bqCount > 1 || wkCount > 1 || bkCount > 1){
+			
+
+			log.info("Extra piece detected "+when+"move "+move.toBigString());
+
+			log.info(System.lineSeparator()+""+toString());
+			
+		}	
+	}
 	
 	public void  move(Move move){
 		
+		
+		if(debug){
+			checkBoardState(move,"before");
+		}		
 		int toRank = move.getToRank();
 		int fromRank = move.getFromRank();
 		int toCol = move.getToCol();
@@ -246,9 +351,13 @@ public class Board {
 		Piece movingPiece = board[fromRank][fromCol];
 		
 		if(whiteMove != movingPiece.isWhite()){
-			log.error("move() - Invalid move. only white should move on white's turn");
+			log.error("move() - Invalid move. only white should move on white's turn "+movingPiece+" move "+move.toString());
 			System.out.println("Invalid move. only white should move on white's turn");
-			return;
+			log.error(System.lineSeparator()+toString());
+			throw new RuntimeException("Invalid move. only white should move on white's turn");
+		}
+		if(debug){
+			allMoves.add(move);
 		}
 		if(!whiteMove){
 			moves++;
@@ -321,15 +430,17 @@ public class Board {
 		
 		
 		//white castling status
-		if(whiteMove && whiteLongCastle){
-			if(fromCol == 0 && fromRank == 0){
-				whiteLongCastle = false;
-				move.setLoosesLongCastling(true);
+		if(whiteLongCastle){
+			if(whiteMove){			
+				if(fromCol == 0 && fromRank == 0){
+					whiteLongCastle = false;
+					move.setLoosesLongCastling(true);
+				}
+				if(fromCol == 4 && fromRank == 0){
+					whiteLongCastle = false;
+					move.setLoosesLongCastling(true);
+				}			
 			}
-			if(fromCol == 4 && fromRank == 0){
-				whiteLongCastle = false;
-				move.setLoosesLongCastling(true);
-			}			
 		}
 		
 		if(whiteMove && whiteShortCastle){
@@ -392,6 +503,9 @@ public class Board {
 		}
 		
 		whiteMove=!whiteMove;
+		if(debug){
+			checkBoardState(move,"after");
+		}
 	}
 	
 	
@@ -401,6 +515,12 @@ public class Board {
 			return;
 		}
 		Move move = moveHistory.get(moveListIndex);
+		if(debug){
+			checkBoardState(move,"before undo of");		
+		}		
+		if(debug){
+			allMoves.remove(move);
+		}
 		int toRank = move.getToRank();
 		int fromRank = move.getFromRank();
 		int toCol = move.getToCol();
@@ -486,6 +606,10 @@ public class Board {
 		}
 		moveHistory.remove(moveListIndex);
 		moveListIndex--;
+		
+		if(debug){
+			checkBoardState(move,"after undo of");		
+		}
 		
 	}
 	

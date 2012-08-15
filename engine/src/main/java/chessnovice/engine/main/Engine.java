@@ -7,6 +7,10 @@ import java.util.Random;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.sun.imageio.plugins.wbmp.WBMPMetadataFormat;
+
+import sun.awt.windows.WBufferStrategy;
+
 import chessnovice.engine.board.Board;
 import chessnovice.engine.board.Move;
 import chessnovice.engine.board.MoveGenerator;
@@ -126,6 +130,15 @@ public class Engine {
 		MoveGenerator mgw = new MoveGenerator(board);
 		MoveGenerator mgb = new MoveGenerator(board);
 		//int pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
+		
+		// opening
+		if(board.getMoves()<20){
+			Move lastMove = board.getLastMove();
+			//incentive for castling
+			if(lastMove !=null && (lastMove.isLongCastling() || lastMove.isShortCastling())){
+				eval = eval +0.4f;
+			}
+		}
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				Piece piece = array[rank][col];
@@ -149,6 +162,8 @@ public class Engine {
 				}
 			}
 		}
+		
+
 		eval = eval +0.1f*whiteSquares;		
 		eval =  (float)(eval+(new Random().nextFloat())*0.01);
 		if(!board.isWhiteMove()){
@@ -173,6 +188,7 @@ public class Engine {
 			Engine.positionEval= INVALID;
 			Engine.positionDepth = 0;
 			for(int i = 1;i<=ply;i++){
+			//for(int i = ply;i<=ply;i++){
 				lastBestMove  = Engine.bestMove;
 				Engine.bestMove = null;
 				List<Move> temp = new ArrayList<>();
@@ -202,6 +218,7 @@ public class Engine {
 		}
 		catch (Exception e) {
 			logger.error("search - unexpected error", e);
+			logger.error(System.lineSeparator()+board.toString());
 		}
 /*		List<Move> temp = new ArrayList<>();
 		if(board.isWhiteMove()){
@@ -330,6 +347,9 @@ public class Engine {
 				}				
 
 			}
+			if(ply == maxPly){
+				//System.out.println(move.getMoveString()+":"+tempEval+": "+localPvMoves.toString());
+			}			
 			
 			
 			logger.trace(toMove+">:search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);

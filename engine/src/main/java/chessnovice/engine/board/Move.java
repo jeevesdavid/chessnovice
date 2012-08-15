@@ -180,11 +180,12 @@ public class Move {
 		return (char)(intOfA+col)+"";
 	}
 	
-	public String getMoveString()
-	{
-		this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
-		if(promotedPieceType!=null){
-			move+=promotedPieceType.toString();
+	public String getMoveString(){
+		if(move==null || move.length()<=0){
+			this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
+			if(promotedPieceType!=null){
+				move+=promotedPieceType.toString();
+			}
 		}
 		return move;
 	}
@@ -211,11 +212,23 @@ public class Move {
 	
 	@Override
 	public String toString() {
-		this.move = colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank);
+		return getMoveString();
+	}
+	
+	public String toBigString(){
+		StringBuffer stringBuf = new StringBuffer();
+		stringBuf.append(colToChar(fromCol)+rankToChar(fromRank)+colToChar(toCol)+rankToChar(toRank));
 		if(promotedPieceType!=null){
-			move+=promotedPieceType.toString();
+			stringBuf.append(promotedPieceType.toString()+System.lineSeparator());
 		}
-		return move + "("+fromRank+","+fromCol+")==>("+toRank+","+toCol+")";
+		stringBuf.append("loosesLongCastling:"+loosesLongCastling);
+		stringBuf.append(" ,loosesShortCastling:"+loosesShortCastling);
+		stringBuf.append(" ,shortCastling:"+shortCastling);
+		stringBuf.append(" ,longCastling:"+longCastling);
+		stringBuf.append(" ,enpassantCapture:"+enpassantCapture);
+		stringBuf.append(" ,allowsEnpassant:"+allowsEnpassant);
+		stringBuf.append(" ,pawnPromoted:"+pawnPromoted+" as "+promotedPieceType);
+		return stringBuf.toString();		
 	}
 	
 	public static boolean isValidMove(String moveString){

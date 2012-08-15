@@ -187,6 +187,21 @@ public class MoveGenerator {
 				castleRank = R;
 			}				
 			
+			//check for existence of rook
+			if(longCastle){
+				Piece piece = boardArray[castleRank][0];
+				if(piece ==null || !piece.getPieceType().equals(PieceType.r)){
+					longCastle = false;
+				}
+			}
+			
+			if(shortCastle){
+				Piece piece = boardArray[castleRank][C];
+				if(piece == null || !piece.getPieceType().equals(PieceType.r)){
+					shortCastle = false;
+				}				
+			}
+			
 			if(longCastle){
 				for(int i = 3;i>=1;i--){
 					if(boardArray[castleRank][i]!=null){
@@ -207,7 +222,6 @@ public class MoveGenerator {
 			
 			if(shortCastle || longCastle){
 				List<Move> opponentMoves = getValidMoves(!whiteMove);
-				System.out.println("opponent moves  "+opponentMoves);
 				for(Move move: opponentMoves){
 					if(longCastle){
 						for(int i = 4;i>=0;i--){
@@ -398,7 +412,7 @@ public class MoveGenerator {
 			}
 			
 		}
-		if(enpassant){
+		if(enpassant & this.enpassant){
 			if(lastMove.toRank==rank){
 				if(lastMove.toCol - col == 1){
 					moves.add(new Move(rank,col,rank+direction,col+1));
