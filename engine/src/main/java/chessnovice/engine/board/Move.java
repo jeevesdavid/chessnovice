@@ -11,16 +11,22 @@ public class Move {
 	private String move = "";
 	private Piece capturedPiece = null;
 	private PieceType promotedPieceType = null;
-	private boolean loosesLongCastling;
-	private boolean loosesShortCastling;
+	private boolean loosesLongCastling = false;
+	private boolean loosesShortCastling = false;
 	private boolean shortCastling = false;
 	private boolean longCastling = false;
 	private boolean enpassantCapture = false;
 	private boolean allowsEnpassant = false;
 	private boolean pawnPromoted = false;
+	private boolean undo = false;
 
 	private static int intOfA = (int)'a';
 	
+	
+	public Move(boolean undo, Move move){
+		this(move.getMoveString());
+		this.undo = undo;
+	}
 	public Move(String moveInp)
 	{
 		this.move=moveInp.toLowerCase().trim();
@@ -198,8 +204,14 @@ public class Move {
 		}
 		else if(obj instanceof Move){
 			Move other = (Move)obj;
-			if(getMoveString().equals(other.getMoveString())){
-				return true;
+			if(getMoveString().equals(other.getMoveString()) && (enpassantCapture == other.enpassantCapture)){
+				if(capturedPiece == other.capturedPiece){
+					return true;
+				}
+				else if(capturedPiece!=null && capturedPiece.equals(other.capturedPiece)){
+					return true;
+				}
+				return false;
 			}
 			else{
 				return false;
@@ -212,6 +224,9 @@ public class Move {
 	
 	@Override
 	public String toString() {
+		if(undo){
+			return "undoing" + getMoveString();
+		}
 		return getMoveString();
 	}
 	
@@ -221,7 +236,10 @@ public class Move {
 		if(promotedPieceType!=null){
 			stringBuf.append(promotedPieceType.toString()+System.lineSeparator());
 		}
-		stringBuf.append("loosesLongCastling:"+loosesLongCastling);
+		if(capturedPiece!=null){
+			stringBuf.append("captured piece "+capturedPiece+System.lineSeparator());
+		}		
+		stringBuf.append(" ,loosesLongCastling:"+loosesLongCastling);
 		stringBuf.append(" ,loosesShortCastling:"+loosesShortCastling);
 		stringBuf.append(" ,shortCastling:"+shortCastling);
 		stringBuf.append(" ,longCastling:"+longCastling);

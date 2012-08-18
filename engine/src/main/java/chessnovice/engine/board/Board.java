@@ -1,15 +1,13 @@
 package chessnovice.engine.board;
 
+import static chessnovice.engine.board.Constants.R;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.StringTokenizer;
 
-import javax.swing.DebugGraphics;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.sun.corba.se.impl.orbutil.concurrent.DebugMutex;
 
 public class Board {
 	
@@ -247,12 +245,16 @@ public class Board {
 				capturedPiece = board[toRank+1][toCol];
 			}
 			move.setEnpassantCapture(true);
+			if(capturedPiece == null || !capturedPiece.getPieceType().equals(PieceType.p)){
+				throw new RuntimeException("Invalid enpassant capture "+capturedPiece);
+				
+			}			
 		}
 		move.setCapturedPiece(capturedPiece);
 		return move;
 	}
 
-	public void checkBoardState(Move move, String  when){
+	public void checkBoardState(Move move, String  when, Piece movingPiece){
 		
 
 		boolean mismatch = false;
@@ -275,15 +277,38 @@ public class Board {
 				}
 			}
 		}
+		boolean print = false;
 		
 		if(mismatch){
-			
-
+			print = true;
 			log.info("Inconsistency detected "+when+"move "+move.toBigString());
-
+		}
+		if(isWhiteLongCastle() || isWhiteShortCastle()){
+			Piece piece = board[0][4];
+			if(piece == null || !piece.equals(Piece.W_KG)){
+				print = true;
+				log.info("wrong white castling status detected "+when+"move "+move.toBigString());				
+			}
+		}
+		
+		if(isBlackLongCastle() || isBlackShortCastle()){
+			Piece piece = board[R][4];
+			if(piece == null || !piece.equals(Piece.B_KG)){
+				print = true;
+				log.info("wrong black castling status detected "+when+"move "+move.toBigString());				
+			}
+		}		
+		
+		if(print){
+			log.info("moving piece: "+movingPiece);
 			log.info(System.lineSeparator()+""+toString());
-			
-		}	
+			try {
+				throw new RuntimeException("board status warning info!");
+			} catch (Exception e) {
+				log.info("For Info ",e);
+			}
+		}
+		
 	}
 	
 	public void checkBoardStateOld(Move move, String  when){
@@ -337,278 +362,316 @@ public class Board {
 	public void  move(Move move){
 		
 		
-		if(debug){
-			checkBoardState(move,"before");
-		}		
-		int toRank = move.getToRank();
-		int fromRank = move.getFromRank();
-		int toCol = move.getToCol();
-		int fromCol = move.getFromCol();
-		
-		//log.trace("move()- WHITE? "+whiteMove+": "+move.toString());
-		
-		Piece capturedPiece = board[toRank][toCol];
-		Piece movingPiece = board[fromRank][fromCol];
-		
-		if(whiteMove != movingPiece.isWhite()){
-			log.error("move() - Invalid move. only white should move on white's turn "+movingPiece+" move "+move.toString());
-			System.out.println("Invalid move. only white should move on white's turn");
-			log.error(System.lineSeparator()+toString());
-			throw new RuntimeException("Invalid move. only white should move on white's turn");
-		}
-		if(debug){
-			allMoves.add(move);
-		}
-		if(!whiteMove){
-			moves++;
-		}
-		halfMoves++;
-		
-		//check if move is enpassant and remove the pawn
-		if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
-			if(whiteMove){
-				capturedPiece = board[toRank-1][toCol];
-				board[toRank-1][toCol] = null;
-				
-			}
-			else{
-				capturedPiece = board[toRank+1][toCol];
-				board[toRank+1][toCol] = null;
-			}
-			move.setEnpassantCapture(true);
-		}
-		
-		move.setCapturedPiece(capturedPiece);
-		if(move.isPawnPromoted()){
-			board[toRank][toCol] = Piece.getPiece(move.getPromotedPieceType(),whiteMove);
-		}
-		else{
-			board[toRank][toCol] = board[fromRank][fromCol];
-		}
-		
-		board[fromRank][fromCol]=null;
-		moveHistory.add(move);
-		moveListIndex++;
-		if(capturedPiece!=null){
-			if(capturedPiece.isWhite()){
-				whitePieces.remove(capturedPiece);
-			}
-			else{
-				blackPieces.remove(capturedPiece);
-			}
-		}
-		
-	
-		//check if move is  a castle and move the rook.
-		
-		if(fromRank == 0 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.W_KG) ){
-			move.setShortCastling(true);
-			board[0][7] = null;
-			board[0][5] = Piece.W_RK;
-		}
-		
-		if(fromRank == 0 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.W_KG) ){
-			move.setLongCastling(true);
-			board[0][0] = null;
-			board[0][3] = Piece.W_RK;
-		}		
-		
-		if(fromRank == 7 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.B_KG) ){
-			move.setShortCastling(true);
-			board[7][7] = null;
-			board[7][5] = Piece.B_RK;
-		}
-		
-		if(fromRank == 7 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.B_KG) ){
-			move.setLongCastling(true);
-			board[7][0] = null;
-			board[7][3] = Piece.B_RK;
-		}		
-		
+		try {
 
-		
-		
-		
-		//white castling status
-		if(whiteLongCastle){
-			if(whiteMove){			
-				if(fromCol == 0 && fromRank == 0){
-					whiteLongCastle = false;
-					move.setLoosesLongCastling(true);
+			int toRank = move.getToRank();
+			int fromRank = move.getFromRank();
+			int toCol = move.getToCol();
+			int fromCol = move.getFromCol();
+			
+			//log.trace("move()- WHITE? "+whiteMove+": "+move.toString());
+			
+			
+			if(move.isEnpassantCapture() && !move.getCapturedPiece().getPieceType().equals(PieceType.p)){
+				throw new RuntimeException("Invalid enpassant capture");
+			}
+			
+			Piece capturedPiece = board[toRank][toCol];
+			Piece movingPiece = board[fromRank][fromCol];
+			if(debug){
+				checkBoardState(move,"before",movingPiece);
+			}					
+			if(whiteMove != movingPiece.isWhite()){
+				log.error("move() - Invalid move. only white should move on white's turn "+movingPiece+" move "+move.toString());
+				System.out.println("Invalid move. only white should move on white's turn");
+				log.error(System.lineSeparator()+toString());
+				throw new RuntimeException("Invalid move. only white should move on white's turn");
+			}
+			if(debug){
+				allMoves.add(move);
+			}
+			if(!whiteMove){
+				moves++;
+			}
+			halfMoves++;
+			
+			//check if move is enpassant and remove the pawn
+			if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
+				if(whiteMove){
+					capturedPiece = board[toRank-1][toCol];
+					board[toRank-1][toCol] = null;
+					
+				}
+				else{
+					capturedPiece = board[toRank+1][toCol];
+					board[toRank+1][toCol] = null;
+				}
+				move.setEnpassantCapture(true);
+			}
+			
+			move.setCapturedPiece(capturedPiece);
+			if(move.isPawnPromoted()){
+				board[toRank][toCol] = Piece.getPiece(move.getPromotedPieceType(),whiteMove);
+			}
+			else{
+				board[toRank][toCol] = board[fromRank][fromCol];
+			}
+			
+			board[fromRank][fromCol]=null;
+			moveHistory.add(move);
+			moveListIndex++;
+			if(capturedPiece!=null){
+				if(capturedPiece.isWhite()){
+					whitePieces.remove(capturedPiece);
+				}
+				else{
+					blackPieces.remove(capturedPiece);
+				}
+			}
+			
+
+			//check if move is  a castle and move the rook.
+			
+			if(fromRank == 0 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.W_KG) ){
+				move.setShortCastling(true);
+				board[0][7] = null;
+				board[0][5] = Piece.W_RK;
+			}
+			
+			if(fromRank == 0 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.W_KG) ){
+				move.setLongCastling(true);
+				board[0][0] = null;
+				board[0][3] = Piece.W_RK;
+			}		
+			
+			if(fromRank == 7 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.B_KG) ){
+				move.setShortCastling(true);
+				board[7][7] = null;
+				board[7][5] = Piece.B_RK;
+			}
+			
+			if(fromRank == 7 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.B_KG) ){
+				move.setLongCastling(true);
+				board[7][0] = null;
+				board[7][3] = Piece.B_RK;
+			}		
+			
+
+			
+			
+			
+			//white castling status
+			if(whiteLongCastle){
+				if(whiteMove){			
+					if(fromCol == 0 && fromRank == 0){
+						whiteLongCastle = false;
+						move.setLoosesLongCastling(true);
+					}
+					if(fromCol == 4 && fromRank == 0){
+						whiteLongCastle = false;
+						move.setLoosesLongCastling(true);
+					}
+					//hack to ensure we do not castle when
+					//castling right is lost by opponent capturing a rook
+					if(toCol == 0 && toRank == 0){
+						whiteLongCastle = false;
+						move.setLoosesLongCastling(true);
+					}				
+				}
+			}
+			
+			if(whiteMove && whiteShortCastle){
+				
+				if(fromCol == 7 && fromRank == 0){
+					whiteShortCastle = false;
+					move.setLoosesShortCastling(true);
 				}
 				if(fromCol == 4 && fromRank == 0){
-					whiteLongCastle = false;
+					whiteShortCastle = false;
+					move.setLoosesShortCastling(true);
+				}			
+				if(toCol == 7 && toRank == 0){
+					whiteShortCastle = false;
+					move.setLoosesShortCastling(true);
+				}			
+			}		
+			//black castling status
+			if(!whiteMove && blackLongCastle){
+				
+				if(fromCol == 0 && fromRank == 7){
+					blackLongCastle = false;
+					move.setLoosesLongCastling(true);
+				}
+				if(fromCol == 4 && fromRank == 7){
+					blackLongCastle = false;
+					move.setLoosesLongCastling(true);
+				}			
+				if(toCol == 0 && toRank == 7){
+					blackLongCastle = false;
 					move.setLoosesLongCastling(true);
 				}			
 			}
-		}
-		
-		if(whiteMove && whiteShortCastle){
 			
-			if(fromCol == 7 && fromRank == 0){
-				whiteShortCastle = false;
-				move.setLoosesShortCastling(true);
-			}
-			if(fromCol == 4 && fromRank == 0){
-				whiteShortCastle = false;
-				move.setLoosesShortCastling(true);
-			}			
-		}		
-		//black castling status
-		if(!whiteMove && blackLongCastle){
+			if(!whiteMove && blackShortCastle){
+				
+				if(fromCol == 7 && fromRank == 7){
+					blackShortCastle = false;
+					move.setLoosesShortCastling(true);
+				}
+				if(fromCol == 4 && fromRank == 7){
+					blackShortCastle = false;
+					move.setLoosesShortCastling(true);
+				}			
+				if(toCol == 7 && toRank == 7){
+					blackShortCastle = false;
+					move.setLoosesShortCastling(true);
+				}			
+			}		
+			// end castling code
 			
-			if(fromCol == 0 && fromRank == 7){
-				blackLongCastle = false;
-				move.setLoosesLongCastling(true);
+			//check for enpassant possibility
+			boolean enpassant = false;
+			if(movingPiece.equals(Piece.W_PN)){
+				if((fromRank - toRank)==-2){
+					enpassant = true;
+					
+				}
 			}
-			if(fromCol == 4 && fromRank == 7){
-				blackLongCastle = false;
-				move.setLoosesLongCastling(true);
-			}			
-		}
-		
-		if(!whiteMove && blackShortCastle){
-			
-			if(fromCol == 7 && fromRank == 7){
-				blackShortCastle = false;
-				move.setLoosesShortCastling(true);
-			}
-			if(fromCol == 4 && fromRank == 7){
-				blackShortCastle = false;
-				move.setLoosesShortCastling(true);
-			}			
-		}		
-		// end castling code
-		
-		//check for enpassant possibility
-		boolean enpassant = false;
-		if(movingPiece.equals(Piece.W_PN)){
-			if((fromRank - toRank)==-2){
-/*				int attackPawnCol = toCol + 1;
-				if(attackPawnCol<=7 && Piece.B_PN.equals(board[toRank][attackPawnCol])){
+			if(movingPiece.equals(Piece.B_PN)){
+				if((fromRank - toRank)== 2){
 					enpassant=true;
 				}
-				attackPawnCol = toCol + 1;*/
-				enpassant = true;
-				
 			}
-		}
-		if(movingPiece.equals(Piece.B_PN)){
-			if((fromRank - toRank)== 2){
-				enpassant=true;
+			if(enpassant){
+				move.setAllowsEnpassant(true);
 			}
-		}
-		if(enpassant){
-			move.setAllowsEnpassant(true);
-		}
-		
-		whiteMove=!whiteMove;
-		if(debug){
-			checkBoardState(move,"after");
+			
+			whiteMove=!whiteMove;
+			if(debug){
+				checkBoardState(move,"after",movingPiece);
+			}
+			
+			if(move.isEnpassantCapture() && !move.getCapturedPiece().getPieceType().equals(PieceType.p)){
+				throw new RuntimeException("Invalid  enpassant capture detected");
+			}
+			
+			
+		} catch (Exception e) {
+			log.error("Failed to make move "+move.toBigString(),e);
+			throw e;
 		}
 	}
 	
 	
 	public void  undoMove(){
-		
-		if(moveListIndex==-1){
-			return;
-		}
-		Move move = moveHistory.get(moveListIndex);
-		if(debug){
-			checkBoardState(move,"before undo of");		
-		}		
-		if(debug){
-			allMoves.remove(move);
-		}
-		int toRank = move.getToRank();
-		int fromRank = move.getFromRank();
-		int toCol = move.getToCol();
-		int fromCol = move.getFromCol();
-		
-		whiteMove=!whiteMove;
-		if(!whiteMove){
-			moves--;
-		}
-		halfMoves--;		
-		
-		if(move.isPawnPromoted()){
-			board[fromRank][fromCol] = Piece.getPiece(PieceType.p, whiteMove);
+		Move move = null;
+		try {
+			if(moveListIndex==-1){
+				return;
+			}
+			move = moveHistory.get(moveListIndex);
+			if(debug){
+				checkBoardState(move,"before undo of",board[move.toRank][move.toCol]);
+				//allMoves.add(new Move(true,move));
+				allMoves.remove(move);				
+			}		
+			int toRank = move.getToRank();
+			int fromRank = move.getFromRank();
+			int toCol = move.getToCol();
+			int fromCol = move.getFromCol();
 			
-		}
-		else{
-			board[fromRank][fromCol] = board[toRank][toCol];
-		}
-		
-		Piece capturedPiece = move.getCapturedPiece();
-		if(move.isEnpassantCapture()){
-			if(whiteMove){
-				board[toRank-1][toCol]=move.getCapturedPiece();
-				
-			}else{
-				board[toRank+1][toCol]=move.getCapturedPiece();
+			whiteMove=!whiteMove;
+			if(!whiteMove){
+				moves--;
 			}
-			board[toRank][toCol]=null;
+			halfMoves--;		
 			
-		}
-		else{
-			board[toRank][toCol]=move.getCapturedPiece();
-		}
-		if(capturedPiece!=null){
-			if(capturedPiece.isWhite()){
-				whitePieces.add(capturedPiece);
-			}
-			else{
-				blackPieces.add(capturedPiece);
-			}			
-		}
-		
-		//If it was a castle move the rook back to base.
-		if(move.isShortCastling()){
-			if(whiteMove){
-				board[0][7] = Piece.W_RK;
-				board[0][5] = null;				
+			if(move.isPawnPromoted()){
+				board[fromRank][fromCol] = Piece.getPiece(PieceType.p, whiteMove);
 				
 			}
 			else{
-				board[7][7] = Piece.B_RK;
-				board[7][5] = null;						
+				board[fromRank][fromCol] = board[toRank][toCol];
+			}
+			
+			Piece capturedPiece = move.getCapturedPiece();
+			if(move.isEnpassantCapture()){
+				if(whiteMove){
+					board[toRank-1][toCol]=move.getCapturedPiece();
+					
+				}else{
+					board[toRank+1][toCol]=move.getCapturedPiece();
+				}
+				board[toRank][toCol]=null;
 				
 			}
-		}
-		if(move.isLongCastling()){
-			if(whiteMove){
-				board[0][0] = Piece.W_RK;
-				board[0][3] = null;				
-			}
 			else{
-				board[7][0] = Piece.B_RK;
-				board[7][3] = null;						
+				board[toRank][toCol]=move.getCapturedPiece();
 			}
-		}
-		
-		//castling status code
-		if(move.isLoosesLongCastling()){
-			if(whiteMove){
-				whiteLongCastle = true;
+			if(capturedPiece!=null){
+				if(capturedPiece.isWhite()){
+					whitePieces.add(capturedPiece);
+				}
+				else{
+					blackPieces.add(capturedPiece);
+				}			
 			}
-			else{
-				blackLongCastle = true;
+			
+			//If it was a castle move the rook back to base.
+			if(move.isShortCastling()){
+				if(whiteMove){
+					board[0][7] = Piece.W_RK;
+					board[0][5] = null;				
+					
+				}
+				else{
+					board[7][7] = Piece.B_RK;
+					board[7][5] = null;						
+					
+				}
 			}
-		}
-		if(move.isLoosesShortCastling()){
-			if(whiteMove){
-				whiteShortCastle = true;
+			if(move.isLongCastling()){
+				if(whiteMove){
+					board[0][0] = Piece.W_RK;
+					board[0][3] = null;				
+				}
+				else{
+					board[7][0] = Piece.B_RK;
+					board[7][3] = null;						
+				}
 			}
-			else{
-				blackShortCastle = true;
-			}			
-		}
-		moveHistory.remove(moveListIndex);
-		moveListIndex--;
-		
-		if(debug){
-			checkBoardState(move,"after undo of");		
+			
+			//castling status code
+			if(move.isLoosesLongCastling()){
+				if(whiteMove){
+					whiteLongCastle = true;
+				}
+				else{
+					blackLongCastle = true;
+				}
+			}
+			if(move.isLoosesShortCastling()){
+				if(whiteMove){
+					whiteShortCastle = true;
+				}
+				else{
+					blackShortCastle = true;
+				}			
+			}
+			moveHistory.remove(moveListIndex);
+			moveListIndex--;
+			
+
+			if(debug){
+				checkBoardState(move,"after undo of",board[move.fromRank][move.fromCol]);		
+			}
+
+		} 
+		catch (Exception e) {
+
+			log.error("Failed to undo move "+move.toBigString(),e);
+			throw e;
+
 		}
 		
 	}
@@ -654,6 +717,10 @@ public class Board {
 		else{
 			return null;
 		}
+	}
+	
+	public List<Move> getAllMoves() {
+		return allMoves;
 	}
 	
 	public Piece[][] getBoard() {

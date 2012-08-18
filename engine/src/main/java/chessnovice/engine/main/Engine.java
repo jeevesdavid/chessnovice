@@ -34,13 +34,14 @@ public class Engine {
 	private static boolean forceMode = false;
 	private static Board board =  new Board();
 	private static int ply=11;
-	private static int qply=3;
+	private static int qply=5;
 	private static long timePerMove = 1000*45;
 	private static Move bestMove = null;
 	private static float positionEval = INVALID;
 	private static float positionDepth = 0;
 	private static List<Move> globalPvMoves = new ArrayList<>();
 	private static boolean stopSearch = false;
+	private static boolean iterativeDeepening = true;
 	//private  Queue<CECPEngineCommand> commandQueue = ;
 	
 	
@@ -165,7 +166,7 @@ public class Engine {
 		
 
 		eval = eval +0.1f*whiteSquares;		
-		eval =  (float)(eval+(new Random().nextFloat())*0.01);
+		eval =  (float)(eval+(new Random().nextFloat())*0.001);
 		if(!board.isWhiteMove()){
 			eval = -eval;
 		}
@@ -187,11 +188,16 @@ public class Engine {
 			setStopSearch(false);
 			Engine.positionEval= INVALID;
 			Engine.positionDepth = 0;
-			for(int i = 1;i<=ply;i++){
+			int startply = ply;
+			if(iterativeDeepening){
+				startply = 1;
+			}
+			for(int i = startply;i<=ply;i++){
 			//for(int i = ply;i<=ply;i++){
 				lastBestMove  = Engine.bestMove;
 				Engine.bestMove = null;
 				List<Move> temp = new ArrayList<>();
+				//logger.info("position before search "+System.lineSeparator()+board.toString());
 				Engine.positionEval = alphaBeta(i, -INFINITY, +INFINITY, temp, i);
 				Engine.positionDepth = i;
 				String bm ="";
@@ -237,47 +243,6 @@ public class Engine {
 		Engine.stopSearch = stopSearch;
 	}
 	
-	public static float quiescentSearch(float alpha, float beta, int qPly){
-		
-		float stand_pat = eval();
-		if(qPly ==0){
-			return stand_pat;
-		}
-		if(stand_pat >= beta ){
-			return beta;
-		}
-		if(stand_pat > alpha ){
-			alpha = stand_pat;
-		}
-		String toMove = "black";
-		if(board.isWhiteMove()){
-			toMove="white";
-		}
-		
-		List<Move> captures = board.getCaptures();
-		for(Move capture: captures){
-			if(stopSearch){
-				throw new SearchStoppedException();
-			}
-			board.move(capture);
-			float tempEval= 0;
-			if(capture.getCapturedPiece().equals(PieceType.k)){
-				tempEval = INFINITY;
-			}
-			else{
-				tempEval = -quiescentSearch(-beta, -alpha,qPly-1);
-			}
-			board.undoMove();
-			if(tempEval >= beta){
-				return beta;
-			}
-			if(tempEval > alpha){
-				alpha = tempEval;
-			}
-			
-		}
-		return alpha;
-	}
 	
 
 	public static float alphaBeta(int ply, float alpha, float beta,List<Move>pvMoves,int maxPly){
@@ -397,6 +362,47 @@ public class Engine {
 		
 		
 	}
+	public static float quiescentSearch(float alpha, float beta, int qPly){
+		
+		float stand_pat = eval();
+		if(qPly ==0){
+			return stand_pat;
+		}
+		if(stand_pat >= beta ){
+			return beta;
+		}
+		if(stand_pat > alpha ){
+			alpha = stand_pat;
+		}
+		String toMove = "black";
+		if(board.isWhiteMove()){
+			toMove="white";
+		}
+		
+		List<Move> captures = board.getCaptures();
+		for(Move capture: captures){
+			if(stopSearch){
+				throw new SearchStoppedException();
+			}
+			board.move(capture);
+			float tempEval= 0;
+			if(capture.getCapturedPiece().getPieceType().equals(PieceType.k)){
+				tempEval = INFINITY;
+			}
+			else{
+				tempEval = -quiescentSearch(-beta, -alpha,qPly-1);
+			}
+			board.undoMove();
+			if(tempEval >= beta){
+				return beta;
+			}
+			if(tempEval > alpha){
+				alpha = tempEval;
+			}
+			
+		}
+		return alpha;
+	}
 	
 	public static Move getEngineMove(final long millis){
 
@@ -440,8 +446,16 @@ public class Engine {
 		Engine.timePerMove = timePerMove;
 	}
 	
+	public static void setIterativeDeepening(boolean iterativeDeepening) {
+		Engine.iterativeDeepening = iterativeDeepening;
+	}
+	
 	public static List<Move> getGlobalPvMoves() {
 		return globalPvMoves;
+	}
+	
+	public static void setGlobalPvMoves(List<Move> globalPvMoves) {
+		Engine.globalPvMoves = globalPvMoves;
 	}
 	
 	public static float getPositionEval() {

@@ -1,5 +1,8 @@
 package chessnovice.engine.main;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import chessnovice.engine.board.Move;
 import junit.framework.TestCase;
 
@@ -143,7 +146,35 @@ public class EngineTest extends TestCase{
     	Move move = Engine.getBestMove();
     	
     }    
+    
+    public void testSearchPosition()
+    {
+    	String fen ="r2qk2r/1ppbbppp/p4n2/3p2N1/4p2Q/2NnP3/PPPP1PPP/R1B1K2R w KQkq - 0 11 ";
+    	Engine.setBoard(fen);
+    	Engine.setIterativeDeepening(false);
+    	Engine.setPly(2);
+
+    	
+    	List<Move> pv = new ArrayList<>();
+		//pv.add(new Move("a2a3"));
+		//pv.add(new Move("b4d3"));
+		pv.add(new Move("c2d3"));
+		pv.add(new Move("e4f3"));   
+		Engine.setGlobalPvMoves(pv);
+    	//Engine.getBoard().move(new Move("f3g5"));
+    	//Engine.getBoard().move(new Move("b4d3"));
+    	Engine.go(-1);
+    	assertNotNull(Engine.getBestMove());
+
+    	
+    }    
 	
+    
+    
+    
+    
+    
+    
 	
 		
 	

@@ -1,11 +1,17 @@
 package chessnovice.engine.board;
 
+import static chessnovice.engine.board.Constants.C;
+import static chessnovice.engine.board.Constants.R;
+
 import java.util.ArrayList;
 import java.util.List;
-import static chessnovice.engine.board.Constants.*;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class MoveGenerator {
 	
+	private static Logger log = LoggerFactory.getLogger(MoveGenerator.class);
 	private Board board;
 	private Piece[][] boardArray;
 	private Move lastMove;
@@ -24,7 +30,7 @@ public class MoveGenerator {
 
 	
 	public List<Move> getValidCaptures(){
-		return getValidMoves(true,whiteMove,false,true);
+		return getValidMoves(true,whiteMove,false,enpassant);
 	}
 	
 	public List<Move> getValidMoves(boolean whiteMove){
@@ -32,7 +38,15 @@ public class MoveGenerator {
 	}		
 	
 	public List<Move> getValidMoves(){
-		return getValidMoves(false,whiteMove,true,enpassant);
+		List<Move> moves =  getValidMoves(false,whiteMove,true,enpassant);
+/*		log.info("generated moves for position "+System.lineSeparator()+board.toString());
+		if(lastMove!=null && lastMove.getMoveString().equals("g5f3")){
+			for(Move move:moves){
+				log.info("generated move "+move.toBigString());
+			}			
+		}*/
+
+		return moves;
 	}	
 	public List<Move> getValidMoves(boolean capturesOnly, boolean whiteMove, boolean includeCastling,boolean enpassant)
 	{
@@ -185,7 +199,12 @@ public class MoveGenerator {
 			if(!whiteMove && board.isBlackShortCastle()){
 				shortCastle = true;
 				castleRank = R;
-			}				
+			}
+			
+			if(rank != castleRank || col !=4){
+				longCastle = false;
+				shortCastle = false;
+			}
 			
 			//check for existence of rook
 			if(longCastle){
@@ -412,7 +431,7 @@ public class MoveGenerator {
 			}
 			
 		}
-		if(enpassant & this.enpassant){
+		if(enpassant && this.enpassant){
 			if(lastMove.toRank==rank){
 				if(lastMove.toCol - col == 1){
 					moves.add(new Move(rank,col,rank+direction,col+1));
@@ -459,6 +478,7 @@ public class MoveGenerator {
 		System.out.println(false ^ false);
 		System.out.println(true ^ false);
 		System.out.println(false ^ true);
+		System.out.println(true & false);
 	}
 
 }
