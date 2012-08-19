@@ -204,7 +204,7 @@ public class Move {
 		}
 		else if(obj instanceof Move){
 			Move other = (Move)obj;
-			if(getMoveString().equals(other.getMoveString()) && (enpassantCapture == other.enpassantCapture)){
+			if(getMoveString().equals(other.getMoveString()) && (enpassantCapture == other.enpassantCapture) && (allowsEnpassant == other.allowsEnpassant)){
 				if(capturedPiece == other.capturedPiece){
 					return true;
 				}

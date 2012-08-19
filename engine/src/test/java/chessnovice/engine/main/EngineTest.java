@@ -167,7 +167,26 @@ public class EngineTest extends TestCase{
     	assertNotNull(Engine.getBestMove());
 
     	
-    }    
+    }   
+    
+
+    /**
+     * To test bug caused by move.equals method ignoring allowsEnpassant flag
+     */
+    public void testSearchPosition2()
+    {
+    	
+    	String fen ="7r/p2k1p2/2p1p3/2Bb4/5P2/1P2K3/P7/2R5 w - - 1 36";
+    	Engine.setBoard(fen);
+    	Engine.setPly(7);
+    	Engine.go(-1);
+    	assertNotNull(Engine.getBestMove());
+
+    	
+    }   
+
+    
+     
 	
     
     

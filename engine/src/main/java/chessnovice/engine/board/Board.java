@@ -246,7 +246,7 @@ public class Board {
 			}
 			move.setEnpassantCapture(true);
 			if(capturedPiece == null || !capturedPiece.getPieceType().equals(PieceType.p)){
-				throw new RuntimeException("Invalid enpassant capture "+capturedPiece);
+				throw new RuntimeException("Invalid enpassant capture "+capturedPiece+", Move: "+move.toBigString());
 				
 			}			
 		}

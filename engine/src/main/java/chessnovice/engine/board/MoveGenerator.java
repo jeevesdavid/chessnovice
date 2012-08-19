@@ -40,12 +40,12 @@ public class MoveGenerator {
 	public List<Move> getValidMoves(){
 		List<Move> moves =  getValidMoves(false,whiteMove,true,enpassant);
 /*		log.info("generated moves for position "+System.lineSeparator()+board.toString());
-		if(lastMove!=null && lastMove.getMoveString().equals("g5f3")){
+		if(lastMove!=null && lastMove.getMoveString().equals("a7a5")){
 			for(Move move:moves){
 				log.info("generated move "+move.toBigString());
 			}			
-		}*/
-
+		}
+*/
 		return moves;
 	}	
 	public List<Move> getValidMoves(boolean capturesOnly, boolean whiteMove, boolean includeCastling,boolean enpassant)
