@@ -108,24 +108,58 @@ public class EngineTest extends TestCase{
 
 	}
 	
-	public void testEval()
+/*	public void testEval()
 	{
-		Engine.setPly(3);
+		Engine.setPly(5);
 		Engine.newGame();
+		Engine.setIterativeDeepening(true);
+		System.out.println(Engine.eval(0));
+		//Engine.setBoard("rn2kb1r/pp1b1ppp/8/1B1pp3/P2Np3/4P3/1PPP1PPP/R1B1K2R w KQkq e6 0 13");
 		Engine.setForceMode(true);
+		Engine.move("e1e4");
 		System.out.println(Engine.eval());
-		Engine.move("e2e4");
-		System.out.println(Engine.eval());
-		Engine.move("e7e6");
+		
+		Engine.move("e2e5");
 		System.out.println(Engine.eval());		
-		Engine.move("d1h5");
-		System.out.println(Engine.eval());		
-		Engine.move("d8f6");
-		System.out.println(Engine.eval());		
-		Engine.move("f1b5");
-		System.out.println(Engine.eval());		
+
+
+		
+		
+		Engine.go(-1);
+		Engine.go(-1);
+
+		Engine.go(-1);
+		
+		Engine.go(-1);
+		
+		Engine.go(-1);
+		Engine.go(-1);
+
+		Engine.go(-1);
+		
+		System.out.println(Engine.getBoard().toString());
+
+		Engine.go(-1);
+		
+		Engine.go(-1);
+		System.out.println(Engine.getBoard().toString());		
+		Engine.go(-1);
+		Engine.go(-1);
+
+		Engine.go(-1);
+		
+		System.out.println(Engine.getBoard().toString());
+		
+		Engine.go(-1);
+		Engine.go(-1);
+
+		Engine.go(-1);
+		
+		System.out.println(Engine.getBoard().toString());		
+		
+		
 	}
-	
+*/
     public void testCastlingInSearch()
     {
     	String fen ="b3k2r/1ppppppp/8/8/8/8/1PPPPPPP/R3K2R b KQk - 0 30";

@@ -29,6 +29,9 @@ public class Board {
 	private boolean debug = false;
 	private List<Move> allMoves = new ArrayList<>();
 	
+	private boolean whiteCastled = false;
+	private boolean blackCastled = false;
+	
 
 	
 	
@@ -236,7 +239,7 @@ public class Board {
 		
 		Piece capturedPiece = board[toRank][toCol];
 		Piece movingPiece = board[fromRank][fromCol];		
-		
+		move.setMovingPiece(movingPiece);
 		if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
 			if(whiteMove){
 				capturedPiece = board[toRank-1][toCol];
@@ -408,7 +411,7 @@ public class Board {
 				}
 				move.setEnpassantCapture(true);
 			}
-			
+			move.setMovingPiece(movingPiece);
 			move.setCapturedPiece(capturedPiece);
 			if(move.isPawnPromoted()){
 				board[toRank][toCol] = Piece.getPiece(move.getPromotedPieceType(),whiteMove);
@@ -455,6 +458,16 @@ public class Board {
 				board[7][0] = null;
 				board[7][3] = Piece.B_RK;
 			}		
+			
+			// castling has happened
+			if(move.isLongCastling() || move.isShortCastling()){
+				if(isWhiteMove()){
+					whiteCastled = true;
+				}
+				else{
+					blackCastled = true;
+				}
+			}
 			
 
 			
@@ -641,6 +654,16 @@ public class Board {
 				}
 			}
 			
+			// castling undone
+			if(move.isLongCastling() || move.isShortCastling()){
+				if(isWhiteMove()){
+					whiteCastled = false;
+				}
+				else{
+					blackCastled = false;
+				}
+			}			
+			
 			//castling status code
 			if(move.isLoosesLongCastling()){
 				if(whiteMove){
@@ -691,6 +714,14 @@ public class Board {
 			}
 		}
 		return false;
+	}
+	
+	public boolean isWhiteCastled() {
+		return whiteCastled;
+	}
+	
+	public boolean isBlackCastled() {
+		return blackCastled;
 	}
 	
 	public List<Move> getValidMoves()

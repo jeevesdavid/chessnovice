@@ -1,15 +1,13 @@
 package chessnovice.engine.main;
 
+import static chessnovice.engine.board.Constants.R;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.sun.imageio.plugins.wbmp.WBMPMetadataFormat;
-
-import sun.awt.windows.WBufferStrategy;
 
 import chessnovice.engine.board.Board;
 import chessnovice.engine.board.Move;
@@ -42,6 +40,8 @@ public class Engine {
 	private static List<Move> globalPvMoves = new ArrayList<>();
 	private static boolean stopSearch = false;
 	private static boolean iterativeDeepening = true;
+	//private static String[] openingMoves = new String[]{"e2e4","e2e4","e2e4","e2e4","e2e4","e2e4","e2e4"};
+	private static String[] openingMoves = new String[]{"d2d4","e2e4","c2c4","g1f3","b1c3","e2e3","d2d3"};
 	//private  Queue<CECPEngineCommand> commandQueue = ;
 	
 	
@@ -115,7 +115,13 @@ public class Engine {
 	public static final void go(long millis){
 		
 		forceMode = false;
-		getEngineMove(millis);
+		if(board.isWhiteMove() && board.getMoves() <=0){
+			Random rand = new Random();
+			Engine.bestMove = new Move(openingMoves[rand.nextInt(openingMoves.length)]);
+		}
+		else{
+			getEngineMove(millis);
+		}
 		sendBestMove();		
 	}	
 	
@@ -124,22 +130,44 @@ public class Engine {
 		go(timePerMove);
 	}
 	
-	public static float eval(){
+	public static float eval(float offset){
 		float eval = 0;
 		Piece[][] array = board.getBoard();
 		int whiteSquares = 0;
 		MoveGenerator mgw = new MoveGenerator(board);
 		MoveGenerator mgb = new MoveGenerator(board);
-		//int pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
+		int pieceCount = 0;
+		int color = 1;
+		int moves = board.getMoves();
+		Move lastMove = board.getLastMove();
+		Piece[][] boardArray = board.getBoard();
+		boolean endGame = false;
+		boolean whiteMove = board.isWhiteMove();
+		
+		if(whiteMove){
+			pieceCount = board.getWhitePieces().size()+board.getWhitePieces().size();
+		}
+		else{
+			color =-1;
+			pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
+		}
+		
+		if(pieceCount < 10 || moves > 25 ){
+			endGame =  true;
+		}
 		
 		// opening
-		if(board.getMoves()<20){
-			Move lastMove = board.getLastMove();
+		if(board.getMoves()<10){
+			
 			//incentive for castling
-			if(lastMove !=null && (lastMove.isLongCastling() || lastMove.isShortCastling())){
-				eval = eval +0.4f;
+			if(board.isWhiteCastled()){
+				eval = eval + 0.2f;
 			}
+			if(board.isBlackCastled()){
+				eval = eval - 0.2f;
+			}			
 		}
+
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
 				Piece piece = array[rank][col];
@@ -152,25 +180,45 @@ public class Engine {
 						eval = eval - piece.getPieceType().getPieceValue();
 						whiteSquares -= mgb.getValidMoves(piece, rank, col,false,true,!board.isWhiteMove()).size();
 					}
-/*					if(piece.getPieceType().equals(PieceType.p)){
+					if( endGame && piece.getPieceType().equals(PieceType.p)){
 						if(piece.isWhite()){
 							eval = eval+0.01f*rank;
+							if(rank == 5){
+								eval +=0.1f;
+							}
+							else if(rank == 6){
+								eval +=0.5f;
+							}
+							
 						}
 						else{
 							eval = eval-0.01f*(R-rank);
+							if(rank == 2){
+								eval +=0.1f;
+							}
+							else if(rank == 1){
+								eval +=0.5f;
+							}							
 						}
-					}*/
+						
+					}
+					// penalize queen moves and promote knight before bishop
+					//if(moves <= 15){
+						//eval += Evaluator.getOpeningPositionEval(piece, rank, col);						
+					//}
+				
 				}
 			}
 		}
 		
 
 		eval = eval +0.1f*whiteSquares;		
-		eval =  (float)(eval+(new Random().nextFloat())*0.001);
+		eval =  (float)(eval+(new Random().nextFloat())*0.0001);
 		if(!board.isWhiteMove()){
 			eval = -eval;
 		}
-		return eval;
+		
+		return eval+offset;
 	}
 	
 	public static Move getBestMove()
@@ -198,7 +246,7 @@ public class Engine {
 				Engine.bestMove = null;
 				List<Move> temp = new ArrayList<>();
 				//logger.info("position before search "+System.lineSeparator()+board.toString());
-				Engine.positionEval = alphaBeta(i, -INFINITY, +INFINITY, temp, i);
+				Engine.positionEval = alphaBeta(i, -INFINITY, +INFINITY, temp, i,0);
 				Engine.positionDepth = i;
 				String bm ="";
 				if(positionEval == -INFINITY && Engine.bestMove!=null ){
@@ -245,15 +293,15 @@ public class Engine {
 	
 	
 
-	public static float alphaBeta(int ply, float alpha, float beta,List<Move>pvMoves,int maxPly){
+	public static float alphaBeta(int ply, float alpha, float beta,List<Move>pvMoves,int maxPly, float evalOffset){
 
 		if(ply ==0){
-			return quiescentSearch(alpha, beta,qply);
+			return quiescentSearch(alpha, beta,qply,evalOffset);
 		}
 		List<Move> downStreamMoves = null; 
 		List<Move> validMoves = board.getValidMoves();
 		if(validMoves.size() == 0){
-			return eval();
+			return eval(evalOffset);
 		}
 		String toMove = "black";
 		if(board.isWhiteMove()){
@@ -288,7 +336,11 @@ public class Engine {
 				board.undoMove();
 			}
 			else{
-				tempEval = -alphaBeta(ply - 1,-beta,-alpha,localPvMoves,maxPly);
+				if(ply == maxPly && board.getMoves() <= 10){
+					evalOffset =Evaluator.getOpeningMoveEval(move,board,10);
+				}											
+				tempEval = -alphaBeta(ply - 1,-beta,-alpha,localPvMoves,maxPly,-evalOffset);
+
 				board.undoMove();
 				if(noValidMoves && tempEval != -INVALID){
 					// we have atleast one move which does not
@@ -312,9 +364,7 @@ public class Engine {
 				}				
 
 			}
-			if(ply == maxPly){
-				//System.out.println(move.getMoveString()+":"+tempEval+": "+localPvMoves.toString());
-			}			
+
 			
 			
 			logger.trace(toMove+">:search - evaluation at ply  ("+ply+") for move "+ move.getMoveString()+" is "+tempEval);
@@ -332,7 +382,10 @@ public class Engine {
 				bestMove = move;
 				downStreamMoves=localPvMoves;
 				logger.trace(toMove+">:search - new best move for ply ("+ply+") "+ bestMove.getMoveString());
-				logger.trace(toMove+">:search - new position eval for ply ("+ply+") "+alpha);				
+				logger.trace(toMove+">:search - new position eval for ply ("+ply+") "+alpha);
+				if(ply == maxPly){
+					//System.out.println(move.getMoveString()+":"+tempEval+": "+localPvMoves.toString()+" at ply "+ply);
+				}							
 			}
 
 		}
@@ -362,9 +415,9 @@ public class Engine {
 		
 		
 	}
-	public static float quiescentSearch(float alpha, float beta, int qPly){
+	public static float quiescentSearch(float alpha, float beta, int qPly,float offset){
 		
-		float stand_pat = eval();
+		float stand_pat = eval(offset);
 		if(qPly ==0){
 			return stand_pat;
 		}
@@ -390,7 +443,7 @@ public class Engine {
 				tempEval = INFINITY;
 			}
 			else{
-				tempEval = -quiescentSearch(-beta, -alpha,qPly-1);
+				tempEval = -quiescentSearch(-beta, -alpha,qPly-1,-offset);
 			}
 			board.undoMove();
 			if(tempEval >= beta){

@@ -10,6 +10,7 @@ public class Move {
 	
 	private String move = "";
 	private Piece capturedPiece = null;
+	private Piece movingPiece = null;
 	private PieceType promotedPieceType = null;
 	private boolean loosesLongCastling = false;
 	private boolean loosesShortCastling = false;
@@ -141,6 +142,15 @@ public class Move {
 	
 	public boolean isPawnPromoted() {
 		return pawnPromoted;
+	}
+	
+	
+	public Piece getMovingPiece() {
+		return movingPiece;
+	}
+	
+	public void setMovingPiece(Piece movingPiece) {
+		this.movingPiece = movingPiece;
 	}
 	
 	

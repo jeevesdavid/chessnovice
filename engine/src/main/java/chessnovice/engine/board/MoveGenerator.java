@@ -64,20 +64,30 @@ public class MoveGenerator {
 		//basic sorting
 		List<Move> high = new ArrayList<>();
 		List<Move> low = new ArrayList<>();
+		List<Move> veryHigh = new ArrayList<>();
+		List<Move> superHigh = new ArrayList<>();
 		for(Move move:validMoves){
 			move = Board.populateMoveDetails(move, boardArray, whiteMove);
 			if(move.getCapturedPiece()!=null){
-				high.add(move);
+				switch(move.getMovingPiece().getPieceType()){
+					case p:superHigh.add(move);break;
+					case n:veryHigh.add(move);break;
+					case b:veryHigh.add(move);break;
+					default:high.add(move);break;
+				}
 			}
 			else{
 				low.add(move);
 			}
 		}
+		superHigh.addAll(veryHigh);
+		superHigh.addAll(high);
 		if(capturesOnly){
-			return high;
+			
+			return superHigh;
 		}
-		high.addAll(low);
-		return high;
+		superHigh.addAll(low);
+		return superHigh;
 		
 	}
 	
