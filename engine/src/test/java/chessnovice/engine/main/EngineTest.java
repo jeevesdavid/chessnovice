@@ -113,17 +113,7 @@ public class EngineTest extends TestCase{
 		Engine.setPly(5);
 		Engine.newGame();
 		Engine.setIterativeDeepening(true);
-		System.out.println(Engine.eval(0));
-		//Engine.setBoard("rn2kb1r/pp1b1ppp/8/1B1pp3/P2Np3/4P3/1PPP1PPP/R1B1K2R w KQkq e6 0 13");
-		Engine.setForceMode(true);
-		Engine.move("e1e4");
-		System.out.println(Engine.eval());
-		
-		Engine.move("e2e5");
-		System.out.println(Engine.eval());		
-
-
-		
+	
 		
 		Engine.go(-1);
 		Engine.go(-1);

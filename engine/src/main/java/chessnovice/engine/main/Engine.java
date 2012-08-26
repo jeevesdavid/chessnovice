@@ -187,7 +187,7 @@ public class Engine {
 								eval +=0.1f;
 							}
 							else if(rank == 6){
-								eval +=0.5f;
+								eval +=1f;
 							}
 							
 						}
@@ -212,7 +212,7 @@ public class Engine {
 		}
 		
 
-		eval = eval +0.1f*whiteSquares;		
+		eval = eval +0.03f*whiteSquares;		
 		eval =  (float)(eval+(new Random().nextFloat())*0.0001);
 		if(!board.isWhiteMove()){
 			eval = -eval;
@@ -338,6 +338,7 @@ public class Engine {
 			else{
 				if(ply == maxPly && board.getMoves() <= 10){
 					evalOffset =Evaluator.getOpeningMoveEval(move,board,10);
+					evalOffset += Evaluator.getkingSafetyEval(move, board);
 				}											
 				tempEval = -alphaBeta(ply - 1,-beta,-alpha,localPvMoves,maxPly,-evalOffset);
 

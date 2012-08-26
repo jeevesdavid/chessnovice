@@ -54,8 +54,8 @@ public class MoveGenerator {
 		List<Move> validMoves = new ArrayList<>();
 		for(int rank=0;rank<array.length;rank++){
 			for(int col=0;col<array[0].length;col++){
-				if(array[rank][col]!=null){
-					Piece piece = array[rank][col];
+				Piece piece = array[rank][col];
+				if(piece!=null){
 					validMoves.addAll(getValidMoves(piece, rank, col,whiteMove,includeCastling,enpassant));
 				}
 			}

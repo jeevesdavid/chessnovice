@@ -48,50 +48,89 @@ public class Evaluator {
 		
 	}
 	
+	
+	public static float getkingSafetyEval(Move move, Board board){
+		
+		int moves = board.getMoves();
+		if(moves > 25){
+			return 0;
+		}		
+		float eval =0;
+		boolean color = move.getMovingPiece().isWhite();
+		int direction = -1;
+		if(color){
+			direction = 1;
+		}
+		Piece[][] array = board.getBoard();
+		int kingRank = 0;
+		int kingCol = 0;
+		if(move.isLongCastling() || move.isShortCastling()){
+			eval +=0.5f;
+		}		
+		if(move.getMovingPiece().getPieceType().equals(PieceType.p)){
+			
+			for(int rank=0;rank<array.length;rank++){
+				for(int col=0;col<array[0].length;col++){
+					if(array[rank][col]!=null){
+						Piece piece = array[rank][col];
+						if(piece!=null && piece.isColor(color) && piece.getPieceType().equals(PieceType.k)){
+							kingRank = rank;
+							kingCol = col;
+							break;
+						}
+					}
+				}
+			}
+			
+			if((color && board.isWhiteCastled()) ||(!color && board.isBlackCastled())){
+				
+				if(move.getFromRank() == kingRank+direction){
+					if(move.getFromCol()>= kingCol-1 && move.getFromCol()<= kingCol+1){
+						eval -=0.4f;
+					}
+				}
+				
+			}
+			
+
+		}
+
+		
+		
+		
+		return eval;
+		
+		
+	}
+	
 	public static float getOpeningMoveEval(Move move, Board board, int openingCutOff){
 		
 		int moves = board.getMoves();
 		if(moves > openingCutOff){
 			return 0;
 		}
-		Piece[][] boardArray = board.getBoard();
 		float eval = 0;
-		if(move.getMovingPiece().getPieceType().equals(PieceType.q)){
-			eval-=0.5f*(1-moves/openingCutOff);
-		}
-		if(move.isLongCastling() || move.isShortCastling()){
-			eval +=0.2f;
-		}
 		boolean color = move.getMovingPiece().isWhite();
-		int knightRank = 5;
-		//int baseRank = R;
+		int baseRank = R;
 		
 		if(color){
-			knightRank = 2;
-			//baseRank = 0;
+			baseRank = 0;
 		}
 		
-		Piece piece = boardArray[knightRank][2];
-		if(piece!=null && piece.isColor(color) && piece.getPieceType().equals(PieceType.n)){
-			eval +=0.2f;
+		if(move.getFromRank() == baseRank && move.getToRank()!=baseRank){
+			Piece movingPiece = move.getMovingPiece();
+			if(movingPiece.getPieceType().equals(PieceType.q)){
+				eval-=0.5f*(1-moves/openingCutOff);
+			}
+			if(movingPiece.getPieceType().equals(PieceType.n)){
+				eval+=0.25f;
+			}						
+			if(movingPiece.getPieceType().equals(PieceType.b)){
+				eval+=0.15f;
+			}									
 		}
-		piece = boardArray[knightRank][5];
-		if(piece!=null && piece.isColor(color) && piece.getPieceType().equals(PieceType.n)){
-			eval +=0.2f;
-		}		
-		
-		
-		
-		
-/*		if(move.getMovingPiece().getPieceType().equals(PieceType.k)){
-			eval-=0.2f;
-		}
-		if(move.getMovingPiece().getPieceType().equals(PieceType.n)){
-			eval+=0.25f;
-		}
-		if(move.getMovingPiece().getPieceType().equals(PieceType.b)){
-			eval+=0.2f;
-		}*/						
+				
+						
 		return eval;
 	}
 
