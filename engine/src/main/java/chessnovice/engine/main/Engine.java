@@ -28,6 +28,7 @@ public class Engine {
 	public static final int INFINITY=10000;
 	public static final float INVALID=999999999;
 	
+	private static final Random RANDOM = new Random();
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
 	private static Board board =  new Board();
@@ -134,27 +135,11 @@ public class Engine {
 		float eval = 0;
 		Piece[][] array = board.getBoard();
 		int whiteSquares = 0;
-		MoveGenerator mgw = new MoveGenerator(board);
-		MoveGenerator mgb = new MoveGenerator(board);
-		int pieceCount = 0;
-		int color = 1;
+		MoveGenerator mg = new MoveGenerator(board);
+		int pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
 		int moves = board.getMoves();
-		Move lastMove = board.getLastMove();
-		Piece[][] boardArray = board.getBoard();
-		boolean endGame = false;
+		boolean endGame = pieceCount < 10 || moves > 25;
 		boolean whiteMove = board.isWhiteMove();
-		
-		if(whiteMove){
-			pieceCount = board.getWhitePieces().size()+board.getWhitePieces().size();
-		}
-		else{
-			color =-1;
-			pieceCount = board.getWhitePieces().size()+board.getBlackPieces().size();
-		}
-		
-		if(pieceCount < 10 || moves > 25 ){
-			endGame =  true;
-		}
 		
 		// opening
 		if(board.getMoves()<10){
@@ -174,12 +159,13 @@ public class Engine {
 				if(piece!=null){
 					if(piece.isWhite()){
 						eval = eval+piece.getPieceType().getPieceValue();
-						whiteSquares += mgw.getValidMoves(piece, rank, col,true,true,board.isWhiteMove()).size();
+						whiteSquares += mg.countValidMoves(piece, rank, col,true,true,whiteMove);
 					}
 					else{
 						eval = eval - piece.getPieceType().getPieceValue();
-						whiteSquares -= mgb.getValidMoves(piece, rank, col,false,true,!board.isWhiteMove()).size();
+						whiteSquares -= mg.countValidMoves(piece, rank, col,false,true,!whiteMove);
 					}
+					eval += Evaluator.getPieceSquareValue(piece, rank, col, endGame);
 					if( endGame && piece.getPieceType().equals(PieceType.p)){
 						if(piece.isWhite()){
 							eval = eval+0.01f*rank;
@@ -194,10 +180,10 @@ public class Engine {
 						else{
 							eval = eval-0.01f*(R-rank);
 							if(rank == 2){
-								eval +=0.1f;
+								eval -=0.1f;
 							}
 							else if(rank == 1){
-								eval +=0.5f;
+								eval -=0.5f;
 							}							
 						}
 						
@@ -213,7 +199,7 @@ public class Engine {
 		
 
 		eval = eval +0.03f*whiteSquares;		
-		eval =  (float)(eval+(new Random().nextFloat())*0.0001);
+		eval =  (float)(eval+(RANDOM.nextFloat())*0.0001);
 		if(!board.isWhiteMove()){
 			eval = -eval;
 		}
@@ -321,13 +307,14 @@ public class Engine {
 		boolean noValidMoves = true;
 		int moveIndex = 0;
 		int moveCount = validMoves.size();
+		List<Move> localPvMoves = new ArrayList<>();
 		for(Move move:validMoves){
 			if(stopSearch){
 				throw new SearchStoppedException();
 			}
 			moveIndex++;
 			logger.trace(toMove+">:search - evaluating at ply  ("+ply+") move "+ move.getMoveString());
-			List<Move> localPvMoves = new ArrayList<>(); 
+			localPvMoves.clear();
 			board.move(move);
 			float tempEval= 0;
 			Piece capturedPiece = move.getCapturedPiece();
@@ -336,11 +323,12 @@ public class Engine {
 				board.undoMove();
 			}
 			else{
+				float moveEvalOffset = evalOffset;
 				if(ply == maxPly && board.getMoves() <= 10){
-					evalOffset =Evaluator.getOpeningMoveEval(move,board,10);
-					evalOffset += Evaluator.getkingSafetyEval(move, board);
+					moveEvalOffset = Evaluator.getOpeningMoveEval(move,board,10);
+					moveEvalOffset += Evaluator.getkingSafetyEval(move, board);
 				}											
-				tempEval = -alphaBeta(ply - 1,-beta,-alpha,localPvMoves,maxPly,-evalOffset);
+				tempEval = -alphaBeta(ply - 1,-beta,-alpha,localPvMoves,maxPly,-moveEvalOffset);
 
 				board.undoMove();
 				if(noValidMoves && tempEval != -INVALID){
@@ -381,7 +369,7 @@ public class Engine {
 			if(tempEval > alpha){
 				alpha=tempEval;
 				bestMove = move;
-				downStreamMoves=localPvMoves;
+				downStreamMoves = new ArrayList<>(localPvMoves);
 				logger.trace(toMove+">:search - new best move for ply ("+ply+") "+ bestMove.getMoveString());
 				logger.trace(toMove+">:search - new position eval for ply ("+ply+") "+alpha);
 				if(ply == maxPly){

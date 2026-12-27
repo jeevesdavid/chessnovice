@@ -1,0 +1,1 @@
+java -jar engine-0.0.5-shaded.jar

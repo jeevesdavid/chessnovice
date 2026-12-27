@@ -1,0 +1,33 @@
+C:\code\jdk-21.0.11+10\bin\java.exe -javaagent:C:\code\ideaIU-2024.2.3.win\lib\idea_rt.jar=51694:C:\code\ideaIU-2024.2.3.win\bin -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\code\ai-projects\chessnovice-code\engine\target\test-classes;C:\code\ai-projects\chessnovice-code\engine\target\classes;C:\Users\52207175\.m2\repository\junit\junit\3.8.1\junit-3.8.1.jar;C:\Users\52207175\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\52207175\.m2\repository\org\slf4j\slf4j-reload4j\2.0.16\slf4j-reload4j-2.0.16.jar;C:\Users\52207175\.m2\repository\ch\qos\reload4j\reload4j\1.2.22\reload4j-1.2.22.jar chessnovice.engine.main.PerformanceTest
+=== Opening (after 1.e4 e5) ===
+  ply 1:     28 ms (cum:     28 ms, ratio:      -) | best: b1c3  | eval: 0.310
+  ply 2:     32 ms (cum:     60 ms, ratio:   1.1x) | best: b1c3  | eval: -0.020
+  ply 3:     64 ms (cum:    124 ms, ratio:   2.0x) | best: f1b5  | eval: 0.240
+  ply 4:    355 ms (cum:    479 ms, ratio:   5.5x) | best: f1c4  | eval: 0.180
+  ply 5:    487 ms (cum:    966 ms, ratio:   1.4x) | best: b1c3  | eval: 0.280
+  ply 6:   2957 ms (cum:   3923 ms, ratio:   6.1x) | best: b1c3  | eval: 0.310
+  ply 7:  18467 ms (cum:  22390 ms, ratio:   6.2x) | best: b1c3  | eval: 0.340
+  ply 8: 156394 ms (cum: 178784 ms, ratio:   8.5x) | best: b1c3  | eval: 0.250
+
+=== Middlegame ===
+  ply 1:      2 ms (cum:      2 ms, ratio:      -) | best: c2d3  | eval: -0.790
+  ply 2:      3 ms (cum:      5 ms, ratio:   1.5x) | best: c2d3  | eval: -0.790
+  ply 3:     15 ms (cum:     20 ms, ratio:   5.0x) | best: c2d3  | eval: -1.180
+  ply 4:     62 ms (cum:     82 ms, ratio:   4.1x) | best: c2d3  | eval: -1.120
+  ply 5:    273 ms (cum:    355 ms, ratio:   4.4x) | best: c2d3  | eval: -2.210
+  ply 6:   2360 ms (cum:   2715 ms, ratio:   8.6x) | best: c2d3  | eval: -1.450
+  ply 7:   6113 ms (cum:   8828 ms, ratio:   2.6x) | best: c2d3  | eval: -2.150
+  ply 8:  29562 ms (cum:  38390 ms, ratio:   4.8x) | best: c2d3  | eval: -1.360
+
+=== Endgame ===
+  ply 1:      0 ms (cum:      0 ms, ratio:      -) | best: c5a7  | eval: -0.080
+  ply 2:      3 ms (cum:      3 ms, ratio:      -) | best: c5a7  | eval: -0.110
+  ply 3:      7 ms (cum:     10 ms, ratio:   2.3x) | best: e3e2  | eval: -0.850
+  ply 4:     72 ms (cum:     82 ms, ratio:  10.3x) | best: c1d1  | eval: -0.970
+  ply 5:    154 ms (cum:    236 ms, ratio:   2.1x) | best: e3e2  | eval: -0.940
+  ply 6:    805 ms (cum:   1041 ms, ratio:   5.2x) | best: c1e1  | eval: -0.990
+  ply 7:   4337 ms (cum:   5378 ms, ratio:   5.4x) | best: c5a7  | eval: -0.930
+  ply 8:  95576 ms (cum: 100954 ms, ratio:  22.0x) | best: c1e1  | eval: -0.990
+
+
+Process finished with exit code 0

@@ -4,6 +4,8 @@ import static chessnovice.engine.board.Constants.C;
 import static chessnovice.engine.board.Constants.R;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -29,6 +31,17 @@ public class MoveGenerator {
 	}
 
 	
+	private static final Comparator<Move> MVV_LVA_COMPARATOR = new Comparator<Move>() {
+		@Override
+		public int compare(Move a, Move b) {
+			float scoreA = a.getCapturedPiece().getPieceType().getPieceValue() * 10f
+					- a.getMovingPiece().getPieceType().getPieceValue();
+			float scoreB = b.getCapturedPiece().getPieceType().getPieceValue() * 10f
+					- b.getMovingPiece().getPieceType().getPieceValue();
+			return Float.compare(scoreB, scoreA);
+		}
+	};
+
 	public List<Move> getValidCaptures(){
 		return getValidMoves(true,whiteMove,false,enpassant);
 	}
@@ -60,37 +73,157 @@ public class MoveGenerator {
 				}
 			}
 		}		
-		//List<Move> veryHigh = new ArrayList<>();
-		//basic sorting
-		List<Move> high = new ArrayList<>();
-		List<Move> low = new ArrayList<>();
-		List<Move> veryHigh = new ArrayList<>();
-		List<Move> superHigh = new ArrayList<>();
+		// MVV-LVA move ordering: captures sorted by victim value desc, attacker value asc
+		List<Move> captures = new ArrayList<>();
+		List<Move> quietMoves = new ArrayList<>();
 		for(Move move:validMoves){
 			move = Board.populateMoveDetails(move, boardArray, whiteMove);
 			if(move.getCapturedPiece()!=null){
-				switch(move.getMovingPiece().getPieceType()){
-					case p:superHigh.add(move);break;
-					case n:veryHigh.add(move);break;
-					case b:veryHigh.add(move);break;
-					default:high.add(move);break;
-				}
+				captures.add(move);
 			}
 			else{
-				low.add(move);
+				quietMoves.add(move);
 			}
 		}
-		superHigh.addAll(veryHigh);
-		superHigh.addAll(high);
+		Collections.sort(captures, MVV_LVA_COMPARATOR);
 		if(capturesOnly){
-			
-			return superHigh;
+			return captures;
 		}
-		superHigh.addAll(low);
-		return superHigh;
+		captures.addAll(quietMoves);
+		return captures;
 		
 	}
 	
+	public int countValidMoves(Piece piece, int rank, int col, boolean whiteMove, boolean includeCastling, boolean enpassant) {
+		if (whiteMove ^ piece.isWhite()) {
+			return 0;
+		}
+		switch (piece.getPieceType()) {
+			case p: return countPawnMoves(rank, col, enpassant, whiteMove);
+			case q: return countRayMoves(rank, col, -1, 0, 0, C, whiteMove)
+					+ countRayMoves(rank, col, 1, 0, R, C, whiteMove)
+					+ countRayMoves(rank, col, 0, 1, R, C, whiteMove)
+					+ countRayMoves(rank, col, 0, -1, R, 0, whiteMove)
+					+ countRayMoves(rank, col, 1, 1, R, C, whiteMove)
+					+ countRayMoves(rank, col, -1, -1, 0, 0, whiteMove)
+					+ countRayMoves(rank, col, 1, -1, R, 0, whiteMove)
+					+ countRayMoves(rank, col, -1, 1, 0, C, whiteMove);
+			case r: return countRayMoves(rank, col, -1, 0, 0, C, whiteMove)
+					+ countRayMoves(rank, col, 1, 0, R, C, whiteMove)
+					+ countRayMoves(rank, col, 0, 1, R, C, whiteMove)
+					+ countRayMoves(rank, col, 0, -1, R, 0, whiteMove);
+			case b: return countRayMoves(rank, col, 1, 1, R, C, whiteMove)
+					+ countRayMoves(rank, col, -1, -1, 0, 0, whiteMove)
+					+ countRayMoves(rank, col, 1, -1, R, 0, whiteMove)
+					+ countRayMoves(rank, col, -1, 1, 0, C, whiteMove);
+			case n: return countKnightMoves(rank, col, whiteMove);
+			case k:
+				if (includeCastling && col == 4) {
+					int castleRank = whiteMove ? 0 : R;
+					boolean hasCastle = whiteMove
+							? (board.isWhiteLongCastle() || board.isWhiteShortCastle())
+							: (board.isBlackLongCastle() || board.isBlackShortCastle());
+					if (rank == castleRank && hasCastle) {
+						return getKingMoves(rank, col, true, whiteMove).size();
+					}
+				}
+				return countKingMoves(rank, col, whiteMove);
+			default: return 0;
+		}
+	}
+
+	private int countRayMoves(int rank, int col, int rankDir, int colDir, int rankLimit, int colLimit, boolean whiteMove) {
+		int count = 0;
+		for (int i = rank + rankDir, j = col + colDir;
+				i >= 0 && i <= R && j >= 0 && j <= C && i * rankDir <= rankLimit && j * colDir <= colLimit;
+				i += rankDir, j += colDir) {
+			Piece piece = boardArray[i][j];
+			if (piece == null || (piece.isWhite() ^ whiteMove)) {
+				count++;
+			}
+			if (piece != null) {
+				break;
+			}
+		}
+		return count;
+	}
+
+	private int countIfValid(int toRank, int toCol, boolean whiteMove) {
+		Piece piece = boardArray[toRank][toCol];
+		return (piece == null || (piece.isWhite() ^ whiteMove)) ? 1 : 0;
+	}
+
+	private int countKnightMoves(int fromRank, int fromCol, boolean whiteMove) {
+		int count = 0;
+		if (fromRank > 1) {
+			if (fromCol != 7) count += countIfValid(fromRank - 2, fromCol + 1, whiteMove);
+			if (fromCol != 0) count += countIfValid(fromRank - 2, fromCol - 1, whiteMove);
+		}
+		if (fromRank < 6) {
+			if (fromCol != 7) count += countIfValid(fromRank + 2, fromCol + 1, whiteMove);
+			if (fromCol != 0) count += countIfValid(fromRank + 2, fromCol - 1, whiteMove);
+		}
+		if (fromCol < 6) {
+			if (fromRank != 0) count += countIfValid(fromRank - 1, fromCol + 2, whiteMove);
+			if (fromRank != 7) count += countIfValid(fromRank + 1, fromCol + 2, whiteMove);
+		}
+		if (fromCol > 1) {
+			if (fromRank != 0) count += countIfValid(fromRank - 1, fromCol - 2, whiteMove);
+			if (fromRank != 7) count += countIfValid(fromRank + 1, fromCol - 2, whiteMove);
+		}
+		return count;
+	}
+
+	private int countKingMoves(int rank, int col, boolean whiteMove) {
+		int count = 0;
+		if (rank != 0) {
+			count += countIfValid(rank - 1, col, whiteMove);
+			if (col != 0) count += countIfValid(rank - 1, col - 1, whiteMove);
+			if (col != 7) count += countIfValid(rank - 1, col + 1, whiteMove);
+		}
+		if (rank != 7) {
+			count += countIfValid(rank + 1, col, whiteMove);
+			if (col != 0) count += countIfValid(rank + 1, col - 1, whiteMove);
+			if (col != 7) count += countIfValid(rank + 1, col + 1, whiteMove);
+		}
+		if (col != 7) count += countIfValid(rank, col + 1, whiteMove);
+		if (col != 0) count += countIfValid(rank, col - 1, whiteMove);
+		return count;
+	}
+
+	private int countPawnMoves(int rank, int col, boolean enpassant, boolean whiteMove) {
+		int count = 0;
+		int direction = whiteMove ? 1 : -1;
+		int distance = ((whiteMove && rank == 1) || (!whiteMove && rank == 6)) ? 2 : 1;
+		for (int i = 1; i <= distance; i++) {
+			int toRank = rank + i * direction;
+			if (boardArray[toRank][col] == null) {
+				count += (toRank == 7 || toRank == 0) ? 4 : 1;
+			} else {
+				break;
+			}
+		}
+		int captureRank = rank + direction;
+		if (col < 7) {
+			Piece piece = boardArray[captureRank][col + 1];
+			if (piece != null && (piece.isWhite() ^ whiteMove)) {
+				count += (captureRank == 7 || captureRank == 0) ? 4 : 1;
+			}
+		}
+		if (col > 0) {
+			Piece piece = boardArray[captureRank][col - 1];
+			if (piece != null && (piece.isWhite() ^ whiteMove)) {
+				count += (captureRank == 7 || captureRank == 0) ? 4 : 1;
+			}
+		}
+		if (enpassant && this.enpassant && lastMove.toRank == rank) {
+			if (lastMove.toCol - col == 1 || lastMove.toCol - col == -1) {
+				count++;
+			}
+		}
+		return count;
+	}
+
 	public List<Move> getValidMoves(Piece piece, int rank,int col, boolean whiteMove,boolean includeCastling,boolean enpassant){
 		List<Move> validMoves = new ArrayList<>();
 			if(!(whiteMove ^ piece.isWhite())){
