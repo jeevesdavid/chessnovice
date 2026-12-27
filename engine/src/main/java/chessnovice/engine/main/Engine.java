@@ -284,6 +284,9 @@ public class Engine {
 
 	public static float alphaBeta(int ply, float alpha, float beta,List<Move>pvMoves,int maxPly, float evalOffset){
 
+		if(ply < maxPly && board.isRepetition()){
+			return 0;
+		}
 		if(ply ==0){
 			return quiescentSearch(alpha, beta,qply,evalOffset);
 		}

@@ -16,6 +16,7 @@ public class Board {
 	private boolean whiteMove = true;
 	//private MoveGenerator moveGenerator;
 	private List<Move> moveHistory = new ArrayList<>();
+	private List<String> positionHistory = new ArrayList<>();
 	private List<PiecePosition> piecePositions;
 	private List<Piece> whitePieces;
 	private List<Piece> blackPieces;
@@ -102,6 +103,8 @@ public class Board {
 		blackPieces = pieceListWork.getBlackPieces();
 		moves=0;
 		halfMoves=0;
+		positionHistory = new ArrayList<>();
+		positionHistory.add(getPositionKey());
 		//this.moveGenerator = new MoveGenerator(this);
 		
 		
@@ -189,12 +192,49 @@ public class Board {
 			}
 			
 		}
+		positionHistory = new ArrayList<>();
+		positionHistory.add(getPositionKey());
 		
 		
 	}
 	
 	
 	
+	public String getPositionKey() {
+		StringBuilder sb = new StringBuilder(80);
+		for (int rank = 0; rank < 8; rank++) {
+			for (int col = 0; col < 8; col++) {
+				Piece piece = board[rank][col];
+				if (piece == null) {
+					sb.append('.');
+				} else {
+					char ch = piece.getPieceType().name().charAt(0);
+					sb.append(piece.isWhite() ? Character.toUpperCase(ch) : ch);
+				}
+			}
+		}
+		sb.append(whiteMove ? 'w' : 'b');
+		if (whiteShortCastle) sb.append('K');
+		if (whiteLongCastle) sb.append('Q');
+		if (blackShortCastle) sb.append('k');
+		if (blackLongCastle) sb.append('q');
+		return sb.toString();
+	}
+
+	public boolean isRepetition() {
+		String current = getPositionKey();
+		int count = 0;
+		for (int i = positionHistory.size() - 1; i >= 0; i--) {
+			if (positionHistory.get(i).equals(current)) {
+				count++;
+				if (count >= 3) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	@Override
 	public String toString() {
 		String sideToMove ="black";
@@ -560,6 +600,7 @@ public class Board {
 			}
 			
 			whiteMove=!whiteMove;
+			positionHistory.add(getPositionKey());
 			if(debug){
 				checkBoardState(move,"after",movingPiece);
 			}
@@ -581,6 +622,9 @@ public class Board {
 		try {
 			if(moveListIndex==-1){
 				return;
+			}
+			if(!positionHistory.isEmpty()){
+				positionHistory.remove(positionHistory.size()-1);
 			}
 			move = moveHistory.get(moveListIndex);
 			if(debug){

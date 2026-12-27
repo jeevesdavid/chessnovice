@@ -23,6 +23,10 @@ The Maven project lives under `engine/`, not the repository root. Run from the r
   - `ZobristKeyGenerator` is an unused stub whose static loop uses `pieceIndex <= 6` on a `new long[6][2][8][8]` array (`ArrayIndexOutOfBoundsException` if loaded).
   - `Engine` and `MinMaxEngine` hold mutable static state (not thread-safe for concurrent games).
 
+## Guidelines
+- Follow a modular architecture.
+- Create tests for new functionality and bug fixes.
+
 ## Engine Architecture
 - **Board representation**: 8×8 `Piece[][]` mailbox (`Board`), plus piece lists (`whitePieces`, `blackPieces`), `moveHistory`, castling flags, and halfmove/fullmove counters.
 - **Move generation**: Pseudo-legal move generation in `MoveGenerator` (ranks/files/diagonals, knight, king with castling checks, pawn with promotions & en passant). Moves are roughly ordered: captures (pawn, minor, major) before quiet moves.

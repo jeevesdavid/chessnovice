@@ -1,0 +1,13 @@
+   Engine           Score          Ch         Ch    S-B
+1: ChessNoviceR0.05 6.5/10 ·········· 111=01====   22.75
+2: ChessNoviceR0.03 3.5/10 000=10==== ··········   22.75
+
+10 games played / Tournament is finished
+Name of the tournament: tournament.at
+Site/ Country: COREPF3JMCRQ, United States
+Level: 47 Seconds
+Hardware: AMD Ryzen 5 PRO 5650U with Radeon Graphics with 14.8 GB Memory
+Operating system: Windows 10 Enterprise Professional (Build 9200) 64 bit
+PGN-File: C:\Users\52207175\Downloads\arena_3.5.1\Arena.pgn
+Website:
+E-Mail Address:
