@@ -116,9 +116,12 @@ public class Engine {
 	public static final void go(long millis){
 		
 		forceMode = false;
-		if(board.isWhiteMove() && board.getMoves() <=0){
-			Random rand = new Random();
-			Engine.bestMove = new Move(openingMoves[rand.nextInt(openingMoves.length)]);
+		Move bookMove = OpeningBook.getRandomBookMove(board);
+		if(bookMove != null){
+			Engine.bestMove = bookMove;
+			Engine.positionEval = 0f;
+			Engine.positionDepth = 0f;
+			logger.info("Playing opening book move: "+bookMove.getMoveString());
 		}
 		else{
 			getEngineMove(millis);
