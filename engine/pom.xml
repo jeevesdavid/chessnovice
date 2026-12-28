@@ -5,7 +5,7 @@
   <groupId>chessnovice</groupId>
   <artifactId>engine</artifactId>
   <!-- Change this to 0.02, 0.03, etc. when cutting a release -->
-  <version>0.0.7</version>
+  <version>0.0.8</version>
   <packaging>jar</packaging>
 
   <name>core</name>

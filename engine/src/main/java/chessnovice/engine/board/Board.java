@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.StringTokenizer;
 
+import chessnovice.engine.main.Evaluator;
+import chessnovice.engine.main.ZobristKeyGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,6 +34,14 @@ public class Board {
 	
 	private boolean whiteCastled = false;
 	private boolean blackCastled = false;
+	private long zobristHash = 0L;
+	private int whiteKingRank = 0;
+	private int whiteKingCol = 4;
+	private int blackKingRank = 7;
+	private int blackKingCol = 4;
+	private float materialScore = 0f;
+	private float pstMgScore = 0f;
+	private float pstEgScore = 0f;
 	
 
 	
@@ -103,6 +113,7 @@ public class Board {
 		blackPieces = pieceListWork.getBlackPieces();
 		moves=0;
 		halfMoves=0;
+		recomputeIncrementalState();
 		positionHistory = new ArrayList<>();
 		positionHistory.add(getPositionKey());
 		//this.moveGenerator = new MoveGenerator(this);
@@ -192,6 +203,7 @@ public class Board {
 			}
 			
 		}
+		recomputeIncrementalState();
 		positionHistory = new ArrayList<>();
 		positionHistory.add(getPositionKey());
 		
@@ -200,6 +212,93 @@ public class Board {
 	
 	
 	
+	public long getZobristHash() {
+		return zobristHash;
+	}
+
+	public int getWhiteKingRank() {
+		return whiteKingRank;
+	}
+
+	public int getWhiteKingCol() {
+		return whiteKingCol;
+	}
+
+	public int getBlackKingRank() {
+		return blackKingRank;
+	}
+
+	public int getBlackKingCol() {
+		return blackKingCol;
+	}
+
+	public float getMaterialScore() {
+		return materialScore;
+	}
+
+	public float getPstScore(boolean endGame) {
+		return endGame ? pstEgScore : pstMgScore;
+	}
+
+	private long castleHash() {
+		long h = 0L;
+		if (whiteLongCastle) h ^= ZobristKeyGenerator.getWhiteLongCastleKey();
+		if (whiteShortCastle) h ^= ZobristKeyGenerator.getWhiteShortCastleKey();
+		if (blackLongCastle) h ^= ZobristKeyGenerator.getBlackLongCastleKey();
+		if (blackShortCastle) h ^= ZobristKeyGenerator.getBlackShortCastleKey();
+		return h;
+	}
+
+	private void addPieceState(Piece piece, int rank, int col) {
+		zobristHash ^= ZobristKeyGenerator.getPieceKey(piece, rank, col);
+		float value = piece.getPieceType().getPieceValue();
+		if (piece.isWhite()) {
+			materialScore += value;
+			if (piece == Piece.W_KG) {
+				whiteKingRank = rank;
+				whiteKingCol = col;
+			}
+		} else {
+			materialScore -= value;
+			if (piece == Piece.B_KG) {
+				blackKingRank = rank;
+				blackKingCol = col;
+			}
+		}
+		pstMgScore += Evaluator.getPieceSquareValue(piece, rank, col, false);
+		pstEgScore += Evaluator.getPieceSquareValue(piece, rank, col, true);
+	}
+
+	private void removePieceState(Piece piece, int rank, int col) {
+		zobristHash ^= ZobristKeyGenerator.getPieceKey(piece, rank, col);
+		float value = piece.getPieceType().getPieceValue();
+		if (piece.isWhite()) {
+			materialScore -= value;
+		} else {
+			materialScore += value;
+		}
+		pstMgScore -= Evaluator.getPieceSquareValue(piece, rank, col, false);
+		pstEgScore -= Evaluator.getPieceSquareValue(piece, rank, col, true);
+	}
+
+	public void recomputeIncrementalState() {
+		zobristHash = castleHash();
+		if (whiteMove) {
+			zobristHash ^= ZobristKeyGenerator.getWhiteMoveKey();
+		}
+		materialScore = 0f;
+		pstMgScore = 0f;
+		pstEgScore = 0f;
+		for (int rank = 0; rank < 8; rank++) {
+			for (int col = 0; col < 8; col++) {
+				Piece piece = board[rank][col];
+				if (piece != null) {
+					addPieceState(piece, rank, col);
+				}
+			}
+		}
+	}
+
 	public String getPositionKey() {
 		StringBuilder sb = new StringBuilder(80);
 		for (int rank = 0; rank < 8; rank++) {
@@ -439,26 +538,35 @@ public class Board {
 			halfMoves++;
 			
 			//check if move is enpassant and remove the pawn
+			long oldCastleHash = castleHash();
 			if(movingPiece.getPieceType().equals(PieceType.p) && fromCol!=toCol && capturedPiece==null){
 				if(whiteMove){
 					capturedPiece = board[toRank-1][toCol];
 					board[toRank-1][toCol] = null;
-					
+					removePieceState(capturedPiece, toRank-1, toCol);
 				}
 				else{
 					capturedPiece = board[toRank+1][toCol];
 					board[toRank+1][toCol] = null;
+					removePieceState(capturedPiece, toRank+1, toCol);
 				}
 				move.setEnpassantCapture(true);
 			}
+			else if(capturedPiece!=null){
+				removePieceState(capturedPiece, toRank, toCol);
+			}
 			move.setMovingPiece(movingPiece);
 			move.setCapturedPiece(capturedPiece);
+			removePieceState(movingPiece, fromRank, fromCol);
+			Piece placedPiece;
 			if(move.isPawnPromoted()){
-				board[toRank][toCol] = Piece.getPiece(move.getPromotedPieceType(),whiteMove);
+				placedPiece = Piece.getPiece(move.getPromotedPieceType(),whiteMove);
 			}
 			else{
-				board[toRank][toCol] = board[fromRank][fromCol];
+				placedPiece = board[fromRank][fromCol];
 			}
+			board[toRank][toCol] = placedPiece;
+			addPieceState(placedPiece, toRank, toCol);
 			
 			board[fromRank][fromCol]=null;
 			moveHistory.add(move);
@@ -477,24 +585,32 @@ public class Board {
 			
 			if(fromRank == 0 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.W_KG) ){
 				move.setShortCastling(true);
+				removePieceState(Piece.W_RK, 0, 7);
+				addPieceState(Piece.W_RK, 0, 5);
 				board[0][7] = null;
 				board[0][5] = Piece.W_RK;
 			}
 			
 			if(fromRank == 0 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.W_KG) ){
 				move.setLongCastling(true);
+				removePieceState(Piece.W_RK, 0, 0);
+				addPieceState(Piece.W_RK, 0, 3);
 				board[0][0] = null;
 				board[0][3] = Piece.W_RK;
 			}		
 			
 			if(fromRank == 7 && fromCol==4 && toCol==6 && movingPiece.equals(Piece.B_KG) ){
 				move.setShortCastling(true);
+				removePieceState(Piece.B_RK, 7, 7);
+				addPieceState(Piece.B_RK, 7, 5);
 				board[7][7] = null;
 				board[7][5] = Piece.B_RK;
 			}
 			
 			if(fromRank == 7 && fromCol==4 && toCol==2 && movingPiece.equals(Piece.B_KG) ){
 				move.setLongCastling(true);
+				removePieceState(Piece.B_RK, 7, 0);
+				addPieceState(Piece.B_RK, 7, 3);
 				board[7][0] = null;
 				board[7][3] = Piece.B_RK;
 			}		
@@ -600,6 +716,7 @@ public class Board {
 			}
 			
 			whiteMove=!whiteMove;
+			zobristHash ^= oldCastleHash ^ castleHash() ^ ZobristKeyGenerator.getWhiteMoveKey();
 			positionHistory.add(getPositionKey());
 			if(debug){
 				checkBoardState(move,"after",movingPiece);
@@ -642,28 +759,35 @@ public class Board {
 				moves--;
 			}
 			halfMoves--;		
-			
+			long oldCastleHash = castleHash();
+			Piece currentAtTo = board[toRank][toCol];
+			removePieceState(currentAtTo, toRank, toCol);
+			Piece restoredMoving;
 			if(move.isPawnPromoted()){
-				board[fromRank][fromCol] = Piece.getPiece(PieceType.p, whiteMove);
-				
+				restoredMoving = Piece.getPiece(PieceType.p, whiteMove);
 			}
 			else{
-				board[fromRank][fromCol] = board[toRank][toCol];
+				restoredMoving = currentAtTo;
 			}
+			board[fromRank][fromCol] = restoredMoving;
+			addPieceState(restoredMoving, fromRank, fromCol);
 			
 			Piece capturedPiece = move.getCapturedPiece();
 			if(move.isEnpassantCapture()){
 				if(whiteMove){
-					board[toRank-1][toCol]=move.getCapturedPiece();
-					
+					board[toRank-1][toCol]=capturedPiece;
+					addPieceState(capturedPiece, toRank-1, toCol);
 				}else{
-					board[toRank+1][toCol]=move.getCapturedPiece();
+					board[toRank+1][toCol]=capturedPiece;
+					addPieceState(capturedPiece, toRank+1, toCol);
 				}
 				board[toRank][toCol]=null;
-				
 			}
 			else{
-				board[toRank][toCol]=move.getCapturedPiece();
+				board[toRank][toCol]=capturedPiece;
+				if(capturedPiece!=null){
+					addPieceState(capturedPiece, toRank, toCol);
+				}
 			}
 			if(capturedPiece!=null){
 				if(capturedPiece.isWhite()){
@@ -677,11 +801,15 @@ public class Board {
 			//If it was a castle move the rook back to base.
 			if(move.isShortCastling()){
 				if(whiteMove){
+					removePieceState(Piece.W_RK, 0, 5);
+					addPieceState(Piece.W_RK, 0, 7);
 					board[0][7] = Piece.W_RK;
 					board[0][5] = null;				
 					
 				}
 				else{
+					removePieceState(Piece.B_RK, 7, 5);
+					addPieceState(Piece.B_RK, 7, 7);
 					board[7][7] = Piece.B_RK;
 					board[7][5] = null;						
 					
@@ -689,10 +817,14 @@ public class Board {
 			}
 			if(move.isLongCastling()){
 				if(whiteMove){
+					removePieceState(Piece.W_RK, 0, 3);
+					addPieceState(Piece.W_RK, 0, 0);
 					board[0][0] = Piece.W_RK;
 					board[0][3] = null;				
 				}
 				else{
+					removePieceState(Piece.B_RK, 7, 3);
+					addPieceState(Piece.B_RK, 7, 0);
 					board[7][0] = Piece.B_RK;
 					board[7][3] = null;						
 				}
@@ -725,6 +857,7 @@ public class Board {
 					blackShortCastle = true;
 				}			
 			}
+			zobristHash ^= oldCastleHash ^ castleHash() ^ ZobristKeyGenerator.getWhiteMoveKey();
 			moveHistory.remove(moveListIndex);
 			moveListIndex--;
 			

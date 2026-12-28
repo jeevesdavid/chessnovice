@@ -29,6 +29,7 @@ public class Engine {
 	public static final float INVALID=999999999;
 	
 	private static final Random RANDOM = new Random();
+	private static final TranspositionTable TT = new TranspositionTable();
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
 	private static Board board =  new Board();
@@ -75,6 +76,7 @@ public class Engine {
 	public static final void newGame(){
 		Board.initializeStatic();
 		board.newGame();
+		TT.clear();
 		forceMode = false;
 	}
 	
@@ -94,6 +96,7 @@ public class Engine {
 	{
 		logger.info("setBoard() - "+fenString);
 		Engine.board.newGame(fenString);
+		TT.clear();
 		forceMode = true;
 		logger.info("\n"+board.toString());
 		
@@ -290,6 +293,27 @@ public class Engine {
 		if(ply ==0){
 			return quiescentSearch(alpha, beta,qply,evalOffset);
 		}
+		float originalAlpha = alpha;
+		long hash = board.getZobristHash();
+		Move ttMove = null;
+		if (ply < maxPly) {
+			TranspositionTable.Entry entry = TT.probe(hash);
+			if (entry != null) {
+				ttMove = entry.bestMove;
+				if (entry.depth >= ply) {
+					if (entry.flag == TranspositionTable.EXACT) {
+						return entry.score;
+					} else if (entry.flag == TranspositionTable.LOWERBOUND && entry.score > alpha) {
+						alpha = entry.score;
+					} else if (entry.flag == TranspositionTable.UPPERBOUND && entry.score < beta) {
+						beta = entry.score;
+					}
+					if (alpha >= beta) {
+						return entry.score;
+					}
+				}
+			}
+		}
 		List<Move> downStreamMoves = null; 
 		List<Move> validMoves = board.getValidMoves();
 		if(validMoves.size() == 0){
@@ -309,6 +333,10 @@ public class Engine {
 				 validMoves.add(0, pvMove);
 				 //System.out.println("PV move prioritized "+pvMove+" at ply "+ply+" maxPly "+maxPly);
 			 }
+		}
+		if (ttMove != null && !ttMove.equals(pvMove) && validMoves.contains(ttMove)) {
+			validMoves.remove(ttMove);
+			validMoves.add(pvMove != null ? 1 : 0, ttMove);
 		}
 		boolean noValidMoves = true;
 		int moveIndex = 0;
@@ -368,7 +396,10 @@ public class Engine {
 				logger.trace(toMove+">:search - beta cutoff triggered at ply ("+ply+") "+bestMove.getMoveString()+" beta: "+beta);
 				if(ply == maxPly && Engine.bestMove==null){
 					Engine.bestMove=bestMove;
-				}				
+				}
+				if (tempEval != INVALID && tempEval != -INVALID) {
+					TT.store(hash, ply, tempEval, TranspositionTable.LOWERBOUND, bestMove);
+				}
 				return tempEval;				
 			}
 
@@ -406,6 +437,10 @@ public class Engine {
 		else if(eval < -(INFINIY-1000) && eval >= -INFINIY){
 			eval++;
 		}*/
+		if (alpha != INVALID && alpha != -INVALID) {
+			byte flag = (alpha <= originalAlpha) ? TranspositionTable.UPPERBOUND : TranspositionTable.EXACT;
+			TT.store(hash, ply, alpha, flag, bestMove);
+		}
 		return alpha;
 		
 		
