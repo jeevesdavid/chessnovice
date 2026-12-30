@@ -1,0 +1,13 @@
+   Engine           Score    Ch   Ce    S-B
+1: ChessNoviceR0.08 3.0/3  ···· 111?    0.00
+2: Ceruleanjs       0.0/3  000? ····    0.00
+
+3 of 10 games played
+Name of the tournament: 12-29-2026-B
+Site/ Country: COREPF3JMCRQ, United States
+Level: 47 Seconds
+Hardware: AMD Ryzen 5 PRO 5650U with Radeon Graphics with 14.8 GB Memory
+Operating system: Windows 10 Enterprise Professional (Build 9200) 64 bit
+PGN-File: C:\Users\52207175\Downloads\arena_3.5.1\Tournaments\12-29-2026-B.pgn
+Website: 
+E-Mail Address: 

@@ -1,0 +1,1965 @@
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "ChessNoviceR0.08"]
+[Black "Cassandre"]
+[Result "1-0"]
+[BlackElo "1200"]
+[ECO "A21"]
+[Opening "English"]
+[Time "00:19:23"]
+[Variation "KID, 2.Nc3 d6 3.Nf3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "43"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. c4 e5 {(e7-e5 e2-e4 Nb8-c6 Nb1-c3 Bf8-c5 Bf1-d3 Ng8-f6) +0.04/7 22} 2.
+Nc3 d6 {(d7-d6 d2-d4 e5xd4 Nc3-b5 Bc8-f5 Nb5xd4) +0.05/5 1} 3. Nf3 Be6
+{(Bc8-e6 e2-e4 c7-c5 Bf1-d3 Bf8-e7) +0.04/5 5} 4. d4 exd4 {(e5xd4 Nf3xd4
+Be6xc4 Qd1-a4+ b7-b5 Nc3xb5) +0.06/6 2} 5. Nxd4 Bxc4 {(Be6xc4 Qd1-a4+ b7-b5
+Nc3xb5 Bc4xb5 Qa4xb5+) -0.06/6 2} 6. Qa4+ b5 {(b7-b5 Nd4xb5 Bc4xb5 Qa4-e4+
+Bf8-e7 Qe4xa8 Bb5xe2) -0.81/7 5} 7. Ndxb5 c6 {(c7-c6 Qa4xc4 Qd8-a5 Nb5xd6+
+Bf8xd6 Ra1-b1) -0.85/6 1} 8. Qxc4 Be7 {(Bf8-e7 Bc1-f4 Ke8-f8 Nb5xd6 Be7xd6
+e2-e3) -1.04/6 3} 9. Nd4 d5 {(d6-d5 Qc4-a4 Be7-f6 Nc3-b1 Ng8-e7 Nd4-f3
+Bf6xb2) -1.66/6 2} 10. Qb3 Qc7 {(Qd8-c7 g2-g3 g7-g5 Nd4-f5 Be7-f6 Nc3-b1
+Bf6xb2) -1.72/6 9} 11. e4 dxe4 {(d5xe4 Nd4-f5 g7-g6 Nf5xe7 Ng8xe7) -1.80/5
+1} 12. Nxe4 Qe5 {(Qc7-e5 Bf1-d3 Qe5xd4 Bc1-f4 Ng8-f6) -0.21/5 1} 13. Qe3 f5
+{(f7-f5 Ne4-c3 Qe5-c5 Nd4xf5 Qc5xc3+) -0.92/5 1} 14. Nc3 Qc5 {(Qe5-c5
+Nd4-c2 Qc5-a5 b2-b4 Qa5xb4) -1.86/5 1} 15. Bd3 f4 {(f5-f4 Qe3xf4 g7-g5
+b2-b4 Qc5xc3+) -1.14/5 4} 16. Qxf4 g5 {(g7-g5 Qf4-e3 Ke8-f8 Nd4xc6 Nb8xc6)
+-1.91/5 5} 17. Qg4 Nd7 {(Nb8-d7 Nd4-f3 Nd7-b6 Bc1xg5 Qc5xc3+) -2.12/5 1}
+18. Qh5+ Kd8 {(Ke8-d8 Nd4-e6+ Kd8-c8 Ne6xc5 Nd7xc5 Bd3-c4) -10.91/6 3} 19.
+Ne6+ Kc8 {(Kd8-c8 Ne6xc5 Nd7xc5 Bd3-f5+ Kc8-b8 Bc1-e3 Ng8-f6) -10.92/7 1}
+20. Ba6+ Kb8 {(Kc8-b8 Qh5-e8+ Qc5xf2+ Ke1xf2+ g5-g4 Qe8xb8) -M500/8 8} 21.
+Qe8+ Bd8 {(Be7-d8 Qe8xd8+ Qc5xf2+ Ke1xf2+ g5-g4 Qd8xb8) -M500/8 4} 22.
+Qxd8# 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Ceruleanjs"]
+[Black "ChessNoviceR0.08"]
+[Result "1/2-1/2"]
+[BlackElo "1000"]
+[ECO "B00"]
+[Opening "Nimzowitsch Defence"]
+[Time "00:25:49"]
+[Variation "Bogoljubow, 3...Nf6"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "56"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. Nc3 Nc6 2. e4 {(e2e4 e7e5 f1c4 d7d6 d1f3 c8e6) -0.01/6 6} Nf6 3. d4
+{(d2d4 d7d5 e4e5 f6e4 c3e4 d5e4 c1e3) +0.17/7 5} d5 4. exd5 {(e4d5 f6d5
+f1b5 c8e6 c1f4 b7c6) +0.11/6 5} Nxd5 5. Nf3 {(g1f3 d5c3 b2c3 e7e6 f1b5
+d8d5) +0.08/6 5} Bg4 6. Bb5 {(f1b5 d5c3 b2c3 d8d5 f1b5 f7f6) +0.11/6 5}
+Nxc3 7. Bxc6+ {(b5c6 b7c6 b2c3 e7e6 d1d3 g4f5) +0.14/6 5} bxc6 8. bxc3
+{(b2c3 e7e6 h2h3 g4f3 d1f3 d8f6) +0.12/6 5} e6 9. h3 {(h2h3 g4f3 d1f3 g4f5
+d3f3 e8d7) +0.11/6 5} Bxf3 10. Qxf3 {(d1f3 d8d5 c1e3 a8b8 c1f4 f8d6 c1f4)
++0.12/7 5} Qd5 11. Bf4 {(c1f4 f8d6 e1e2 d5b5 e1e2 c6d5) +0.05/6 5} Qxf3 12.
+gxf3 {(g2f3 f8d6 f4d6 c7d6 h1g1 c7d6 e2e3) +0.12/7 5} Bd6 13. Bxd6 {(f4d6
+c7d6 e1c1 a8b8 h1g1 e8g8 g1g5) +0.14/7 5} cxd6 14. Rg1 {(h1g1 g7g6 g1g2
+h7h5 e1c1 e8c8 e1c1 c8b7) +0.05/8 5} O-O 15. O-O-O {(e1c1 f8b8 d1e1 b8b7
+g1g2 d6d5 g5b5 f8d8) +0.03/8 5} Rab8 16. Rg2 {(g1g2 b8b7 f3f4 g8h8 g5e5
+b8b7 d1e1 b7b1) -0.02/8 5} e5 17. dxe5 {(d4e5 d6e5 d1d7 a7a6 g2g5 f8e8 e1d1
+h7h6) +0.11/8 6} dxe5 18. Rd7 {(d1d7 b8b5 d7a7 f8b8 a7e7 b5b1 g2g7 e8a8)
++0.13/8 5} a6 19. Ra7 {(d7a7 b8a8 a7c7 f8c8 g2g4 d8a8 a7a6 d8d7) +0.13/8 5}
+Ra8 20. Rc7 {(a7c7 f8c8 c7e7 c8e8 e7c7 e8e6 c7e7 d8d6) +0.10/8 5} Rfc8 21.
+Rd7 {(c7d7 c8e8 g2g4 a8b8 c7d7 c8e8 c7e7 c8d8) +0.09/8 5} Rd8 22. Re7
+{(d7e7 d8e8 e7b7 e8e6 d7c7 b8b2 a7a8) +0.11/7 5} Re8 23. Rc7 {(e7c7 e8e6
+g2g5 a8e8 g5g4 e6f6 h3h4 a8d8) +0.01/8 5} Rac8 24. Ra7 {(c7a7 c8a8 a7d7
+c8a8 c7a7 a6a5 g2g4 d6h6) +0.05/8 5} Ra8 25. Rb7 {(a7b7 a8b8 b7a7 b8a8 c1b1
+a8b8 g2g4) +0.06/7 5} Reb8 26. Rc7 {(b7c7 b8b6 c7e7 a8d8 c3c4 a8d8 a7a8)
++0.11/7 5} Rc8 27. Rd7 {(c7d7 c8e8 g2g4 a8b8 c3c4 b8b6 c7d7 f7f6) +0.09/8
+5} Rd8 28. Rc7 {(d7c7 g7g6 g2g5 e8e6 g2g4 a8d8 a2a4 b8b7) +0.07/8 5} Rdc8
+{3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Cassandre"]
+[Black "Ceruleanjs"]
+[Result "1/2-1/2"]
+[BlackElo "1241"]
+[ECO "D00"]
+[Opening "Queen's Pawn"]
+[Time "00:35:03"]
+[Variation "2.e3 Nf6"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "87"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 8} Nf6
+2. e3 {(e2-e3 d7-d5 Bf1-d3 Bc8-d7 Bc1-d2 e7-e5) +0.03/6 1} d5 {(d7d5 b1c3
+e7e6 f1b5 b8c6 h2h4 e7e5) +0.03/7 5} 3. Bd2 {(Bc1-d2 e7-e6 Nb1-c3 Bc8-d7
+Bf1-d3 Bf8-d6) 0.00/6 2} Nc6 {(b8c6 f1b5 e7e6 b5d3 c7c6 d2c3 d6b4) +0.08/7
+6} 4. Be2 {(Bf1-e2 e7-e5 d4xe5 Nf6-e4 Nb1-c3 Ne4xd2 Qd1xd2 Nc6xe5) +0.06/5
+1} e5 {(e7e5 d4e5 c6e5 g1f3 f6g4 g1f3) +0.11/6 5} 5. dxe5 {(d4xe5 Nc6xe5
+Ng1-f3 Ne5xf3+ g2xf3 Bc8-f5) +0.02/6 1} Nxe5 {(c6e5 g1f3 e5f3 e2f3 c8f5
+d2c3) +0.10/6 5} 6. f4 {(f2-f4 Ne5-c6 Nb1-c3 Bc8-e6 Ng1-f3 Bf8-c5) -0.02/6
+2} Ng6 {(e5g6 d2c3 f8c5 c3f6 d8f6 e2g4) +0.13/6 5} 7. c4 {(c2-c4 Bc8-e6
+c4xd5 Nf6xd5 Nb1-c3 Bf8-c5 Nc3xd5 Qd8xd5) +0.01/6 5} c6 {(c7c6 g1f3 d5c4
+a4c4 b7b5 g1f3) +0.19/6 5} 8. cxd5 {(c4xd5 c6xd5 Nb1-c3 Bf8-c5 Ng1-f3
+Bc8-f5) +0.03/6 3} Nxd5 {(f6d5 b1c3 f8c5 c3d5 d8d5 e1f2) +0.22/6 5} 9. Nc3
+{(Nb1-c3 Bc8-f5 Nc3xd5 Bf8-c5 Bd2-b4 Bc5xb4+) +0.07/5 5} Bc5 {(f8c5 c3d5
+d8d5 g1f3 c8g4 d1a4) +0.18/6 5} 10. Nxd5 {(Nc3xd5 Qd8xd5 Be2-f3 Qd5-e6
+e3-e4) +0.12/5 2} Qxd5 {(d8d5 d1b3 d5b3 a2b3 c8e6 g3h4) +0.13/6 5} 11. Nf3
+{(Ng1-f3 Bc8-g4 Qd1-c1 b7-b5 Bd2-c3) +0.06/5 2} Be6 {(c8e6 d2c3 f7f6 d1d5
+d5b3) +0.16/5 5} 12. b4 {(b2-b4 Bc5-d6 Qd1-b1 Be6-f5 Qb1-c1) +0.12/5 2} Bd6
+{(c5d6 e1f2 e8d7 d2c3 a8d8) +0.16/5 5} 13. O-O {(O-O O-O Qd1-c2 Ng6-e5
+f4xe5 Qd5xd2) +0.08/5 5} Kd7 {(e8d7 d2c3 f7f6 d1d5 e8d7) +0.21/5 5} 14. Ng5
+{(Nf3-g5 a7-a5 Ng5xe6 f7xe6 Be2-f3) +0.21/5 12} Nh4 {(g6h4 f1f2 h7h6 g5e6
+d1e2) +0.29/5 5} 15. e4 {(e3-e4 Qd5-d4+ Rf1-f2 Kd7-c8 Ng5xe6 f7xe6) +0.30/5
+3} Qd4+ {(d5d4 f1f2 h7h6 g1f2 e4g2) +0.29/5 5} 16. Rf2 {(Rf1-f2 Kd7-c8
+Ng5xe6 f7xe6 g2-g3 Nh4-f3+) +0.22/6 5} h6 {(h7h6 g5e6 f7e6 e4e5 h4g6)
++0.17/5 5} 17. Nxe6 {(Ng5xe6 f7xe6 g2-g3 Nh4-g6 e4-e5) +0.39/5 2} fxe6
+{(f7e6 e4e5 d6e7 d2e3 d4d5 d1b3) -0.05/6 5} 18. e5 {(e4-e5 Bd6-e7 Bd2-e3
+Nh4-f3+ g2xf3 Qd4xe3) +0.32/6 2} Bc7 {(d6c7 d2e3 d4d1 a1d1 d7e7) -0.18/5 5}
+19. Be3 {(Bd2-e3 Qd4xd1+ Ra1xd1+ Kd7-c8 g2-g4) +0.46/5 2} Qxd1+ {(d4d1 a1d1
+d7e7 e3c5 f5e3 e2c4) -0.28/6 5} 20. Rxd1+ {(Ra1xd1+ Kd7-e8 g2-g4 g7-g5
+f4xg5 h6xg5 Rf2-f6 Bc7xe5 Rf6xe6+) +0.35/7 1} Kc8 {(d7c8 e2c4 h8e8 e3c5
+h4f5 g2g4 f5h4) -0.29/7 6} 21. g4 {(g2-g4 b7-b5 Rd1-a1 Nh4-g6 Ra1-b1
+Kc8-b8) +0.31/6 1} Rd8 {(h8d8 d1d8 c8d8 e2d3 c8d8 e2d3 a7a5) -0.24/7 5} 22.
+Rxd8+ {(Rd1xd8+ Bc7xd8 Be2-d3 Bd8-e7 a2-a3 Kc8-b8 f4-f5) +0.41/7 9} Kxd8
+{(c8d8 e2d3 c7b6 e3c5 d8c8 e2c4 c7b6 f3e4) -0.27/8 5} 23. Bd3 {(Be2-d3
+Kd8-c8 a2-a4 a7-a5 b4-b5 g7-g5 f4xg5 Bc7xe5) +0.40/7 7} Bb6 {(c7b6 e3b6
+a7b6 e3c5 a7b6 e3c5 c8d7) -0.23/7 6} 24. Bc5 {(Be3-c5 Bb6xc5 b4xc5 b7-b6
+c5xb6 a7xb6 Kg1-f1 g7-g5) +0.32/8 1} Kc7 {(d8c7 c5d6 c7d7 d6c5 a7a6 g1h1
+b6c5) -0.18/7 5} 25. f5 {(f4-f5 Ra8-e8 Bc5xb6+ a7xb6 f5xe6 Re8xe6 Rf2-e2
+Kc7-b8) +0.31/8 2} Rd8 {(a8d8 d3f1 b6c5 b4c5 e6f5 g4f5 e6f5 e5e6) -0.09/8
+5} 26. Bf1 {(Bd3-f1 Rd8-e8 Bc5xb6+ a7xb6 f5xe6 Re8xe6 Rf2-e2) +0.29/7 2}
+Bxc5 {(b6c5 b4c5 e6f5 g4f5 d8d4 e5e6 c6b5 f1b5) -0.04/8 5} 27. bxc5 {(b4xc5
+e6xf5 g4xf5 Kc7-b8 Bf1-g2 Rd8-e8 e5-e6 Nh4xg2 Kg1xg2) +0.17/8 1} exf5
+{(e6f5 g4f5 d8d5 f2f7 d5d4 e7e8q g6e7 g2e4) 0.00/8 5} 28. gxf5 {(g4xf5
+Rd8-d5 Rf2-f4 g7-g5 f5xg6/ep Nh4xg6 Rf4-f7+ Kc7-b8) +0.12/8 3} Rd2 {(d8d2
+f2d2 h4f3 g1f2 d4c4 g1h1 d4g4) 0.00/7 5} 29. Rxd2 {(Rf2xd2 Nh4-f3+ Kg1-f2
+Nf3xd2 Bf1-d3 b7-b5 c5xb6/ep+ a7xb6 Kf2-g1) +0.39/9 6} Nf3+ {(h4f3 g1f2
+f3d2 d2f2 f3e5 f5f6 a7a6 f3g4) -0.09/8 5} 30. Kf2 {(Kg1-f2 Nf3xd2 Bf1-d3
+b7-b5 c5xb6/ep+ a7xb6 Kf2-e2 g7-g6 Ke2xd2 g6xf5) +2.12/10 1} Nxd2 {(f3d2
+f1d3 b7b6 c5b6 d2b1 f1d3 a7a6 e3e4 c5a6) -0.62/9 5} 31. Bd3 {(Bf1-d3 b7-b6
+c5xb6+ Kc7xb6 Kf2-e2 Kb6-c5 Ke2xd2 Kc5-d4 Bd3-e2 Kd4xe5) +2.23/9 2} b5
+{(b7b5 c5b6 a7b6 f2e2 b6b5 e2d2 d2b1 d3c4) -0.74/8 5} 32. cxb6+ {(c5xb6/ep+
+Kc7xb6 f5-f6 g7xf6 e5xf6 c6-c5 f6-f7 Nd2-e4+ Bd3xe4) +3.11/9 12} axb6
+{(a7b6 f2e2 d2c4 a7a8q b6b5 a8a5 d2f1 a5d2) -0.79/8 5} 33. Ke2 {(Kf2-e2
+Nd2-b1 Bd3xb1 b6-b5 Bb1-d3 b5-b4 Ke2-f1 Kc7-b8 e5-e6) +3.24/9 6} Nc4 {(d2c4
+d3c4 b6b5 d2c1 c6c5 d3e4 c7b8 d2c1 b6b5) -0.86/9 5} 34. Bxc4 {(Bd3xc4 b6-b5
+Bc4-d3 b5-b4 Ke2-f1 c6-c5 Kf1-g1 Kc7-b8 e5-e6) +3.24/9 2} b5 {(b6b5 c4d3
+c7c8 e2d2 b6b5 e2d2 c7c8 c4b3 b6b5) -0.91/9 5} 35. Bd3 {(Bc4-d3 b5-b4
+Ke2-f1 c6-c5 Kf1-g1 Kc7-b7 e5-e6 Kb7-b8 e6-e7) +3.28/9 3} Kc8 {(c7c8 e2e3
+c8c7 f5f6 c7c8 f5f6 c7c8 b1d3 c8d8) -0.94/9 5} 36. a3 {(a2-a3 Kc8-d7 Ke2-f1
+Kd7-e7 Kf1-g1 Ke7-f7 h2-h4 Kf7-g8 e5-e6) +3.32/9 8} Kd7 {(c8d7 d3e4 c6c5
+b1e4 d7c7 f5f6 g7f6 e5f6 c7c8) -0.96/9 5} 37. Kf1 {(Ke2-f1 Kd7-d8 Kf1-g1
+Kd8-e7 h2-h4 Ke7-f7 h4-h5 Kf7-g8 e5-e6) +3.33/9 8} Kc7 {(d7c7 f1g1 c7c8
+e4c6 d7c7 c6b5 c6c5 f1g1 d7c7 d3e4) -0.98/10 5} 38. h4 {(h2-h4 Kc7-d7
+Kf1-g1 Kd7-e7 Bd3-e4 c6-c5 Be4-d3 c5-c4 Bd3-e2) +3.35/9 9} Kd7 {(c7d7 f1g1
+d7c7 f5f6 c7d7 f1g1 d7e6 c6b5 c7d7 b4b5) -0.98/10 5} 39. Kg1 {(Kf1-g1
+Kd7-c7 Kg1-f1 Kc7-b6 Bd3-e4 c6-c5 Be4-g2 c5-c4 e5-e6) +3.36/9 5} Kc7 {(d7c7
+d3e4 c6c5 e5e6 c6c5 c6b5 b8c7 h4h5 h6h5 e6e7) -1.01/10 5} 40. Bf1 {(Bd3-f1
+Kc7-d7 Bf1-e2 Kd7-e7 Be2-f3 c6-c5 Bf3-e2 c5-c4 h4-h5) +3.36/9 10} Kd7
+{(c7d7 e5e6 d7d6 d3f1 c7d7 b1d3 b7c8 b1d3 b7c8 f3h5) -0.99/10 5} 41. Be2
+{(Bf1-e2 Kd7-c7 Be2-f1 Kc7-b8 Bf1-d3 Kb8-c8 e5-e6 Kc8-b8 e6-e7) +3.36/9 4}
+Kc7 {(d7c7 e2f3 c6c5 e5e6 d7c7 c6b5 b8c7 b5a6 d7c7 b5a6) -1.00/10 5} 42.
+Bf1 {(Be2-f1 Kc7-d7 Bf1-e2 Kd7-e7 Be2-f3 c6-c5 Bf3-e2 c5-c4 h4-h5) +3.36/9
+9} Kd7 {(c7d7 e5e6 d7d6 d3f1 c7d7 b1d3 b7c8 b1d3 b7c8 f3h5) -0.99/10 5} 43.
+Be2 {(Bf1-e2 Kd7-c7 Be2-f1 Kc7-b8 Bf1-d3 Kb8-c8 e5-e6 Kc8-b8 e6-e7) +3.36/9
+5} Kc7 {(d7c7 e2f3 c6c5 e5e6 d7c7 c6b5 b8c7 b5a6 d7c7 b5a6) -1.00/10 5} 44.
+Bf1 {(Be2-f1 Kc7-d7 Bf1-e2 Kd7-e7 Be2-f3 c6-c5 Bf3-e2 c5-c4 h4-h5) +3.36/9
+9 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Cassandre"]
+[Black "ChessNoviceR0.08"]
+[Result "0-1"]
+[BlackElo "1000"]
+[ECO "A80"]
+[Opening "Dutch"]
+[Time "00:43:18"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "63"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 11} f5
+2. Bd2 {(Bc1-d2 d7-d5 e2-e3 Bc8-d7 Bf1-d3 e7-e5) +0.07/6 1} Nf6 3. e3
+{(e2-e3 d7-d5 Nb1-c3 Bc8-d7 Bf1-d3 e7-e5) +0.07/6 1} Nc6 4. Nf3 {(Ng1-f3
+d7-d5 Bf1-d3 Bc8-d7 Nb1-c3 e7-e5) +0.07/6 3} e6 5. Bd3 {(Bf1-d3 d7-d5
+Nb1-c3 Bc8-d7 O-O Bf8-c5) +0.04/6 3} d5 6. c4 {(c2-c4 Bf8-b4 Bd2xb4 Nc6xb4
+Qd1-a4+) +0.12/5 3} Nb4 7. Be2 {(Bd3-e2 d5xc4 Be2xc4 b7-b5 Bc4-b3) +0.18/5
+1} Ne4 8. c5 {(c4-c5 Nb4-c6 Nb1-c3 e6-e5 Nc3xe4 f5xe4) +0.23/5 2} Nc6 9.
+Nc3 {(Nb1-c3 Bc8-d7 O-O Bf8-e7 a2-a4) +0.10/5 3} Be7 10. O-O {(O-O Bc8-d7
+a2-a4 O-O Be2-d3) +0.02/5 3} O-O 11. Rc1 {(Ra1-c1 Bc8-d7 Nc3xe4 f5xe4
+Nf3-e5 Nc6xe5 d4xe5) +0.01/5 4} Bd7 12. Nxe4 {(Nc3xe4 f5xe4 Nf3-e5 Nc6xe5
+d4xe5) +0.01/5 3} fxe4 13. Ne5 {(Nf3-e5 Nc6xe5 d4xe5 Rf8-f5 Qd1-b3 Rf5xe5
+Qb3xd5) -0.03/6 3} Nxe5 14. dxe5 {(d4xe5 Rf8-f5 Qd1-b3 Rf5xe5 Qb3xd5)
+-0.03/5 1} Rf5 15. g4 {(g2-g4 Rf5xe5 Bd2-c3 Re5-g5 h2-h4 Rg5-g6 Qd1xd5)
+-0.04/6 6} Rxe5 16. Bc3 {(Bd2-c3 Re5-g5 h2-h4 Rg5-g6 h4-h5 Rg6-g5 Bc3xg7)
+-0.04/6 3} Rg5 17. h4 {(h2-h4 Rg5-g6 h4-h5 Rg6-g5 Qd1-d4 e6-e5 Qd4xd5+)
+-0.07/6 5} Rg6 18. h5 {(h4-h5 Rg6-g5 Bc3-a5 b7-b6 c5xb6 c7-c5 Qd1xd5
+Rg5xg4+) -0.22/6 4} Rg5 19. Qb3 {(Qd1-b3 Be7xc5 Qb3xb7 Ra8-b8 Qb7-a6 e6-e5
+Bc3xe5) -0.18/6 9} Be8 20. Qxb7 {(Qb3xb7 Be8xh5 f2-f4 e4xf3/ep Be2xf3
+Be7xc5 g4xh5 Bc5xe3+) -0.15/6 7} Bxh5 21. f4 {(f2-f4 Rg5-g6 c5-c6 Bh5xg4
+f4-f5 Bg4xe2+ Qb7xa8) -0.16/6 7} exf3 22. Bxf3 {(Be2xf3 Bh5xg4 Bc3-f6 g7xf6
+Qb7xa8) -0.12/5 1} Bxg4 23. Kh2 {(Kg1-h2 Bg4xf3 Rf1xf3 Be7xc5 Bc3-b4 Bc5xb4
+Qb7xa8) -1.24/6 3} Bxc5 24. Bxd5 {(Bf3xd5 Bc5xe3 Qb7xa8 Rg5xd5 Qa8xd8+
+Rd5xd8) -1.29/5 1} exd5 25. Bf6 {(Bc3-f6 Bc5-d6+ Kh2-g1 g7xf6 Qb7xa8)
+-3.22/5 1} Bd6+ 26. Kh1 {(Kh2-h1 g7xf6 Rc1-c6 Ra8-b8 Qb7xa7 Rb8xb2 Rc6xd6)
+-5.18/6 1} gxf6 27. Rc6 {(Rc1-c6 Ra8-b8 Qb7xa7 Rb8-b6 Rc6xc7 Rb6xb2 Rf1xf6)
+-6.27/6 9} Qf8 28. Qxa8 {(Qb7xa8 Qf8xa8 Rc6-c2 Bg4-f5 Rc2-d2 Bf5-e6 Rd2xd5)
+-12.31/6 12} Qxa8 29. Rxd6 {(Rc6xd6 c7xd6 Rf1-f4 Bg4-e6 Rf4-d4 Rg5-g3
+Rd4-d3 f6-f5 Rd3xd5) -14.26/8 16} cxd6 30. Rxf6 {(Rf1xf6 Bg4-f5 Rf6-h6
+d5-d4+ e3-e4 Qa8xe4+ Kh1-h2 d6-d5 Rh6xh7) -14.45/8 9} Bf5 31. Rxf5 {(Rf6xf5
+d5-d4+ e3-e4 Qa8xe4+ Rf5-f3 Qe4xf3+ Kh1-h2 d4-d3) -17.33/8 2} d4+ 32. e4
+{(e3-e4 Qa8xe4+ Rf5xg5+ Qe4xh1) -M500/9 2 White resigns} 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "ChessNoviceR0.08"]
+[Black "Ceruleanjs"]
+[Result "1/2-1/2"]
+[BlackElo "1241"]
+[ECO "A01"]
+[Opening "Nimzowitsch-Larsen Attack"]
+[Time "00:52:52"]
+[Variation "Modern Variation, 1...e5 2.Bb2 Nc6 3.e3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "88"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 Nf6 4. Bb5 Bd6 5. Nc3 a6 {(a7a6 b5c4 d6c5 d1f3
+d7c6 e4b7) +0.14/6 5} 6. Bxc6 dxc6 {(d7c6 d2d4 c8g4 d1d3 e5e4 h2h3 f7f6)
++0.14/7 5} 7. Nge2 Bf5 {(c8f5 d2d4 h7h6 d1d3 f5g4 c3e2) +0.12/6 5} 8. O-O
+h6 {(h7h6 d2d4 d8e7 e2g3 e7e6 d1d2) +0.23/6 5} 9. d4 Ke7 {(e8e7 e3e4 f5e4
+c3e4 d8c8 d1e2) +0.20/6 5} 10. e4 Be6 {(f5e6 f2f4 e5d4 d1d4 c6c5 f2f4)
++0.13/6 5} 11. Qd3 exd4 {(e5d4 d3d4 c6c5 d4d3 d8d7 e2d4) +0.15/6 5} 12.
+Nxd4 g5 {(g7g5 c3e2 d8d7 d4f3 c6c5 d4e6) +0.12/6 5} 13. Nxe6 fxe6 {(f7e6
+d3c4 d8d7 a2a4 d8d4 d3c4) +0.16/6 5} 14. Ne2 e5 {(e6e5 e2g3 d8d7 g3f5 d8g8
+e2g3) +0.16/6 5} 15. Ng3 Qd7 {(d8d7 g3f5 e7f7 d6e5 e6d7 e5c3) +0.14/6 5}
+16. Nf5+ Kf7 {(e7f7 f1e1 a6a5 a2a3 a8d8 f1e1) +0.14/6 5} 17. Rfd1 Qe6
+{(d7e6 a2a4 d6c5 d3c4 f5f2 a2a4) +0.15/6 5} 18. Rab1 a5 {(a6a5 a2a3 h6h5
+d3e3 a6a5) +0.15/5 5} 19. Qe3 Ng4 {(f6g4 e3f3 g4f6 f3e3 f6g4) +0.17/5 5}
+20. Nxd6+ cxd6 {(c7d6 e3b6 e6e7 d1d3 c7d6 b1e1 e6g4) +0.20/7 5} 21. Qb6 Qe7
+{(e6e7 h2h3 a8a6 d1d6 b7a6 d1d6) +0.54/6 5} 22. f3 Ra6 {(a8a6 b6a6 b7a6
+b6c5 e7a7 d6b6) +0.70/6 6} 23. Qxa6 bxa6 {(b7a6 f3g4 e7a7 g1f1 a7e3 d1d6
+e3e4) +0.70/7 5} 24. fxg4 Qa7+ {(e7a7 g1h1 f7e7 c2c4 a7e3 c2c4 a7e3 b1e1)
++0.68/8 5} 25. Kf1 Qe3 {(a7e3 d1e1 e3f4 f1g1 f4g4 b2c3 f7e6) +0.76/7 5} 26.
+Re1 Qf4+ {(e3f4 f1g1 f4g4 b2c3 h8f8 b1e1 f7g8) +0.70/7 5} 27. Kg1 Qxg4
+{(f4g4 b1d1 f7e7 b1e1 a5a4 f1f3 h6h5) +0.69/7 5} 28. Bc3 Qd7 {(g4d7 e1e2
+f7e7 c3a5 g4d7 a5d8 f3c3) +0.69/7 5} 29. Kf2 Qc7 {(d7c7 e1e3 d6d5 a2a4 h8b8
+a5b4 c6c5) +0.80/7 5} 30. b4 axb4 {(a5b4 b1b4 f7g7 e1d1 c7f7 f2e3 c6c5)
++0.85/7 6} 31. Rxb4 c5 {(c6c5 b4b2 h8b8 b4b2 c6c5 a2a4 c7f7) +0.86/7 5} 32.
+Rbb1 Rf8 {(h8f8 f2e3 f7g8 f2e3 f7g8 e1d1 f7g8) +0.85/7 5} 33. Rf1 Kg8+
+{(f7g8 f2e3 f8f4 f1d1 c7f7 g2g3 f8f1) +0.88/7 5} 34. Ke3 Rxf1 {(f8f1 b1f1
+c7d7 f1d1 d7c7 f5f2 a6a5) +0.88/7 5} 35. Rxf1 Qd7 {(c7d7 f1b1 d7a7 f6f2
+g8g7 f1b1 b8b5) +0.86/7 5} 36. Rd1 Qe6 {(d7e6 d1d3 e6c4 e4d5 d7e6 d1d3 g7f6
+e4d5) +0.94/8 6} 37. g3 Qc4 {(e6c4 c3e1 c4f1 d6d3 c4c3 c3e1 c4c3) +0.99/7
+5} 38. Be1 Qf1 {(c4f1 h2h3 f1g1 e3e2 c4f1 e3f3 c4f1) +1.04/7 5} 39. h3 h5
+{(h6h5 c2c4 f1g1 e3e2 h6h5 d6d8 g8f7) +1.12/7 5} 40. Rb1 Qg1+ {(f1g1 e3e2
+g1g2 e2e3 f1g1 b1b8 g8f8 b7b8) +1.15/8 5} 41. Ke2 Qg2+ {(g1g2 e2e3 g2g1
+e3e2 e1b1 b8b7 h5h4 e2e3) +1.14/8 5} 42. Ke3 Qg1+ {(g2g1 e3e2 g1g2 e2e3
+g2g1 e3e2 g8f7 b8b6) +1.14/8 5} 43. Kf3 Qh1+ {(g1h1 f3e3 h1h3 b1b8 g1h1
+g3g4 a5d2 f2g1 h5g4) +1.05/9 5} 44. Ke3 Qg1+ {(h1g1 e3e2 g1g2 e2e3 g2g1
+b1b8 f8g7 b1b8 g8f7) +1.15/9 5 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Ceruleanjs"]
+[Black "Cassandre"]
+[Result "1/2-1/2"]
+[BlackElo "1200"]
+[ECO "A20"]
+[Opening "English"]
+[Time "01:06:12"]
+[Variation "KID, 2.g3"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "87"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. g3 e5 {(e7-e5 Bf1-g2 Nb8-c6 e2-e3 d7-d5 d2-d4 Bf8-b4+) +0.05/7 6} 2. c4
+d5 {(d7-d5 d2-d4 e5xd4 c4xd5 Qd8xd5 Qd1xd4) +0.03/6 2} 3. d3 {(d2d3 g8f6
+g1f3 b8c6 b1c3 c6a5 d2d4) -0.26/7 5} Be6 {(Bc8-e6 c4xd5 Bf8-b4+ Bc1-d2
+Bb4xd2+ Nb1xd2 Be6xd5) +0.07/6 1} 4. e4 {(e2e4 d5c4 d3c4 f8b4 c1d2 b8c6
+c4d5) -0.20/7 5} dxe4 {(d5xe4 d3xe4 Qd8xd1+ Ke1xd1 Bf8-c5 Bc1-e3) +0.09/6
+4} 5. Qb3 {(d1b3 b7b6 d3e4 b8c6 g1f3 f8b4) -0.25/6 6} Nc6 {(Nb8-c6 Qb3xb7
+Bf8-b4+ Nb1-d2 Bb4xd2+ Bc1xd2) +0.20/5 3} 6. Qxb7 {(b3b7 c6b4 b7b5 c7c6
+b1c3 a8b8) -0.22/6 5} Nd4 {(Nc6-d4 Bc1-g5 f7-f6 Bg5-e3 Nd4-c2+) +0.16/5 1}
+7. Kd2 {(e1d2 e4d3 f1d3 d8b8 b7e4 e6h3) -0.27/6 5} Bxc4 {(Be6xc4 Qb7xe4
+Qd8-d5 Nb1-c3 Bf8-b4 d3xc4 Bb4xc3+) +0.28/5 2} 8. Qxe4 {(b7e4 d8d5 b1c3
+d8d5 a8d8 c7c6) -0.33/6 5} Qd5 {(Qd8-d5 Nb1-c3 Qd5xe4 Nc3xe4 Bf8-b4+
+Bf1-e2) +0.17/6 4} 9. Qg2 {(e4g2 f8b4 d2d1 d4f5 b2b3 f8b4) -0.31/6 5} Bb4+
+{(Bf8-b4+ Nb1-c3 Bb4xc3+ b2xc3 Qd5xg2 Bf1xg2) +0.21/6 2} 10. Nc3 {(b1c3
+d4b5 a2a4 g2f1 g2e4 g2g1) -0.37/6 5} O-O-O {(O-O-O f2-f4 Bb4xc3+ b2xc3
+Nd4-f5 Qg2xd5 Bc4xd5) +0.20/5 1} 11. dxc4 {(d3c4 d5g2 f1g2 d5g2 d2e2 b3a1)
+-0.49/6 5} Nb3+ {(Nd4-b3+ Kd2-e2 Qd5xg2 Bf1xg2 Nb3xa1 Bc1-e3) +1.75/6 1}
+12. Kc2 {(d2c2 b3a1 c2b1 d5g2 d2e3 b4c3 c4d5) -0.69/7 5} Qxg2 {(Qd5xg2
+Bf1xg2 Nb3xa1+ Kc2-b1 Bb4xc3 b2xc3) +1.76/5 1} 13. Bxg2 {(f1g2 b3a1 c2b1
+b4c3 b2c3) -0.69/5 5} Nxa1+ {(Nb3xa1+ Kc2-b1 Bb4xc3 b2xc3 Rd8-d1 Bg2-d5
+Ng8-f6 Bd5xf7) +0.91/7 7} 14. Kb1 {(c2b1 d8d4 c3d5 d4c4 g1f3 e5e4 f3e5
+e1f3) -0.15/8 6} Rd4 {(Rd8-d4 Kb1xa1 Bb4xc3 b2xc3 Rd4xc4 Bc1-b2 Ng8-f6)
+-0.05/7 2} 15. Kxa1 {(b1a1 b4c3 b2c3 d4c4 g1e2 c4c3 b2c3) -0.08/7 5} Rxc4
+{(Rd4xc4 Bc1-d2 Bb4-c5 b2-b3 Rc4-b4 Ng1-f3 Ng8-f6) -0.07/7 5} 16. Bd5
+{(g2d5 c4d4 d5f7 b4c3 g2d5 b7c8 c1e3) +0.06/7 5} Rc5 {(Rc4-c5 Bc1-e3 Rc5-a5
+Bd5-c4 Ng8-f6 Ng1-f3 Bb4-c5 Ka1-b1) -0.17/8 2} 17. Be3 {(c1e3 c5a5 d5f7
+b4c3 c1e3 b7b8 c3a4) +0.28/7 5} Ra5 {(Rc5-a5 Bd5xf7 Bb4xc3 b2xc3 Ng8-f6
+Ka1-b1 Nf6-e4 Ng1-f3 Ra5xa2) -0.15/8 2} 18. Bxf7 {(d5f7 g8f6 g1e2 h8d8 g1e2
+g8e7 d5f7) +0.26/7 5} Nf6 {(Ng8-f6 Ka1-b1 Bb4xc3 b2xc3 Nf6-e4 Ng1-f3
+Ra5xa2) -0.15/7 2} 19. Nge2 {(g1e2 h8d8 f7e6 a5a6 h1d1 h8d8 h1d1) +0.25/7
+5} Kb8 {(Kc8-b8 Ka1-b1 c7-c6 f2-f3 Bb4xc3 b2xc3 Ra5xa2) -0.12/6 2} 20. Rd1
+{(h1d1 f6g4 h2h4 g4e3 f2e3 b4c5) +0.32/6 5} Ng4 {(Nf6-g4 Nc3-e4 Ng4xe3
+f2xe3 c7-c6 Ka1-b1 Ra5xa2) -0.10/6 1} 21. h3 {(h2h3 g4e3 f2e3 h8f8 f7e6
+a5a6) +0.28/6 5} Nxe3 {(Ng4xe3 f2xe3 Kb8-a8 Nc3-e4 Ka8-b8 Ka1-b1 Ra5xa2)
+-0.14/7 3} 22. fxe3 {(f2e3 a5a6 f7c4 a6h6 h3h4 a5a6 e3e4) +0.30/7 5} Rf8
+{(Rh8-f8 Bf7-c4 g7-g5 Nc3-e4 Bb4-e7 Ka1-b1 Ra5xa2) -0.10/7 2} 23. Bc4
+{(f7c4 a5c5 c4d5 b4c3 a2a4 a5c5 d1d8) +0.30/7 5} Bc5 {(Bb4-c5 Rd1-d5 Rf8-f5
+Rd5-d8+ Kb8-b7 Ka1-b1 Bc5xe3) -0.16/6 1} 24. a3 {(a2a3 g7g6 e2c1 a4a5 b1d1
+g7g6) +0.32/6 5} c6 {(c7-c6 Rd1-d7 Rf8-f1+ Ka1-a2 Bc5-f8 Nc3-e4 Ra5xa3+)
+-0.13/6 2} 25. Kb1 {(a1b1 c5e3 b2b4 f8f6 b1b2 a5b5) +0.43/6 5} Bb6 {(Bc5-b6
+Ne2-c1 Rf8-d8 Rd1xd8+ Bb6xd8 Nc1-d3 Ra5xa3) -0.23/6 3} 26. b4 {(b2b4 a5a3
+b1b2 a3c3 b2b4 a3c3) +0.43/6 5} Rxa3 {(Ra5xa3 Kb1-b2 Ra3xc3 Ne2xc3 Bb6xe3
+Kb2-b1 e5-e4) -0.97/7 1} 27. Kb2 {(b1b2 a3c3 e2c3 b6e3 b1b2 a3c3) +0.40/6
+5} Rxc3 {(Ra3xc3 Ne2xc3 Bb6xe3 Rd1-d6 c6-c5 b4xc5 Be3xc5 Rd6-d1) -0.87/8 3}
+28. Kxc3 {(b2c3 b6e3 d1d7 e3h6 c3c2 f8f2 c3e4) +0.45/7 5} Rf3 {(Rf8-f3
+Rd1-d7 Rf3xe3+ Kc3-c2 g7-g5 Rd7xh7 a7-a5 Kc2-d1 a5xb4) -0.82/8 15} 29. Kc2
+{(c3c2 f3e3 d1f1 e3e4 f1f8 g7g6 d1f1 b6d8) +0.49/8 5} Rxe3 {(Rf3xe3 Rd1-a1
+Re3-f3 Ra1-b1 e5-e4 Rb1-a1 Bb6-e3) -0.80/7 1} 30. Rf1 {(d1f1 e3e4 f1f8 b6d8
+c2d3 f2h2 d1d7) +0.52/7 5} Re4 {(Re3-e4 Rf1-f8+ Kb8-b7 Rf8-f7+ Kb7-b8
+Kc2-b3 Bb6-e3) -0.84/7 2} 31. Rf8+ {(f1f8 b8c7 f8f7 c7c8 f1f8 e4c4 c4e6)
++0.49/7 5} Kc7 {(Kb8-c7 Kc2-b3 Re4-e3+ Kb3-a2 Re3-e4 Rf8-f7+ Kc7-b8 Rf7-f8+
+Bb6-e3) -0.86/9 5} 32. Kd3 {(c2d3 e4e3 d3d2 e3e4 c2d3 e2b2 f2g2) +0.47/7 6}
+Re3+ {(Re4-e3+ Kd3-c2 c6-c5 b4-b5 Kc7-d6 Kc2-d2 Kd6-e7 Kd2xe3 Ke7xf8)
+-0.90/8 1} 33. Kc2 {(d3c2 e3e4 c2d3 e4e3 d3d2 e3e4 c2d3 e4e1) +0.46/8 5} h6
+{(h7-h6 Rf8-g8 g7-g5 Rg8-g6 Re3-e4 Kc2-b3 Kc7-b8) -0.86/7 1} 34. Rf7+
+{(f8f7 c7c8 f7g7 e3e4 f8f7 e3e2 c4b5) +0.65/7 5} Kc8 {(Kc7-c8 Rf7xg7 a7-a5
+b4xa5 Bb6xa5 Kc2-b1 Ba5-c7 Kb1-c1 Re3xg3) -0.99/8 3} 35. Rxg7 {(f7g7 c6c5
+g7g8 c8d7 f7g7 e5e4 c4b3) +0.66/7 5} a5 {(a7-a5 b4xa5 Bb6xa5 Kc2-b1 Ba5-e1
+Rg7-g8+ Kc8-b7 Ne2-c1 Be1xg3) -1.04/8 9} 36. bxa5 {(b4a5 b6a5 g7h7 c6c5
+b4a5 e5e4 c2c1) +0.82/7 5} Bxa5 {(Bb6xa5 Rg7-h7 Ba5-b4 Rh7xh6 Kc8-b7
+Rh6-h7+ Kb7-b8 Ne2-c1 Re3xg3) -1.79/8 4} 37. Rg6 {(g7g6 c6c5 g6h6 c8d7 g7g6
+c6c5 c2c1) +0.86/7 5} Kb7 {(Kc8-b7 Kc2-b1 Ba5-d2 Kb1-c2 Bd2-e1 Kc2-d1
+Be1-b4 Kd1-c2 Re3xg3) -0.99/8 3} 38. Rxh6 {(g6h6 e5e4 h3h4 e3f3 f6g6 e3e4
+c4d3) +0.90/7 5} Kb6 {(Kb7-b6 Kc2-d1 Re3-f3 Rh6-h5 Rf3-f1+ Kd1-c2 Rf1-e1
+Rh5xe5 Re1xe2+) -1.17/8 7} 39. h4 {(h3h4 b6c5 c4a6 c5c4 c4a6 c5c4 h3h4)
++0.93/7 5} Bb4 {(Ba5-b4 Kc2-d1 Re3-a3 Rh6-h5 Ra3-a1+ Kd1-c2 Ra1-e1 Rh5xe5
+Re1xe2+) -1.10/8 4} 40. Rh5 {(h6h5 e5e4 h5e5 b4d6 h6g6 e5e4 d3c4) +0.90/7
+5} Kc5 {(Kb6-c5 Bc4-d3 Bb4-e1 Ne2-c1 Be1xg3 Nc1-a2 Re3-f3 Na2-c1 Bg3xh4)
+-1.09/8 4} 41. Bd3 {(c4d3 c5d6 h5h6 d6d5 c4d3 b4a5 h5e5) +0.95/7 5} Kb6
+{(Kc5-b6 Rh5-g5 Bb4-c5 Rg5-g8 Kb6-a7 Ne2-g1 e5-e4 Bd3-c4 Re3xg3) -1.80/8 4}
+42. Bc4 {(d3c4 e5e4 h5g5 b4e1 d3c4 e5e4 c2d2) +0.90/7 5} Kc5 {(Kb6-c5
+Bc4-d3 Bb4-e1 Ne2-c1 Be1xg3 Nc1-a2 Re3-f3 Na2-c1 Bg3xh4) -1.09/8 4} 43. Bd3
+{(c4d3 c5d6 h5h6 d6d5 c4d3 b4a5 h5e5) +0.95/7 5} Kb6 {(Kc5-b6 Rh5-g5 Bb4-c5
+Rg5-g8 Kb6-a7 Ne2-g1 e5-e4 Bd3-c4 Re3xg3) -1.80/8 4} 44. Bc4 {(d3c4 e5e4
+h5g5 b4e1 d3c4 e5e4 c2d2) +0.90/7 5 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "ChessNoviceR0.08"]
+[Black "Cassandre"]
+[Result "1-0"]
+[BlackElo "1200"]
+[ECO "A15"]
+[Opening "English"]
+[Time "01:13:24"]
+[Variation "Anglo-Indian, 2.g3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "82"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. c4 Nf6 {(Ng8-f6 e2-e3 d7-d5 c4xd5 a7-a6 Bf1-d3 Nf6xd5) -0.05/6 1} 2. g3
+d5 {(d7-d5 c4xd5 Qd8xd5 Ng1-f3 Bc8-f5 Nb1-c3 Qd5-c4) +0.10/7 28} 3. cxd5
+Qxd5 {(Qd8xd5 Ng1-f3 Qd5-a5 Nb1-c3 Bc8-f5 Bf1-g2) -0.05/6 1} 4. Nf3 Bf5
+{(Bc8-f5 Nb1-c3 Qd5-a5 d2-d4 Nb8-c6) +0.07/5 2} 5. Nc3 Qa5 {(Qd5-a5 Qd1-b3
+b7-b6 Bf1-g2 Bf5-e6 Qb3-d1) -0.03/6 2} 6. d3 e5 {(e7-e5 Bc1-d2 Nb8-d7
+Bf1-g2 Bf8-c5 e2-e4) -0.04/6 5} 7. Qb3 b6 {(b7-b6 Nf3-g5 Bf5-g6 f2-f4
+Qa5-a6 f4xe5 Qa6xd3) -0.02/5 3} 8. Ng5 Bg6 {(Bf5-g6 Bc1-d2 c7-c6 f2-f4
+Qa5-a3) -0.04/5 4} 9. Bg2 c6 {(c7-c6 Bc1-d2 Bf8-c5 f2-f4 a7-a6) -0.01/5 3}
+10. O-O Bc5 {(Bf8-c5 Bc1-d2 Ke8-f8 Bd2-e3 Bc5-d6) -0.01/5 5} 11. Bd2 O-O
+{(O-O e2-e4 Nf6-g4 Nc3-b1) -0.04/4 1} 12. Nce4 Qa6 {(Qa5-a6 Ne4xc5 b6xc5
+e2-e4 Nb8-d7) -0.04/5 4} 13. Be3 Bxe4 {(Bg6xe4 d3xe4 h7-h6 Ng5-f3 Nb8-d7)
++0.02/5 7} 14. Nxe4 Nxe4 {(Nf6xe4 Bg2xe4 Bc5xe3 f2xe3 g7-g5) +0.04/5 2} 15.
+Bxe4 Qc8 {(Qa6-c8 Qb3-c3 Bc5xe3 f2xe3 f7-f6) +0.03/5 1} 16. Bxc5 bxc5
+{(b6xc5 Be4-g2 g7-g5 e2-e4 Nb8-d7 f2-f4) -0.06/6 1} 17. f4 Nd7 {(Nb8-d7
+e2-e3 e5xf4 e3xf4 a7-a5) -0.01/5 1} 18. fxe5 Nxe5 {(Nd7xe5 Qb3-c2 Qc8-b7
+Qc2xc5 Qb7xb2 Be4xc6 Ne5xc6 Qc5xc6 Qb2xa2) -0.01/6 4} 19. Qc3 Nd7 {(Ne5-d7
+Be4-f5 Qc8-e8 e2-e4 Qe8xe4 Qc3xc5 Qe4xf5 Rf1xf5 Nd7xc5 Rf5xc5) -0.03/5 2}
+20. Bf5 Re8 {(Rf8-e8 e2-e4 g7-g6 Bf5xd7 Qc8xd7 e4-e5) -0.07/6 4} 21. e4 g6
+{(g7-g6 Bf5-h3 a7-a5 Ra1-e1 h7-h5 Bh3-g2) -0.06/6 8} 22. Bxd7 Qxd7 {(Qc8xd7
+Qc3xc5 Qd7xd3 e4-e5 Qd3-e2 b2-b4 Qe2xe5 Qc5xc6) -0.04/6 1} 23. Rf6 Rab8
+{(Ra8-b8 Qc3xc5 Qd7xd3 Qc5xa7 Rb8xb2 Rf6xf7 Qd3xg3+) -0.03/6 3} 24. Raf1
+Rf8 {(Re8-f8 Qc3xc5 Qd7xd3 Qc5xc6 Rb8xb2) -0.08/5 1} 25. R1f2 Rbe8 {(Rb8-e8
+a2-a3 Re8-e6 Qc3xc5 Re6xf6 Rf2xf6 Qd7xd3) -0.06/6 5} 26. Qc4 Re5 {(Re8-e5
+a2-a4 a7-a5 b2-b3 Re5-g5 Rf2-f1) -0.05/6 3} 27. Kg2 Rd8 {(Rf8-d8 Rf2-f3
+Re5-g5 Qc4xf7+ Rg5xg3+ Kg2xg3+ Qd7xf7 Rf6xf7 Kg8xf7) -0.01/5 1} 28. Rxf7
+Qxd3 {(Qd7xd3 Rf7-f8+ Kg8-g7 Qc4-g8+ Kg7-h6 Kg2-g1) -0.14/6 1} 29. Rf8+ Kg7
+{(Kg8-g7 Qc4-g8+ Kg7-h6 Rf8xd8 Qd3xe4+ Rf2-f3 Qe4-g4 a2-a3 Qg4xg3+) -2.92/8
+16} 30. Qg8+ Kh6 {(Kg7-h6 Rf8xd8 Qd3xe4+ Kg2-g1 Qe4-b1+ Kg1-g2 Re5-g5 a2-a4
+Rg5xg3+) -2.93/8 6} 31. Rxd8 Qxe4+ {(Qd3xe4+ Kg2-g1 Qe4-b1+ Kg1-g2 Re5-f5
+Rf2xf5 g6xf5 a2-a4 Qb1xb2+) -2.91/8 6} 32. Kg1 Qb1+ {(Qe4-b1+ Kg1-g2 Re5-f5
+Rf2xf5 g6xf5 a2-a4 Qb1xb2+) -2.91/7 1} 33. Rf1 Qxb2 {(Qb1xb2 Rd8-d7 Qb2-e2
+Rd7xh7+ Kh6-g5 Rf1-a1 Qe2xa2) -3.09/7 2} 34. Rd7 Kg5 {(Kh6-g5 Qg8xh7 Qb2-b4
+h2-h4+ Kg5-g4 Qh7xg6+ Kg4xh4) -4.16/7 2} 35. Qxh7 Qb4 {(Qb2-b4 h2-h4+
+Kg5-g4 Rf1-f4+ Qb4xf4 g3xf4 Kg4xh4) -8.18/6 3} 36. Rd6 Re6 {(Re5-e6 Qh7-h4+
+Qb4xh4 g3xh4+ Kg5xh4 Rd6xe6 Kh4-g5) -8.07/7 2} 37. Qh4+ Qxh4 {(Qb4xh4
+g3xh4+ Kg5xh4 Rd6xe6 g6-g5 Re6xc6 Kh4-h3 Rc6xc5 g5-g4 a2-a4 Kh3xh2+)
+-9.40/11 1} 38. gxh4+ Kxh4 {(Kg5xh4 Rd6xe6 Kh4-g5 Re6xc6 Kg5-g4 Rc6xc5
+Kg4-h3 Rf1-f6 a7-a5 Rc5xa5 Kh3xh2+) -10.42/10 6} 39. Rxe6 Kg5 {(Kh4-g5
+Re6xc6 Kg5-g4 Rc6xc5 Kg4-h3 Rf1-f6 a7-a5 Rc5xa5 Kh3xh2+) -10.42/9 2} 40.
+Rxc6 Kh5 {(Kg5-h5 Rc6xc5+ Kh5-h6 Rf1-f7 a7-a6 Rc5-a5 g6-g5 Ra5xa6+ g5-g4)
+-11.09/9 2} 41. Rf7 a5 {(a7-a5 Rc6xc5+ g6-g5 Rf7-f6 a5-a4 Rc5-a5 a4-a3
+Ra5xa3 Kh5-g6) -11.11/9 1 Black resigns} 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Ceruleanjs"]
+[Black "ChessNoviceR0.08"]
+[Result "1/2-1/2"]
+[BlackElo "1000"]
+[ECO "B00"]
+[Opening "Nimzowitsch Defence"]
+[Time "01:25:17"]
+[Variation "Bogoljubow, 3...Nf6"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "93"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. Nc3 Nc6 2. d4 {(d2d4 d7d5 e2e4 d5e4 d4d5 c8g4 e4d5) +0.09/7 5} d5 3. e4
+{(e2e4 e7e5 d4e5 d5e4 d1d8 e6d5 c1f4) +0.13/7 5} Nf6 4. exd5 {(e4d5 f6d5
+f1b5 c8e6 c1f4 b7c6) +0.11/6 5} Nxd5 5. Bb5 {(f1b5 d5c3 b5c6 b7c6 d1d4
+d8d5) +0.10/6 5} Nxc3 6. Bxc6+ {(b5c6 b7c6 b2c3 d8d5 d1f3 e7e6) +0.08/6 5}
+bxc6 7. bxc3 {(b2c3 c8f5 d1f3 d8d5 g5e3 c6d5 f4c7) +0.18/7 5} Bf5 8. Qf3
+{(d1f3 d8d5 f3d5 e7e6 g1f3 e7e6 g1f3) +0.14/7 5} Qd5 9. Qxd5 {(f3d5 c6d5
+c1f4 e7e6 g1f3 e8d8 d5c6) +0.08/7 5} cxd5 10. Bf4 {(c1f4 f5c2 g1f3 e7e6
+e1d2 f8d6 d4e5 e8d7) +0.02/8 5} Bxc2 11. Kd2 {(e1d2 c2e4 f2f3 a8c8 f4c7
+e4f5 c7e5) +0.15/7 5} Be4 12. f3 {(f2f3 e4g6 f4c7 g2h1 g1e2 f8e7 g1e2)
++0.18/7 5} Bf5 13. Bxc7 {(f4c7 h7h5 h2h4 f5g6 g1h3 f5g6 g1e2) +0.15/7 5}
+Kd7 14. Be5 {(c7e5 f7f6 g2g4 f5g6 e5f4 d7d6 h1g1) +0.07/7 5} e6 15. g4
+{(g2g4 f5g6 h2h4 f7f6 h4h5 f8d6 g1e2) +0.06/7 5} Bg6 16. h4 {(h2h4 h7h5
+g4g5 h8b8 f4g6 e6e5 e2f4) +0.03/7 5} f6 17. Bf4 {(e5f4 h7h5 g4h5 g6h5 h1h2
+d7c7 h5g6) -0.08/7 5} h5 18. gxh5 {(g4h5 g6h5 a1b1 h5g6 b1b7 h8h5 d6f4)
+-0.01/7 5} Bxh5 19. Rh2 {(h1h2 d7c6 a1c1 f8d6 f4d6 d6e7 b1b7) +0.01/7 5}
+Bd6 20. Bxd6 {(f4d6 d7d6 h2g2 g7g6 f4d6 d6e7 a1b1) +0.05/7 5} Kxd6 21. Rg2
+{(h2g2 a8g8 a1b1 g7g5 g7g8 b7g7 g1e2 b7b8) 0.00/8 5} Rhg8 22. Rb1 {(a1b1
+a8b8 b1b8 b8c8 d2c1 b7b8 d2c1) +0.07/7 5} Kc7 23. Rb2 {(b1b2 a8b8 b2b8 c7b8
+b1b2 b6b8 b2b8) +0.08/7 5} g5 24. hxg5 {(h4g5 g8g5 g2g5 f6g5 g1h3 h5f3
+f4g5) +0.05/7 5} fxg5 25. Kc1 {(d2c1 a8b8 b2b8 c7b8 g2b2 b6b8 b2b8) +0.10/7
+5} Raf8 26. Rh2 {(g2h2 h5f3 h2h7 c7c8 g2e2 c7c8 a2a4) +0.07/7 6} Bg6 27.
+Rhg2 {(h2g2 g6d3 a2a4 d3c4 b2g2 b8b1 a2a4) +0.06/7 5} Rf5 28. Rg3 {(g2g3
+g6h5 b2h2 g5g4 e2e6 d3g6 d2h2) +0.11/7 5} Kd6 29. Nh3 {(g1h3 g6h5 b2f2 g8c8
+f3f4 g6h5 g5f3) +0.13/7 5} Bh5 30. Rf2 {(b2f2 d6e7 c1d2 e7f8 d2c1 d6c7
+b8b7) +0.08/7 5} g4 31. a4 {(a2a4 g8f8 f3g4 h5g4 g3g4 f5f2 a2a4) +0.14/7 5}
+Rh8 32. fxg4 {(f3g4 h5g4 h3f4 h8g8 f4d3 a7a5 g3g2 f3f7) +0.18/8 5} Bxg4 33.
+Nf4 {(h3f4 h8h4 g3g1 h3h1 g1e1 h3h7 d3f4) +0.21/7 5} Rh4 34. Rg1 {(g3g1
+f5f7 f4g6 f7f2 g3g1 h4h1 d4e5) +0.20/7 5} Bh5 35. Nd3 {(f4d3 h5e8 g1g7 h4h3
+f4d3 e6f5 f5e5) +0.11/7 5} Rxf2 36. Nxf2 {(d3f2 h5e8 g1g7 a7a5 g7a7 e8a4
+f2h1 d6c7) +0.11/8 5} Rh2 37. Nd3 {(f2d3 h2a2 g1g5 h5e8 a4a5 h2a2 f2d3
+h2h7) +0.09/8 5} Be8 38. Nc5 {(d3c5 e8a4 c5a4 h2a2 d3c5 d7a4 c5e4) +0.13/7
+5} Bxa4 39. Rg7 {(g1g7 h2h1 c1b2 a4c6 g1g7 h2g2 c1d2 d6c7) +0.04/8 5} Bc6
+40. Rxa7 {(g7a7 h2h1 c1d2 e6e5 c1d2 g7a7 c5b7 d6e7) 0.00/8 5} e5 41. Rg7
+{(a7g7 h2h1 c1c2 e5e4 c5b7 h2h1 b7g7 d6e6) -0.01/8 5} Be8 42. Nb7+ {(c5b7
+d6e6 d4e5 h2h1 d4e5 d6e6 e4g5 h1h2 c5b7) +0.14/9 5} Ke6 43. dxe5 {(d4e5
+e8b5 g7g5 h2h1 c1c2 e8b5 g2g7 e5e4 g1g7) +0.22/9 5} Rh1+ 44. Kd2 {(c1d2
+h1h2 d2c1 h2h1 c1d2 e8g6 b7c5 e8g6) +0.25/8 5} Rh2+ 45. Kc1 {(d2c1 e8b5
+g7g5 h2h1 d2c1 e8b5 g7g2 h7h3) +0.24/8 5} Rh1+ 46. Kd2 {(c1d2 h1h2 d2c1
+h2h1 c1d2 h1h2 c1d2 e5f6) +0.25/8 5} Rh2+ 47. Kc1 {(d2c1 e8b5 g7g5 h2h1
+d2c1 e8b5 b7d8 h7h3) +0.24/8 5 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Cassandre"]
+[Black "Ceruleanjs"]
+[Result "1/2-1/2"]
+[BlackElo "1241"]
+[ECO "D00"]
+[Opening "Queen's Pawn"]
+[Time "01:40:29"]
+[Variation "2.e3"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "124"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 8} d5
+2. e3 {(e2-e3 e7-e6 Nb1-c3 Bc8-d7 Bc1-d2 Bf8-d6 Bf1-d3) +0.10/7 20} e6
+{(e7e6 b1c3 b8c6 b5d3 d8g5 b5c6) +0.01/6 5} 3. Bd3 {(Bf1-d3 Bc8-d7 Nb1-c3
+Bf8-d6 Bc1-d2) +0.10/5 1} Nc6 {(b8c6 g1f3 g8f6 g1e2 c6b4 a2a4 d6b4) +0.05/7
+5} 4. Bd2 {(Bc1-d2 Bc8-d7 Nb1-c3 Bf8-d6 Ng1-f3 Ng8-f6) 0.00/6 4} Bd6 {(f8d6
+g1f3 d8f6 b1c3 c8d7 g1f3) +0.06/6 5} 5. Nc3 {(Nb1-c3 Bc8-d7 Ng1-f3 Ng8-f6
+O-O) +0.10/5 2} f5 {(f7f5 d1f3 d8h4 d1f3 h4g5) +0.06/5 5} 6. f4 {(f2-f4
+Bc8-d7 Ng1-f3 b7-b5 Nf3-e5 Nc6xe5 d4xe5) +0.10/5 7} Nf6 {(g8f6 g1h3 f6g4
+d1f3 h4h6 a2a4) +0.03/6 5} 7. Nf3 {(Ng1-f3 Bc8-d7 O-O O-O Nf3-e5 Nc6xe5
+d4xe5) +0.04/5 5} h6 {(h7h6 f3e5 d6e5 e1f2 f6e4 a2a4) +0.03/6 5} 8. Nb5
+{(Nc3-b5 Bd6-e7 O-O Bc8-d7 c2-c4) +0.12/5 6} a6 {(a7a6 b5d6 c7d6 c2c4 c8d7
+c4d5) +0.15/6 5} 9. Nxd6+ {(Nb5xd6+ c7xd6 O-O Bc8-d7 c2-c4) +0.17/5 3} Qxd6
+{(d8d6 e1f2 c8d7 f3e5 e8e7 f3e5) +0.14/6 5} 10. Ne5 {(Nf3-e5 O-O Ne5xc6
+b7xc6 O-O) +0.17/5 6} Bd7 {(c8d7 c2c4 d5c4 e5c4 d6f8 e5c6) +0.10/6 5} 11.
+Nxd7 {(Ne5xd7 Nf6-e4 Ke1-f1 Ne4xd2+ Kf1-g1) +0.15/5 3} Kxd7 {(e8d7 d1f3
+g7g5 f4g5 h6g5 h2h4) +0.35/6 5} 12. O-O {(O-O Kd7-c8 c2-c3 e6-e5 a2-a4)
++0.17/5 2} g5 {(g7g5 g2g3 a6a5 c2c4 d6e7 d3c4) +0.39/6 5} 13. c4 {(c2-c4
+Nf6-e4 c4-c5 Qd6-e7 Bd3xe4 f5xe4) +0.17/5 2} dxc4 {(d5c4 d3c4 b7b5 c4d3
+f6d5 f1f7) +0.39/6 5} 14. Bxc4 {(Bd3xc4 Nf6-e4 f4xg5 b7-b5 Bc4-e2 Ne4xd2
+Qd1xd2 h6xg5) +0.13/5 2} b5 {(b7b5 c4d3 f6d5 c4e6 d5f6 f1f7) +0.37/6 5} 15.
+Bd3 {(Bc4-d3 Kd7-c8 f4xg5 h6xg5 g2-g3) +0.13/5 3} Nd5 {(f6d5 g2g3 g5f4 g3f4
+h8g8 g1f2) +0.35/6 5} 16. fxg5 {(f4xg5 h6xg5 g2-g3 Kd7-c8 a2-a4) +0.10/5 4}
+hxg5 {(h6g5 g2g3 c6b4 d1b3 d6b4) +0.38/5 5} 17. g3 {(g2-g3 Kd7-c8 a2-a4
+e6-e5 b2-b4 e5xd4 Bd3xf5+) +0.04/5 3} Ncb4 {(c6b4 d1b3 b4d3 e4d5 c6b4)
++0.35/5 5} 18. Be2 {(Bd3-e2 Nb4-c6 Be2-d3 Kd7-c8 a2-a4) +0.10/5 3} c5
+{(c7c5 d4c5 d6c5 a1c1 c7c5) +0.36/5 6} 19. dxc5 {(d4xc5 Qd6xc5 Ra1-c1
+Qc5-b6 a2-a4) +0.14/5 4} Qxc5 {(d6c5 d2b4 c5b4 e2f3 b4c5 b5a6) +0.23/6 5}
+20. a3 {(a2-a3 Nb4-c6 Ra1-c1 Qc5-b6 b2-b4) +0.12/5 2} Nc2 {(b4c2 a1c1 a8c8
+e2d3 e3d1 d1e2) +0.41/6 5} 21. b4 {(b2-b4 Qc5-c6 Ra1-c1 Nd5-c3 Bd2xc3+
+Qc6xc3) +0.17/5 1} Qc7 {(c5c7 a1c1 a8c8 e2d3 c7c1) -0.16/5 5} 22. Rc1
+{(Ra1-c1 Ra8-c8 Be2-d3 Nd5xb4 a3xb4 Nc2xe3) +1.19/5 1} Rac8 {(a8c8 e2d3
+c7e5 c2b3 a8c8 c5d4) -0.36/6 5} 23. Bd3 {(Be2-d3 Nd5-c3 Rc1xc2 Nc3xd1
+Rc2xc7+ Kd7xc7 Rf1xd1) +1.29/5 2} Qe5 {(c7e5 c1c2 c8c2 d3c2 d7e8 c1c2)
+-0.42/6 5} 24. Rxc2 {(Rc1xc2 Nd5xe3 Bd2xe3 Qe5xe3+ Rf1-f2 Qe3xg3+) +1.13/5
+3} Rxc2 {(c8c2 d3c2 h8c8 f1f2 c8c4) -0.42/5 6} 25. Qxc2 {(Qd1xc2 Kd7-d8
+a3-a4 Nd5xe3 Bd2xe3 Qe5xe3+) +2.11/5 1} Nxe3 {(d5e3 f1e1 e3c2 e1e5 d7d6
+f1e1) -0.51/6 5} 26. Bxe3 {(Bd2xe3 Qe5xe3+ Rf1-f2 Kd7-d8 Kg1-f1 Qe3xg3)
++1.05/6 1} Qxe3+ {(e5e3 f1f2 e3e1 d3f1 e1a1 f2d2 e3e5) -0.41/7 5} 27. Kg2
+{(Kg1-g2 Qe3-d4 Rf1-d1 Qd4-d5+ Bd3-e4 Rh8xh2+ Kg2-f1 Rh2xc2 Rd1xd5+ e6xd5
+Be4xc2) +1.01/7 4} Qe5 {(e3e5 f1d1 d7e7 f1d1 e3e5 h8h7 d7c8) -0.41/7 5} 28.
+Rd1 {(Rf1-d1 Kd7-e7 Qc2-c5+ Qe5xc5 b4xc5 Ke7-f8 Kg2-g1 Rh8xh2) +1.08/7 9}
+Ke7 {(d7e7 d3e2 h8c8 d1d7 e5e4 a6e2 a8a3) -0.43/7 5} 29. Qc5+ {(Qc2-c5+
+Qe5xc5 b4xc5 Ke7-f8 Rd1-e1 Rh8-h6 Kg2-g1 Rh6xh2) +1.08/7 6} Qxc5 {(e5c5
+b4c5 h8c8 d1c1 c8d8 d1c1) -0.39/6 5} 30. bxc5 {(b4xc5 Rh8-c8 Rd1-e1 Rc8xc5
+Kg2-f1 f5-f4 g3xf4 g5xf4) +1.07/7 1} Rc8 {(h8c8 d1c1 c8d8 c1c3 g5g4 d1c1
+c5c8 a3a4) -0.42/8 5} 31. Rc1 {(Rd1-c1 g5-g4 Rc1-c2 Ke7-f8 Rc2-e2 Rc8-c6
+Kg2-g1 Rc6xc5) +0.97/8 2} g4 {(g5g4 c1c2 c8d8 g3g4 c8d8 g3g4 e7e6 c8d7)
+-0.44/8 5} 32. c6 {(c5-c6 Ke7-d6 Kg2-g1 Kd6-e7 Rc1-e1 Rc8xc6 Re1-a1)
++1.09/7 2} Kd6 {(e7d6 c1c2 c8c6 c1c2 a6a5 c3c6 c6d6) -0.27/7 5} 33. a4
+{(a3-a4 b5xa4 Rc1-a1 Kd6xc6 Ra1xa4 Rc8-h8 Ra4xa6+ Rh8xh2+) +1.03/8 2} bxa4
+{(b5a4 c1c4 c8c6 c1c4 d6d7 d3c2 c7d7 d3h7) -0.27/8 5} 34. Rc4 {(Rc1-c4
+Rc8xc6 Rc4xa4 Rc6-c3 Ra4xa6+ Kd6-c5 Bd3-e2 Rc3xg3+) +1.04/8 1} a3 {(a4a3
+c4a4 c8c6 a4a3 d6c7 c4a4 c7d7 a5a2 c7c1) -0.22/9 5} 35. Ra4 {(Rc4-a4 Kd6xc6
+Ra4xa3 Kc6-d7 Ra3xa6 Rc8-h8 Kg2-g1 Rh8xh2) +1.13/8 1} Rxc6 {(c8c6 a4a3 d6c7
+a3a6 c6a6 a6e6 b6b7 d3b5) -0.32/8 5} 36. Rxa3 {(Ra4xa3 a6-a5 h2-h3 g4xh3+
+Kg2xh3 Rc6-c1 Ra3xa5 Rc1-g1 Kh3-h2 Rg1xg3) +1.07/9 5} Ke7 {(d6e7 a3a6 c6c3
+g2g1 e7d8 d3a6 d6d7 d3a6) -0.32/8 5} 37. Kf2 {(Kg2-f2 Rc6-b6 Ra3xa6 Rb6-b2+
+Kf2-g1 Rb2-b3 Bd3-c4 Rb3xg3+) +1.11/8 1} Rd6 {(c6d6 d3a6 d6d2 a6a7 e7f7
+a7a8 c7c1 d6d7) -0.33/8 5} 38. Be2 {(Bd3-e2 Rd6-b6 Ra3xa6 Rb6-b3 Kf2-g1
+e6-e5 Be2-c4 Rb3xg3+) +1.07/8 2} Kf7 {(e7f7 a3a6 d6d2 a6a7 f7g8 a1a5 e7e8
+a8a1) -0.32/8 5} 39. Rxa6 {(Ra3xa6 Rd6-d8 Be2-c4 Rd8-d2+ Kf2-e3 Rd2-c2
+Bc4-e2 Kf7-g8) +1.78/8 2} Rd2 {(d6d2 a6a7 f7e8 a7a3 e8e7 a3a6 g8f7 e2f1
+f7e7) -0.32/9 5} 40. Rc6 {(Ra6-c6 Rd2-b2 Kf2-e3 e6-e5 Be2-c4+ Kf7-g7 Bc4-d3
+e5-e4 Bd3-c2) +1.78/9 9} Rb2 {(d2b2 c6c8 f7e7 c1d1 e7f8 f2g1 c2c1 f2g1)
+-0.32/8 5} 41. Ke3 {(Kf2-e3 e6-e5 Be2-c4+ Kf7-g7 Bc4-d3 e5-e4 Bd3-c2
+Kg7-g8) +1.65/8 2} Ke7 {(f7e7 e2c4 b2h2 e6e5 b2b3 e2c4 b2b3 d2e2) -0.33/8
+5} 42. Bc4 {(Be2-c4 Rb2-b4 Rc6xe6+ Ke7-f8 Bc4-a2 Rb4-b2 Ba2-c4 Rb2xh2)
++1.87/7 1} Rxh2 {(b2h2 c6e6 e7d7 e6f6 h2g2 c6e6 h2g2 c4a2 d7c8) -0.49/9 5}
+43. Rxe6+ {(Rc6xe6+ Ke7-d7 Re6-g6 Rh2-h5 Bc4-d3 Kd7-c8 Rg6-g8+ Kc8-b7
+Ke3-d2) +2.00/9 6} Kd7 {(e7d7 e6a6 d7c7 c4e6 h2h5 e3d2 g3g1 c4d5 e7d7)
+-0.58/9 5} 44. Rf6 {(Re6-f6 Rh2-c2 Bc4-d3 Kd7-e7 Bd3xc2 Ke7xf6 Bc2-d3
+Kf6-g7) +1.97/8 2} Rg2 {(h2g2 f6f5 g2g3 e3e2 g3h3 f6f5 h2h1 e3e2 g3c3)
+-0.55/9 5} 45. Rxf5 {(Rf6xf5 Rg2xg3+ Ke3-e2 Rg3-g1 Rf5-f1 Rg1-g2+ Rf1-f2
+Rg2xf2+ Ke2xf2) +2.06/9 5} Rxg3+ {(g2g3 e3f4 g3g2 f5d5 d7c8 f7f4 f3g3 e4f4
+g2g3) -0.58/9 5} 46. Kf4 {(Ke3-f4 Rg3-g1 Rf5-g5 Rg1-b1 Rg5xg4 Rb1-b4 Kf4-f3
+Kd7-c8 Bc4-f1) +2.83/9 4} Rg1 {(g3g1 f5g5 g1c1 c4d5 d7c7 c4e2 d7c7 g4g5)
+-0.60/8 5} 47. Rg5 {(Rf5-g5 Rg1-a1 Rg5xg4 Ra1-a4 Kf4-e3 Kd7-c7 Ke3-d4
+Kc7-b8) +2.89/8 2} Rc1 {(g1c1 c4d5 c1d1 g4g1 d7c7 g7g8 c7b8 c4d5) -0.66/8
+5} 48. Be2 {(Bc4-e2 Rc1-c2 Be2xg4+ Kd7-c7 Kf4-f3 Rc2-c3+ Kf3-g2 Kc7-b8)
++2.90/8 1} Rc2 {(c1c2 e2g4 d7c7 f4f5 c1c2 g5g4 d7e6 g5g2) -0.67/8 5} 49.
+Bxg4+ {(Be2xg4+ Kd7-d6 Kf4-g3 Kd6-c7 Bg4-e6 Rc2-b2 Kg3-h3 Kc7-b8) +2.97/8
+1} Kc7 {(d7c7 g5g7 c7b8 g7g8 b8b7 g4d7 c2g2 e3f2) -0.69/8 5} 50. Rg7+
+{(Rg5-g7+ Kc7-b8 Kf4-g3 Rc2-a2 Bg4-f5 Ra2-b2 Kg3-h3 Rb2-b1) +2.97/8 2} Kb8
+{(c7b8 g4e6 c2e2 e6d5 e2d2 e3f2 d6c6 f5e4 b7b8) -0.67/9 5} 51. Rg8+
+{(Rg7-g8+ Kb8-a7 Bg4-f3 Rc2-d2 Kf4-e3 Rd2-b2 Bf3-e2 Rb2-b8 Rg8-g1) +3.05/9
+20} Kb7 {(b8b7 f4e3 c2b2 g4f5 c7c2 g4f3 c2f2 f3e4 f2b2) -0.69/9 5} 52. Kg3
+{(Kf4-g3 Rc2-a2 Kg3-h3 Ra2-b2 Bg4-f5 Rb2-a2 Kh3-g3 Kb7-b8) +2.97/8 1} Rb2
+{(c2b2 g4f5 b7c6 g4f3 c6d5 h7h8 b7c6 g3f2) -0.69/8 5} 53. Be6 {(Bg4-e6
+Rb2-c2 Kg3-f3 Rc2-b2 Kf3-g3 Rb2-c2 Kg3-h3 Kb7-b8) +2.97/8 2} Kc7 {(b7c7
+e6f5 b2d2 e6f5 b7c6 g3f3 b7c7 e2c2) -0.68/8 5} 54. Rg7+ {(Rg8-g7+ Kc7-b8
+Kg3-h3 Rb2-c2 Kh3-g3 Rc2-b2 Kg3-h3 Rb2-b1) +2.97/8 3} Kd6 {(c7d6 e6f5 d6e5
+f5g4 c7d6 e6f5 b2e2 e6f5 d8e8) -0.67/9 5} 55. Bg4 {(Be6-g4 Rb2-c2 Rg7-d7+
+Kd6-c6 Rd7-e7 Rc2-c3+ Kg3-g2 Kc6-b7) +3.03/8 2} Ke5 {(d6e5 g4f3 b2c2 b7b2
+b2c2 b7b2 b2b7 b7b2) -0.68/8 5} 56. Rf7 {(Rg7-f7 Rb2-a2 Rf7-f2 Ra2-a4
+Rf2-f1 Ra4-a3+ Kg3-g2 Ke5-d6) +3.08/8 4} Rc2 {(b2c2 g4f5 c2d2 g4f3 c2c7
+g3f4 f6e5 c7f7) -0.69/8 5} 57. Bf5 {(Bg4-f5 Rc2-a2 Bf5-g4 Ra2-b2 Kg3-f3
+Rb2-d2 Kf3-g3 Ke5-d6) +3.06/8 8} Rc4 {(c2c4 g3g2 c4f4 f5e6 d2d4 g3f3 a2d2
+d3c4) -0.70/8 5} 58. Kg2 {(Kg3-g2 Rc4-c1 Kg2-f2 Ke5-d6 Kf2-e2 Rc1-c7 Rf7xc7
+Kd6xc7) +3.12/8 1} Rf4 {(c4f4 f5e6 f4e4 g2g1 g4f4 f7f5 e5e4 g1f2) -0.70/8
+5} 59. Be6 {(Bf5-e6 Rf4xf7 Be6xf7 Ke5-d6 Kg2-f1 Kd6-c7 Kf1-g1 Kc7-b8
+Bf7-c4) +3.12/9 1} Rb4 {(f4b4 e6f5 b4f4 f5e6 g4h4 e6f5 e5f6 g1g2) -0.70/8
+5} 60. Bf5 {(Be6-f5 Rb4-a4 Bf5-d3 Ra4-d4 Rf7-f3 Ke5-e6 Bd3-e2 Ke6-d7)
++3.12/8 1} Rf4 {(b4f4 f5e6 f4a4 e6b3 f4f5 f5c2 e5d4 f3g2 c4c1) -0.70/9 5}
+61. Be6 {(Bf5-e6 Rf4xf7 Be6xf7 Ke5-d6 Kg2-f1 Kd6-c7 Kf1-g1 Kc7-b8 Bf7-c4)
++3.12/9 1} Rb4 {(f4b4 e6f5 b4f4 f5e6 g4h4 e6f5 e5f6 g1g2) -0.70/8 5} 62.
+Bf5 {(Be6-f5 Rb4-a4 Bf5-d3 Ra4-d4 Rf7-f3 Ke5-e6 Bd3-e2 Ke6-d7) +3.12/8 1}
+Rf4 {(b4f4 f5e6 f4a4 e6b3 f4f5 f5c2 e5d4 f3g2 c4c1) -0.70/9 5 3-fold
+repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Cassandre"]
+[Black "ChessNoviceR0.08"]
+[Result "0-1"]
+[BlackElo "1000"]
+[ECO "D00"]
+[Opening "Queen's Pawn"]
+[Time "01:51:13"]
+[Variation "2.e3"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "65"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 10} d5
+2. e3 {(e2-e3 e7-e6 Bc1-d2 Bc8-d7 Bf1-d3 Bf8-d6) 0.00/6 1} Nc6 3. Nc3
+{(Nb1-c3 Bc8-f5 Bf1-d3 Bf5xd3 c2xd3) +0.13/5 1} Nf6 4. Be2 {(Bf1-e2 e7-e5
+d4xe5 Nc6xe5 Bc1-d2) +0.11/5 2} Bf5 5. g4 {(g2-g4 Bf5-d7 Bc1-d2 e7-e5 g4-g5
+Nf6-e4) +0.02/6 4} Bg6 6. Bd2 {(Bc1-d2 e7-e5 d4xe5 Nc6xe5 Ke1-f1) +0.12/5
+1} Nb4 7. Rc1 {(Ra1-c1 e7-e6 g4-g5 Nf6-d7 Ng1-f3 Bf8-c5) +0.16/6 4} e6 8.
+a3 {(a2-a3 Nb4-c6 g4-g5 Nf6-e4 f2-f4 Ne4xc3 Bd2xc3) +0.16/5 2} Nc6 9. g5
+{(g4-g5 Nf6-d7 f2-f4 Bf8-d6 Ng1-f3) +0.18/5 1} Ne4 10. Nxe4 {(Nc3xe4 Bg6xe4
+f2-f3 Be4-f5 f3-f4 Bf8-d6) -0.01/6 2} dxe4 11. f4 {(f2-f4 f7-f6 g5xf6 g7xf6
+Ke1-f1 Bf8-d6) 0.00/6 1} f6 12. gxf6 {(g5xf6 g7xf6 Be2-c4 Bg6-f5 Qd1-h5+
+e6-e5) +0.01/6 2} Qxf6 13. c4 {(c2-c4 Bf8-e7 Qd1-b3 O-O-O Ke1-f1) +0.07/5
+1} O-O-O 14. b4 {(b2-b4 Rd8xd4 e3xd4 Qf6xd4 Ng1-f3 Qd4xd2+) +0.07/5 1} Be7
+15. Qa4 {(Qd1-a4 Nc6xd4 e3xd4 Qf6xd4 Bd2-c3 Be7xb4 a3xb4 Qd4xg1+) +0.04/5
+1} a6 16. b5 {(b4-b5 a6xb5 c4xb5 Qf6-h4+ Ke1-f1) +0.07/5 1} Nxd4 17. exd4
+{(e3xd4 Qf6xd4 Bd2-b4 Be7-h4+ Ke1-f1 a6xb5) +0.04/6 3} Qxd4 18. Qa5
+{(Qa4-a5 Be7xa3 Rc1-d1 Ba3-d6 b5xa6 b7xa6 Qa5xa6+ Bd6xf4 Bd2xf4+ Qd4xg1+)
++0.03/6 3} Bh4+ 19. Kd1 {(Ke1-d1 e4-e3 Ng1-f3 Qd4xf4 c4-c5 e3xd2 Nf3xh4)
+-0.13/6 3} e3 20. Nf3 {(Ng1-f3 Qd4xf4 c4-c5 e3xd2 Rc1-c4 Bg6-e4 Nf3xh4)
+-0.11/6 4} Qe4 21. Rf1 {(Rh1-f1 e3xd2 Nf3xd2 Qe4-f5 a3-a4 a6xb5 a4xb5)
+-0.77/6 14} exd2 22. Nxd2 {(Nf3xd2 Rd8xd2+ Qa5xd2 Rh8-d8 Be2-d3 Qe4xd3
+b5xa6) -0.91/6 3} Rxd2+ 23. Qxd2 {(Qa5xd2 Rh8-d8 Be2-d3 Rd8xd3 Rf1-e1
+Rd3xd2+ Re1xe4) -1.90/7 5} Rd8 24. Qxd8+ {(Qd2xd8+ Bh4xd8 Be2-g4 Qe4-d3+
+Kd1-e1 a6xb5 Bg4xe6+) -3.83/6 2} Kxd8 25. f5 {(f4-f5 Bg6xf5 Rf1-f3 Qe4-d4+
+Be2-d3 Bf5xd3 Rf3xd3) -4.87/7 1} Bh5 26. Rc2 {(Rc1-c2 Bh5xe2+ Rc2xe2
+Qe4-b1+ Kd1-d2 Bh4-g5+ Re2-e3 Qb1xf1 f5xe6) -7.80/8 8} Qd3+ 27. Kc1
+{(Kd1-c1 Bh5xe2 Rf1-g1 Qd3xa3+ Kc1-b1 Be2-f3 Rg1-f1 Bf3-e4 f5xe6) -6.61/8
+3} Bxe2 28. bxa6 {(b5xa6 b7xa6 Rc2-d2 Be2xf1 f5xe6 Qd3xd2+ Kc1xd2) -5.73/7
+1} Qxa3+ 29. Kb1 {(Kc1-b1 Be2xf1 a6xb7 Qa3-b3+ Rc2-b2 Qb3-d1+ Kb1-a2 e6xf5)
+-11.83/8 3} Bxf1 30. axb7 {(a6xb7 Qa3-b3+ Kb1-c1 Bh4-g5+ Kc1-d1 e6xf5 h2-h4
+Bg5xh4) -12.80/8 7} Qb3+ 31. Kc1 {(Kb1-c1 Bh4-g5+ Rc2-d2+ Bg5xd2+ Kc1xd2
+e6xf5 c4-c5 Qb3xb7) -14.97/8 5} Bg5+ 32. Rd2+ {(Rc2-d2+ Bf1-d3 Rd2xd3+
+Bg5xc1) -M500/9 2} Bd3 33. b8=R+ {(b7-b8R+ Qb3xb8 Rd2xd3+ Bg5xc1) -M500/8 1
+White resigns} 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "ChessNoviceR0.08"]
+[Black "Ceruleanjs"]
+[Result "0-1"]
+[BlackElo "1241"]
+[ECO "A04"]
+[Opening "Reti Opening"]
+[Time "02:00:26"]
+[Variation "1...e6"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "94"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. Nf3 e6 2. Nc3 d5 {(d7d5 d2d4 f8b4 c1f4 b4c3 f3d4 e7f6) +0.05/7 5} 3. d4
+Bb4 {(f8b4 d1d3 g8f6 c1g5 b8c6 b5c6) 0.00/6 5} 4. Bd2 Bxc3 {(b4c3 d2c3 b8c6
+e2e3 g8f6 f1b5 d8d6) +0.07/7 5} 5. Bxc3 Nf6 {(g8f6 e2e3 b8c6 e2e3 b8c6 f1b5
+g4e5) +0.04/7 5} 6. e3 Qd6 {(d8d6 f3e5 c8d7 f1d3 b8c6 b5d3 e7g5) +0.04/7 5}
+7. Bd3 Nc6 {(b8c6 f3e5 c8d7 d4e5 e8e7 e1d2) 0.00/6 5} 8. O-O Bd7 {(c8d7
+f3e5 e8e7 d1f3 h7h6 d1f3) +0.13/6 5} 9. Ne5 h6 {(h7h6 d1f3 e8e7 a2a4 c6b4)
++0.14/5 5} 10. Qf3 Ke7 {(e8e7 a2a4 c6b4 b2b3 d6b6) +0.14/5 5} 11. a3 a5
+{(a7a5 b2b3 a5a4 b3a4 e7f6) +0.14/5 5} 12. Ng4 Nxg4 {(f6g4 f3g4 g7g6 f2f4
+e7f6) +0.22/5 5} 13. Qxg4 g5 {(g7g5 g4g3 f7f5 d3g6 g7g5 a3a4) +0.20/6 5}
+14. f4 f5 {(f7f5 g4h5 d7e8 g2g4 c6b4 g5h6) +0.22/6 5} 15. Qh3 b6 {(b7b6
+a3a4 g5g4 h3h4 e7f7 h5h4) +0.25/6 5} 16. Bb5 Kf6 {(e7f6 h3h5 g5g4 b5c6 d7c6
+b5d7) +0.28/6 5} 17. Qh5 g4 {(g5g4 a3a4 h8h7 h5h4 f6f7 f4g5) +0.25/6 5} 18.
+h3 gxh3 {(g4h3 g2h3 h8h7 h5h4 f6f7 f1f2) +0.24/6 5} 19. Qxh3 Rh7 {(h8h7
+b5c6 d7c6 h3h4 f6f7 a3a4) +0.22/6 5} 20. Qh5 Ne7 {(c6e7 b5d7 d6d7 h5h4 f6f7
+b7c8) +0.22/6 5} 21. e4 fxe4 {(f5e4 h5e5 d6e5 f4e5 f6g5 h5e5) -0.27/6 5}
+22. Qe5+ Kf7 {(f6f7 e5d6 c7d6 b5d7 e7g6 a3a4) -0.27/6 5} 23. Qxd6 cxd6
+{(c7d6 b5d7 e7f5 f1f2 f7f6 f1f2) -0.27/6 5} 24. Bxd7 Nf5 {(e7f5 f1f2 a8a7
+f1f2 e7f5 f1f2 h7g7) -0.22/7 5} 25. Rae1 Ra7 {(a8a7 d7b5 a7c7 f1f2 a7c7
+c6b5 a8g8) -0.19/7 5} 26. Bb5 Rc7 {(a7c7 b5a6 f7g8 a6b5 f7g8 b5a6 f7g8)
+-0.16/7 6} 27. Kh2 Rg7 {(h7g7 f1f2 f7g8 h2g1 f7g8 f2c2) -0.13/6 5} 28. a4
+Kg8 {(f7g8 f1f2 h6h5 h2g1 f5e3 b2c3 c3c7) -0.15/7 5} 29. Be8 h5 {(h6h5 e8b5
+h5h4 f1f2 g7d7 e2h5) -0.09/6 5} 30. Rf2 h4 {(h5h4 e8b5 g7g6 h2g1 e4e3 b2c3)
+-0.12/6 5} 31. Ra1 Ne3 {(f5e3 f2e2 g7g3 a1f1 e4e3 e3e6) -0.10/6 5} 32. Re2
+Nf5 {(e3f5 e2f2 f5g3 e3g3 e3f5 e2e4) -0.10/6 5} 33. Rae1 Rg4 {(g7g4 e2f2
+g4g7 e8b5 g7g4 f2d2) -0.09/6 5} 34. Rf2 Rcg7 {(c7g7 e1e2 g4g3 e1a1 b7g7
+b2c3) -0.09/6 5} 35. Bb5 e3 {(e4e3 f2e2 g4f4 f2e2 e4e3 f2e2) +0.02/6 5} 36.
+Rfe2 Rxf4 {(g4f4 b5d3 f5h6 h1g1 g4f4 b5d3) -0.02/6 5} 37. Bd3 Nh6 {(f5h6
+h2g1 h6g4 e1a1 f5h6 d3f5 g4g3) +0.02/7 5} 38. Kg1 Ng4 {(h6g4 b2b3 g7c7 e1e3
+c7f7 e1f1 g4e3) -0.02/7 5} 39. Bb5 Rc7 {(g7c7 e1d1 f4f7 e1d1 g7c7 b2b3)
++0.07/6 5} 40. g3 hxg3 {(h4g3 e2g2 f4f8 g2g3 c7g7 c2c3) +0.08/6 5} 41. Kg2
+Rg7 {(c7g7 g2g3 f4f6 g2g3 g4e5 e2f2 g3f2) +0.15/7 5} 42. Ra1 Rf2+ {(f4f2
+g2g3 g4e5 g3h4 g3f2 g3h2) +0.23/6 5} 43. Kxg3 Ne5+ {(g4e5 g3h3 g7h7 h3g3
+g4e5 f3g3 g2c2) +0.29/7 5} 44. Kh3 Rf6 {(f2f6 c3e1 f6h6 g3h4 f2f6 c3e1
+c4e3) +0.63/7 5} 45. Be1 Rh6+ {(f6h6 e1h4 e5f3 e2e3 h6h4 h3h2 f6f3) +M499/7
+5} 46. Bh4 Nf3 {(e5f3 e2e3 h6h4 h4h3 e5f3 e2e3 e5f3 e3f3) +M497/8 5} 47.
+Bd3 Rxh4# {(h6h4 d3g6 g7g6 c2c4 h6h4 g4f4 e5c4 h2h3) +M496/8 5} 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Ceruleanjs"]
+[Black "Cassandre"]
+[Result "1/2-1/2"]
+[BlackElo "1200"]
+[ECO "A00"]
+[Opening "Dunst (Sleipner-Heinrichsen-Van Geet) Opening"]
+[Time "02:15:37"]
+[Variation "1...e5"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "69"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. Nc3 e5 {(e7-e5 Ng1-f3 Nb8-c6 e2-e4 Bf8-c5 Bf1-d3 Ng8-f6) 0.00/7 8} 2. d4
+{(d2d4 d7d5 e2e3 b8c6 d4e5 e8d8 d4e5) +0.09/7 5} exd4 {(e5xd4 Qd1xd4 Nb8-c6
+Qd4-e4+ Bf8-e7 Bc1-e3) -0.02/6 1} 3. Qxd4 {(d1d4 b8c6 d4e4 d8e7 g1f3 d6e5
+e5e4) +0.12/7 5} Nc6 {(Nb8-c6 Qd4-d2 Bf8-c5 e2-e4 d7-d5 Qd2xd5 Qd8xd5
+Nc3xd5 Bc5xf2+) -0.03/6 2} 4. Qc4 {(d4c4 g8f6 e2e4 f8b4 e2e4 h7h5) +0.04/6
+5} d6 {(d7-d6 Bc1-g5 Qd8xg5 Qc4-e4+ Bc8-e6 Qe4xe6+) +0.09/5 1} 5. Nf3
+{(g1f3 a7a6 c1g5 d8h4 c6b7 d8h4) +0.09/6 5} Be7 {(Bf8-e7 Bc1-f4 Bc8-e6
+Nc3-d5 Ke8-f8 Nd5xe7 Nc6xe7) +0.14/5 1} 6. e4 {(e2e4 e7f6 c1e3 g8f6 c4b5
+e7h4) +0.13/6 5} Be6 {(Bc8-e6 Nc3-d5 Be6xd5 e4xd5 Nc6-e5 Nf3xe5 d6xe5)
++0.11/5 1} 7. Qb5 {(c4b5 d8c8 c1e3 c6a5 b5h5) +0.23/5 5} Qb8 {(Qd8-b8
+Bc1-d2 a7-a6 Qb5-d3 Nc6-e5 Nf3xe5 d6xe5) +0.08/5 1} 8. Bc4 {(f1c4 a7a6 b5b3
+e6c4 f1c4) +0.24/5 5} a6 {(a7-a6 Qb5-b3 Be6xc4 Qb3xc4 Nc6-e5 Nf3xe5 d6xe5)
++0.06/6 2} 9. Qb3 {(b5b3 c6a5 b3a4 b7b5 b5b3) +0.20/5 6} Na5 {(Nc6-a5
+Qb3-b4 Na5xc4 b2-b3 Ng8-f6 b3xc4) +0.13/5 3} 10. Qa4+ {(b3a4 b7b5 a4a5 b5c4
+b3a4 e8d8) +0.21/6 6} b5 {(b7-b5 Qa4xa5 b5xc4 O-O c7-c6 Bc1-g5) +0.03/6 2}
+11. Qxa5 {(a4a5 b5c4 a5a4 e8d8 e1e2) +0.26/5 5} bxc4 {(b5xc4 Nf3-d4 c7-c5
+Bc1-g5 c5xd4 Bg5xe7) +0.10/5 2} 12. Qa4+ {(a5a4 e8d8 f3d4 a8a7 a4c6 h7h6)
++0.30/6 5} Kf8 {(Ke8-f8 Nf3-d4 Qb8-c8 Nd4xe6+ Qc8xe6 Bc1-e3) +0.01/6 2} 13.
+Nd4 {(f3d4 g8f6 a4c6 f7e6 a2a3 f7e6) +0.33/6 5} Qc8 {(Qb8-c8 Nc3-d5 Be6xd5
+e4xd5 Qc8-g4 Qa4xc4 Qg4xg2) 0.00/5 1} 14. Qc6 {(a4c6 g8f6 d4e6 f7e6 e1e2
+d6e5) +0.37/6 5} Bd7 {(Be6-d7 Qc6xc4 c7-c5 Nd4-e2 f7-f5 e4xf5 Bd7xf5)
+-0.68/6 3} 15. Qxc4 {(c6c4 c7c5 d4f3 c8b8 e1e2 g8f6) +0.43/6 5} c5 {(c7-c5
+Nd4-e2 Ng8-f6 Ra1-b1 Nf6-d5) -0.63/5 1} 16. Nf3 {(d4f3 d7e6 c3d5 f6d5 d5f5
+d7c6) +0.39/6 5} Qe8 {(Qc8-e8 Ra1-b1 Ng8-f6 Rb1-a1 Kf8-g8) -0.67/5 1} 17.
+Bf4 {(c1f4 g8f6 e1d2 e8c6 d5d3 h7h5) +0.53/6 5} Nf6 {(Ng8-f6 Nc3-d5 g7-g5
+Nf3xg5 Nf6xe4) -0.74/5 1} 18. a4 {(a2a4 e8b8 e1c1 b8b4 c4b4) +0.53/5 5} Nh5
+{(Nf6-h5 Bf4xd6 Be7xd6 Qc4-d5 Bd6-b8 Qd5xc5+) -0.12/5 2} 19. Be3 {(f4e3
+e8b8 e1c1 d7e6 c3d5 b8b7) +0.51/6 5} Bf6 {(Be7-f6 O-O Bf6xc3 b2xc3 Qe8xe4)
+-0.09/5 2} 20. Qd5 {(c4d5 f6c3 b2c3 f6e7 d5d6) +0.72/5 5} Bxc3+ {(Bf6xc3+
+b2xc3 f7-f5 e4xf5 Bd7xf5) -0.97/5 3} 21. bxc3 {(b2c3 h5f6 d5d6 f8g8 e4e5
+f6e4 h2h4) +0.60/7 5} Kg8 {(Kf8-g8 Qd5xd6 Nh5-f6 Qd6xc5 Nf6xe4 Qc5-a3
+Ne4xc3) -0.93/6 7} 22. Qxh5 {(d5h5 e8e4 f3g5 d7a4 h5f7) +0.77/5 5} Bxa4
+{(Bd7xa4 Qh5-f5 Ba4xc2 Qf5-d5 Qe8-b8 O-O Bc2xe4) -1.06/6 6} 23. Qd5 {(h5d5
+a8d8 e3g5 a4c6 d5c4 e4g6) +0.98/6 5} Bc6 {(Ba4-c6 Qd5-d1 Bc6xe4 O-O Kg8-f8
+Nf3-d2 Be4xg2) -1.00/6 2} 24. Qxd6 {(d5d6 c6e4 a1a2 f7f6 c6e8 a8e8) +1.09/6
+5} Bxe4 {(Bc6xe4 O-O Be4-b7 Qd6xc5 Qe8-e4 Be3-d2 Qe4xf3) -1.02/6 3} 25.
+Qxc5 {(d6c5 e4c2 e1e2 e8d7 c5b4 b6b5) +1.06/6 5} Rc8 {(Ra8-c8 Qc5-a5 Be4-b7
+O-O Qe8-e4 Be3-d2 Qe4xf3) -1.02/6 3} 26. Qa5 {(c5a5 e8c6 e1d2 e4f3 g2f3
+e4c2) +1.06/6 5} Bxc2 {(Be4xc2 Nf3-d4 Bc2-g6 O-O-O Rc8-c4 Qa5xa6 Qe8xe3+)
+-1.02/6 4} 27. Kd2 {(e1d2 c2e4 a5a6 e8d7 f2e3 c2g6) +1.15/6 5} Bb3 {(Bc2-b3
+c3-c4 Rc8-d8+ Kd2-c3 Bb3-d1 Ra1xd1 Rd8xd1) -1.04/6 5} 28. Qxa6 {(a5a6 b3c4
+a6a7 e8b5 h2h3 c3c8 a6c8) +1.23/7 5} f6 {(f7-f6 Ra1-b1 Bb3-d5 Rb1-a1 Rc8-b8
+Kd2-c1 Qe8xe3+) -0.96/6 2} 29. Qb7 {(a6b7 c8b8 b7a7 b3d5 a6b7) +1.23/5 5}
+Rd8+ {(Rc8-d8+ Kd2-c1 Bb3-d5 Qb7-b1 Rd8-b8 Qb1-c2 Qe8xe3+) -0.96/7 4} 30.
+Bd4 {(e3d4 b3d5 b7a6 d8b8 h1b1 b3d5 b7a6) +1.15/7 5} Bd5 {(Bb3-d5 Qb7-b1
+Bd5-c6 Ra1-a2 Qe8-e6 Kd2-c1 Bc6xf3) -0.94/6 2} 31. Qb6 {(b7b6 d8b8 b6d6
+b8b2 d2d3 e8c6) +1.14/6 5} Rb8 {(Rd8-b8 Ra1-e1 Qe8-f8 Qb6-a5 Rb8-b2+ Kd2-c1
+Bd5xf3) -0.94/6 2} 32. Qd6 {(b6d6 d5f3 g2f3 d5f3 b8f8 b8b2) +1.11/6 5} Rd8
+{(Rb8-d8 Qd6-f4 Bd5xf3 g2xf3 h7-h5 Kd2-c1 Rd8xd4) -0.95/6 2} 33. Qb6 {(d6b6
+d8b8 b6d6 h7h6 f6g7 d5f3) +1.14/6 5} Rb8 {(Rd8-b8 Ra1-e1 Qe8-f8 Qb6-a5
+Rb8-b2+ Kd2-c1 Bd5xf3) -0.94/6 2} 34. Qd6 {(b6d6 d5f3 g2f3 d5f3 b8f8 b8b2)
++1.11/6 5} Rd8 {(Rb8-d8 Qd6-f4 Bd5xf3 g2xf3 h7-h5 Kd2-c1 Rd8xd4) -0.95/6 2}
+35. Qb6 {(d6b6 d8b8 b6d6 h7h6 f6g7 d5f3) +1.14/6 5 3-fold repetition}
+1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "ChessNoviceR0.08"]
+[Black "Cassandre"]
+[Result "1/2-1/2"]
+[BlackElo "1200"]
+[ECO "C26"]
+[Opening "Vienna"]
+[Time "02:21:06"]
+[Variation "3.Bc4 Bb4 4.Nf3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "56"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. e4 e5 {(e7-e5 Nb1-c3 d7-d5 e4xd5 Bc8-f5 Ng1-f3 Bf5xc2) -0.09/6 1} 2. Nc3
+Nf6 {(Ng8-f6 Bf1-c4 Bf8-c5 Ke1-f1 b7-b5 Bc4xb5 Bc5xf2) -0.05/6 4} 3. Bc4
+Bb4 {(Bf8-b4 Nc3-d5 Nf6xd5 e4xd5 c7-c6 Ng1-f3 c6xd5 Bc4xd5) -0.02/6 4} 4.
+Nf3 Bxc3 {(Bb4xc3 b2xc3 d7-d5 e4xd5 Nf6xd5) -0.02/5 1} 5. dxc3 Nc6 {(Nb8-c6
+Bc1-g5 d7-d5 Qd1xd5 Nf6xe4) -0.05/5 2} 6. O-O Nxe4 {(Nf6xe4 Qd1-d5 Ne4-f6
+Qd5xf7+ d7-d5) -0.04/5 4} 7. Re1 f5 {(f7-f5 Bc4-d5 d7-d6 Bd5xe4 f5xe4
+Re1xe4) -0.01/5 3} 8. Bd5 h6 {(h7-h6 Bd5xc6 d7xc6 Qd1xd8+ Ke8xd8 Nf3xe5)
+-0.03/6 5} 9. Bxc6 dxc6 {(d7xc6 Qd1xd8+ Ke8xd8 Bc1-e3 Rh8-e8 Be3xh6)
++0.09/5 8} 10. Nxe5 Qxd1 {(Qd8xd1 Re1xd1 Bc8-e6 f2-f3 Ne4-c5) +0.06/5 1}
+11. Rxd1 Be6 {(Bc8-e6 f2-f3 Ne4-d6 Bc1-e3 O-O b2-b4) -0.05/6 4} 12. Ng6 Rh7
+{(Rh8-h7 f2-f3 Ne4-d6 Ng6-f4 Be6-c4 Bc1-e3) -0.06/6 1} 13. Be3 b5 {(b7-b5
+Ng6-e5 Ra8-d8 Rd1xd8+ Ke8xd8 f2-f4) -0.05/6 5} 14. f3 Nd6 {(Ne4-d6 Rd1-e1
+Nd6-c4 Be3-c5 Ke8-d7 Ng6-f4) -0.07/6 1} 15. Bc5 Bd5 {(Be6-d5 Bc5xd6 c7xd6
+Ng6-f4 Bd5-c4 Rd1xd6 Bc4xa2) -0.12/6 2} 16. Bxd6 cxd6 {(c7xd6 Ng6-f4 Bd5-c4
+Rd1xd6 g7-g5 Ra1-e1+ Bc4xa2) -0.08/7 1} 17. Nf4 Bc4 {(Bd5-c4 Rd1xd6 g7-g5
+Ra1-e1+ Ke8-f7 b2-b3 Kf7-g8) -0.83/7 1} 18. Rxd6 g5 {(g7-g5 Nf4-e6 g5-g4
+Rd6xc6 Bc4-d5 Rc6-c7 Rh7xc7 Ne6xc7+ g4xf3) -0.87/7 2} 19. Nh5 Bf7 {(Bc4-f7
+Ra1-e1+ Ke8-f8 Nh5-f6 Rh7-g7 Rd6xc6 Bf7xa2) -1.04/6 1} 20. Nf6+ Ke7
+{(Ke8-e7 Rd6xc6 Rh7-g7 Ra1-e1+ Ke7-d8 a2-a3 Rg7-g6 Kg1-f2) -1.87/8 4} 21.
+Rxc6 Rg7 {(Rh7-g7 Ra1-e1+ Ke7-d8 a2-a3 Rg7-g6 Kg1-f2 Bf7-c4) -1.80/7 1} 22.
+a3 b4 {(b5-b4 a3xb4 Ke7-d8 g2-g4 Rg7-g6 g4xf5 Rg6xf6) -1.19/7 2} 23. Re1+
+Kd8 {(Ke7-d8 a3xb4 Ra8-b8 Re1-d1+ Kd8-e7 Rd1-d7+ Ke7-f8 Rd7xa7 Rb8xb4)
+-2.98/8 18} 24. cxb4 Rb8 {(Ra8-b8 Re1-d1+ Kd8-e7 Rd1-d7+ Ke7-f8 Rd7xa7
+Rb8xb4) -2.96/7 1} 25. Rd1+ Ke7 {(Kd8-e7 g2-g4 f5xg4 Nf6xg4 h6-h5 Ng4-e5
+Rb8xb4) -2.18/7 1} 26. Re1+ Kd8 {(Ke7-d8 Re1-d1+ Kd8-e7 Rd1-d7+ Ke7-f8
+Rd7xa7 Rb8xb4) -2.96/6 1} 27. Rd1+ Ke7 {(Kd8-e7 g2-g4 f5xg4 Nf6xg4 h6-h5
+Ng4-e5 Rb8xb4) -2.18/7 1} 28. Re1+ Kd8 {(Ke7-d8 Re1-d1+ Kd8-e7 Rd1-d7+
+Ke7-f8 Rd7xa7 Rb8xb4) -2.96/7 2 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Ceruleanjs"]
+[Black "ChessNoviceR0.08"]
+[Result "1/2-1/2"]
+[BlackElo "1000"]
+[ECO "C55"]
+[Opening "Two Knights"]
+[Time "02:28:33"]
+[Variation "4.d3"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "102"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. e4 e5 2. Bc4 Nc6 3. Nf3 Nf6 4. d3 d5 5. exd5 {(e4d5 f6d5 b1c3 d5c3 b1c3
+c8f5) -0.12/6 6} Nxd5 6. Bxd5 {(c4d5 d8d5 b1c3 f8b4 c1d2 b4c3) -0.11/6 5}
+Qxd5 7. c4 {(c2c4 f8b4 b1c3 b4c3 c1e3 d5e6) -0.13/6 5} Bb4+ 8. Nc3 {(b1c3
+d5a5 d1c2 c6d4 f3d4 d5a5) -0.13/6 5} Qd6 9. Be3 {(c1e3 c8g4 e1e2 c6d4 e3c5)
+-0.11/5 5} Bf5 10. Ke2 {(e1e2 b4c3 b2c3 e8e7 c4c5 h7h6) -0.14/6 5} Bxc3 11.
+bxc3 {(b2c3 a8d8 d3d4 e5e4 f3h4 f5g4) -0.15/6 5} Rd8 12. d4 {(d3d4 e5e4
+f3d2 d3c3 e2e1 d3c3) -0.12/6 5} e4 13. Nd2 {(f3d2 f5g4 f2f3 f5g4 g2g4 h7h5)
+-0.06/6 5} Bg4+ 14. f3 {(f2f3 e4f3 g2f3 g4f5 d4d5 c6e5 e3a7) +0.13/7 5}
+exf3+ 15. gxf3 {(g2f3 g4f5 d4d5 c6e5 d2f3 e8e7 e3a7) +0.22/7 5} Bf5 16. d5
+{(d4d5 c6e5 d1a4 f8d6 a7e3 c6e5) +0.20/6 5} Ne5 17. Qa4+ {(d1a4 c7c6 a1g1
+f5d3 e2f2 e8f8 g1g5) +0.13/7 6} Qd7 18. Qxa7 {(a4a7 f5d3 e2f2 e5c4 a7b7
+d7d5 d4c5) +0.26/7 5} Bd3+ 19. Kf2 {(e2f2 e5c4 a7b7 f7f6 e2f2 e5c4 e3d2)
++0.24/7 5} Nxc4 20. Qxb7 {(a7b7 d7d5 b7c7 c4d2 c4e5 f7f6) +0.19/6 5} O-O
+21. Nxc4 {(d2c4 d3c4 e3f4 d7d5 e3f4 c4a2) +0.23/6 5} Bxc4 22. Bf4 {(e3f4
+d8b8 b7c7 d7f5 f2e3 d7d6) +0.08/6 5} Rb8 23. Qxc7 {(b7c7 d7c7 f4c7 b8b2
+b7c7) +0.08/5 5} Rb2+ 24. Kg3 {(f2g3 d7c7 f4c7 c4d5 h1b1 b2e2) +0.05/6 5}
+Qxc7 25. Bxc7 {(f4c7 c4d5 h1b1 b2c2 c7d6 c4d5 a1d1 f8e8) +0.04/8 5} Bxd5
+26. a4 {(a2a4 f8c8 c7e5 f7f6 e5d4 b2b1 h1b1) +0.02/7 6} Ra8 27. Rhd1 {(h1d1
+d5e6 c7f4 b2c2 e1e4 a2d5) +0.04/6 5} Bb3 28. Rd4 {(d1d4 b2c2 c7a5 f7f6 d1d4
+b2c2) +0.06/6 5} Rc2 29. Ba5 {(c7a5 f7f6 a1b1 a8a5 d1b1 f7f6 d4d8) +0.04/7
+5} f5 30. Rb1 {(a1b1 a8a5 b1b3 a5a8 b3b8 c2e2 h2h3) +0.19/7 5} Be6 31. Rb5
+{(b1b5 g7g5 f3f4 g8f7 a5b4 f7f6 b8b7) +0.18/7 5} g5 32. f4 {(f3f4 g5f4 d4f4
+a8a7 b5b8 g5f4 b8b5) +0.17/7 5} gxf4+ 33. Rxf4 {(d4f4 a8a7 b5e5 a7g7 g3f3
+f7g8 b5e5) +0.14/7 5} Bd7 34. Re5 {(b5e5 c2b2 f4d4 a8a5 a5c7 c2c3) +0.19/6
+5} Kf7 35. Rh4 {(f4h4 f7f6 e5d5 f6e6 f4d4 f7g8) +0.17/6 5} Kg6 36. Rd4
+{(h4d4 g6f6 e5c5 a8g8 e5d5 c2c3) +0.21/6 5} Kf6 37. Rc5 {(e5c5 f6e6 g3f4
+e6e7 g3f3 a8a5 g3f4) +0.24/7 5} Ra7 38. h3 {(h2h3 h7h6 g3f3 f6e6 a5b6 a7d7)
++0.22/6 5} Rc1 39. Bd8+ {(a5d8 f6g7 d8b6 a7b7 a5d8 a7d7 c5e5) +0.34/7 5}
+Ke6 40. a5 {(a4a5 a7b7 d8g5 b1f1 g3h2 d7e7 d7h7) +0.35/7 5} Ra8 41. Bc7
+{(d8c7 a8g8 g3f3 c1f1 f3e2 d8g8) +0.37/6 5} Rg8+ 42. Kf3 {(g3f3 g8g7 d4d2
+c1f1 f3e3 c3f3 c7f4) +0.40/7 5} Ke7 43. Bd6+ {(c7d6 e7e6 d6f4 c1f1 f3e2
+d7e6 a5a6) +0.45/7 5} Ke6 44. Bf4 {(d6f4 c1e1 f3f2 e1e4 d6f4 f7f6 e7h7)
++0.49/7 5} Re1 45. Rc7 {(c5c7 g8d8 f4g5 d8g8 c5f5 d7c6 d7d6) +0.68/7 6} Rd8
+46. Bg5 {(f4g5 d8g8 c7d7 g8g5 f4g5 d7d4 f4g5) +0.63/7 5} Re8 47. Rcxd7
+{(c7d7 e1f1 f3g2 f1a1 d7h7 a1a5 d7g7) +1.37/7 5} Rf1+ 48. Kg2 {(f3g2 f1a1
+g2f3 f5f4 f3g2 f5f4 d7e7 f8f7) +1.46/8 5} Ra1 49. Kf3 {(g2f3 e6e5 d7d5 e5e6
+g2f3 e6f7 h7e7) +1.46/7 5} Rf1+ 50. Kg2 {(f3g2 f1a1 g2f3 f5f4 f3g2 f5f4
+d7e7 g8e8) +1.46/8 5} Ra1 51. Kf3 {(g2f3 e6e5 d7d5 e5e6 g2f3 e6e5 a7a5)
++1.46/7 5} Rf1+ {3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Cassandre"]
+[Black "Ceruleanjs"]
+[Result "0-1"]
+[BlackElo "1241"]
+[ECO "B00"]
+[Opening "Owen Defence"]
+[Time "02:44:45"]
+[Variation "3.Bd3 Nf6"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "66"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 11} b6
+2. e4 {(e2-e4 d7-d5 e4xd5 Qd8xd5 Bc1-e3 Bc8-f5) +0.11/6 2} Bb7 3. Bd3
+{(Bf1-d3 d7-d5 e4xd5 Qd8xd5 Ng1-f3 e7-e5) +0.10/6 2} Nf6 4. Nc3 {(Nb1-c3
+e7-e6 Bc1-e3 d7-d5 e4xd5 Nf6xd5) +0.16/6 2} e6 {(e7e6 g1f3 f8b4 e4e5 f8b4
+d3b5) -0.19/6 5} 5. Nf3 {(Ng1-f3 Bf8-b4 Bc1-g5 d7-d6 Bg5xf6 g7xf6) +0.17/5
+2} Bb4 {(f8b4 e4e5 b4c3 e4e5 b7f3 d3e4) -0.15/6 5} 6. e5 {(e4-e5 Nf6-g4
+Bc1-d2 O-O Bd3-e2 d7-d5) +0.18/6 2} Nd5 {(f6d5 c1d2 b4c3 d2c3 f6d5) -0.08/5
+5} 7. Bd2 {(Bc1-d2 Nb8-c6 Nc3xd5 Bb4xd2+ Qd1xd2 e6xd5) +0.17/6 2} Bxc3
+{(b4c3 b2c3 d7d6 c3c4 d5e7 d3b5) -0.15/6 5} 8. bxc3 {(b2xc3 d7-d6 c3-c4
+Nd5-e7 Qd1-b1 Nb8-c6) +0.25/6 3} d6 {(d7d6 c3c4 d5e7 d2f4 b7f3 d2c3)
+-0.11/6 5} 9. c4 {(c3-c4 Nd5-e7 e5xd6 Qd8xd6 c2-c3) +0.30/5 2} Ne7 {(d5e7
+h2h3 d6e5 d4e5 b8d7 d4e5) -0.09/6 5} 10. O-O {(O-O O-O a2-a4 Nb8-c6 Bd3-e2
+Ne7-d5) +0.18/6 5} dxe5 {(d6e5 d4e5 b8d7 d1e2 e7g6 h2h3) +0.08/6 5} 11.
+dxe5 {(d4xe5 Nb8-c6 g2-g4 O-O Rf1-e1 Ne7-d5) +0.18/6 3} Nd7 {(b8d7 d2c3
+c7c5 d1e2 e7g6 d2c3) +0.06/6 5} 12. Re1 {(Rf1-e1 b6-b5 c4xb5 O-O Ra1-b1
+Bb7xf3 g2xf3 Nd7xe5) +0.14/5 1} a5 {(a7a5 f3d4 c7c5 d4b5 e7g6) +0.09/5 5}
+13. Rb1 {(Ra1-b1 Nd7-c5 Bd2-f4 f7-f6 e5xf6 Nc5xd3 c2xd3 g7xf6) +0.13/5 4}
+h5 {(h7h5 b1b2 g7g6 b1b2 d7c5) +0.06/5 5} 14. c3 {(c2-c3 c7-c6 a2-a4 f7-f6
+e5xf6 g7xf6) +0.16/5 5} Nc5 {(d7c5 d3c2 c5d3 e1e3 d3f4 g5e7) +0.14/6 5} 15.
+Be2 {(Bd3-e2 Nc5-e4 Qd1-c1 O-O Bd2-e3) +0.15/5 2} Nd3 {(c5d3 e1f1 b7e4 d2g5
+c5d3 b1b2) +0.18/6 5} 16. Bxd3 {(Be2xd3 Qd8xd3 Qd1-e2 O-O-O Qe2xd3 Rd8xd3)
++0.19/5 1} Qxd3 {(d8d3 d1e2 d3c2 c4c5 a8d8 f3d4) +0.17/6 5} 17. Qe2
+{(Qd1-e2 Qd3xe2 Re1xe2 O-O Nf3-d4 Ne7-d5) +0.11/6 3} Qc2 {(d3c2 f3d4 c2a2
+d2g5 a2a4 c2f5) +0.18/6 6} 18. Nd4 {(Nf3-d4 Qc2-a4 Bd2-f4 c7-c5 Rb1xb6
+c5xd4 Rb6xb7 Qa4xc4) +0.14/6 4} Qg6 {(c2g6 f2f3 e8d7 b1b2 g6g2 d4f3)
++0.13/6 5} 19. f4 {(f2-f4 O-O a2-a4 c7-c5 Rb1xb6 c5xd4 Rb6xb7 d4xc3)
++0.13/6 10} Kd7 {(e8d7 b1b2 a8a7 d4b5 e8c8 b1b2) +0.16/6 6} 20. Be3
+{(Bd2-e3 c7-c5 Rb1xb6 Kd7-c8 Nd4-f3 Qg6xg2+) +0.23/5 3} h4 {(h5h4 d4b5 f7f6
+e1d1 h5h4 d4b5) +0.11/6 5} 21. Qc2 {(Qe2-c2 c7-c5 Qc2xg6 f7xg6 Nd4-f3)
++0.27/5 3} Be4 {(b7e4 c2a4 e4c6 a4c2 b7e4) +0.20/5 5} 22. Qa4+ {(Qc2-a4+
+Kd7-c8 Rb1-b2 c7-c5 Nd4-b3 Be4-d3) +0.13/6 8} b5 {(b6b5 a4b5 e7c6 g2g3 b5c4
+b2d2) +0.31/6 5} 23. Qxb5+ {(Qa4xb5+ Ne7-c6 g2-g4 Be4xb1 Qb5xc6+) -0.36/5
+1} Nc6 {(e7c6 b1b2 a8b8 d4c6 b8b5 e1c1 c6b5) +0.35/7 5} 24. g3 {(g2-g3
+Ra8-b8 Qb5-a4 Be4xb1 Qa4xc6+) -0.38/5 3} hxg3 {(h4g3 h2h3 h8h3 g1f1 e4b1
+b5c6) +0.89/6 5} 25. h4 {(h2-h4 Rh8xh4 Nd4-f3 Be4xf3 Qb5-b7 Rh4-h1+
+Qb7xc6+) -0.63/6 4} Rxh4 {(h8h4 g1f1 h4h1 e3g1 h8h4 g1f1) +0.95/6 6} 26.
+Nf3 {(Nd4-f3 Be4xb1 Nf3xh4 Qg6-g4 a2-a4) -0.63/5 3} Bxf3 {(e4f3 e1d1 d7e8
+g1f1 h4h1 b5c6 f3c6) +1.67/7 5} 27. Rbd1+ {(Rb1-d1+ Bf3xd1 Re1xd1+ Kd7-c8
+Qb5xc6) -2.69/5 1} Ke8 {(d7e8 g1f1 c6b4 g1f1 d7e8 g1f1 d7c8) +2.74/7 5} 28.
+Kf1 {(Kg1-f1 Rh4-h1+ Be3-g1 g3-g2+ Kf1-f2 Bf3xd1 Qb5xc6+) -5.94/6 10} Qc2
+{(g6c2 d1d2 h4h1 e3g1 g6c2 g2f1 b8b5) +2.94/7 5} 29. Rd2 {(Rd1-d2 Rh4-h1+
+Be3-g1 Qc2xd2 Qb5-b7 Rh1xg1+ Kf1xg1) -6.85/6 8} Rh1+ {(h4h1 e3g1 c2d2 b5c6
+h4h1 b5c6 g3f2) +4.69/7 5} 30. Bg1 {(Be3-g1 Qc2xd2 Qb5xc6+ Bf3xc6 Re1-e2
+Qd2xf4+ Kf1-e1 Rh1xg1+) -19.96/8 8} Qxd2 {(c2d2 b5c6 f3c6 e1e2 c2d2 f1e1
+h1g1) +5.30/7 5} 31. Qxc6+ {(Qb5xc6+ Bf3xc6 Re1-e2 Qd2xf4+ Kf1-e1 Rh1xg1+
+Ke1-f1) -19.89/7 1} Bxc6 {(f3c6 e1e2 d2f4 f1e1 h1g1 e1e2 d2d1 e1e2) +M498/8
+5} 32. Re2 {(Re1-e2 Rh1xg1+ Kf1xg1 Qd2xe2 Kg1-f1 Qe2xf1) -M500/8 2} Qxf4+
+{(d2f4 f1e1 h1g1 a2a4 d2f4 f1e2 d2f4) +M498/7 5} 33. Rf2 {(Re2-f2 Rh1xg1+
+Kf1xg1 Qf4xf2+ Kg1xf2 g3xf2) -M500/8 1} Qxf2# {(f4f2 a2a4 f2g1q f1e2 f4f2
+e2d3 c5e5) +M497/7 5} 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Cassandre"]
+[Black "ChessNoviceR0.08"]
+[Result "1/2-1/2"]
+[BlackElo "1000"]
+[ECO "A80"]
+[Opening "Dutch"]
+[Time "02:50:24"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "131"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 9} f5
+2. Bd2 {(Bc1-d2 d7-d5 e2-e3 Bc8-d7 Bf1-d3 e7-e5) +0.07/6 1} Nf6 3. e3
+{(e2-e3 d7-d5 Nb1-c3 Bc8-d7 Bf1-d3 e7-e5) +0.07/6 1} Nc6 4. Nf3 {(Ng1-f3
+d7-d5 Nb1-c3 b7-b5 g2-g4) +0.18/5 1} d5 5. Bd3 {(Bf1-d3 e7-e6 Nb1-c3 Bc8-d7
+O-O Bf8-c5) +0.04/6 2} e6 6. c4 {(c2-c4 Bf8-b4 Bd2xb4 Nc6xb4 Qd1-a4+)
++0.12/5 3} Nb4 7. Bxb4 {(Bd2xb4 Bf8xb4+ Nb1-c3 Bc8-d7 O-O O-O) +0.04/6 3}
+Bxb4+ 8. Nc3 {(Nb1-c3 d5xc4 Bd3xc4 Nf6-e4 Ra1-c1 Bc8-d7) +0.01/6 2} O-O 9.
+Qb3 {(Qd1-b3 d5xc4 Qb3xc4 Nf6-d5 Nf3-e5 Bb4-c5) +0.02/6 5} dxc4 10. Bxc4
+{(Bd3xc4 Qd8-e7 O-O Bc8-d7 Nf3-e5 Bb4-c5) +0.02/6 3} Qd6 11. a3 {(a2-a3
+Bb4xc3+ b2xc3 Bc8-d7 O-O) +0.08/5 6} Bxc3+ 12. bxc3 {(b2xc3 Nf6-e4 Nf3-d2
+Ne4xd2 Ke1xd2 c7-c5) +0.02/6 4} Ne4 13. Ne5 {(Nf3-e5 b7-b5 Qb3xb5 c7-c5
+O-O-O Qd6xd4) +0.03/5 7} Qb6 14. Rc1 {(Ra1-c1 Qb6xb3 Bc4xb3 f5-f4 Bb3-c4)
++0.10/5 1} Rd8 15. f3 {(f2-f3 Ne4-d6 O-O Bc8-d7 Qb3xb6 a7xb6) +0.14/5 2}
+Qxb3 16. Bxb3 {(Bc4xb3 Ne4-d6 O-O a7-a5 g2-g4 Bc8-d7 c3-c4) +0.14/7 6} Nf6
+17. O-O {(O-O b7-b5 g2-g4 Bc8-d7 g4xf5 e6xf5) +0.09/6 1} Rd6 18. g4 {(g2-g4
+f5xg4 f3xg4 b7-b5 c3-c4 Bc8-b7) +0.15/6 1} fxg4 19. fxg4 {(f3xg4 b7-b5
+g4-g5 Nf6-e4 c3-c4 Bc8-b7) +0.12/6 2} Ra6 20. a4 {(a3-a4 Ra6-d6 c3-c4
+Bc8-d7 c4-c5 Rd6-a6 Rf1xf6 g7xf6 Ne5xd7 Ra6xa4) +0.26/7 13} Rb6 21. Bc4
+{(Bb3-c4 Rb6-d6 g4-g5 Nf6-e4 Rf1-f7 b7-b5 a4xb5 Rd6xd4) +0.32/7 11} Rb2 22.
+h4 {(h2-h4 c7-c6 Rc1-a1 Nf6-d5 Bc4xd5 c6xd5) +0.26/6 2} Nd5 23. e4 {(e3-e4
+Nd5-e3 Rf1-f3 Rb2-g2+ Kg1-h1 b7-b5 Bc4-d3) +0.33/7 8} Nb6 24. Rf7 {(Rf1-f7
+Nb6xc4 Ne5xc4 Rb2-a2 Rf7xc7 Ra2-e2 Nc4-e5 Re2xe4) +0.30/7 10} g5 25. hxg5
+{(h4xg5 c7-c6 Rc1-d1 Nb6xa4 Rd1-c1 Bc8-d7) +0.39/6 1} Nxc4 26. Nxc4
+{(Ne5xc4 Rb2-e2 Rc1-f1 Re2xe4 Rf7-f8+ Kg8-g7 Nc4-e5 Bc8-d7) +0.32/8 2} Kxf7
+27. Nxb2 {(Nc4xb2 Bc8-d7 Nb2-c4 Bd7xa4 Rc1-b1 Ba4-c6 Nc4-e5+ Kf7-g8)
++0.32/8 2} Kg6 28. Nc4 {(Nb2-c4 Kg6xg5 Nc4-e5 b7-b6 Rc1-d1 Bc8-b7 d4-d5
+c7-c5) +0.35/8 1} Kxg5 29. Rf1 {(Rc1-f1 Kg5xg4 Rf1-f7 Kg4-g5 Rf7xc7 Kg5-g6
+Nc4-e5+ Bc8-d7) +0.32/8 3} Bd7 30. Rf7 {(Rf1-f7 Bd7xa4 Rf7-g7+ Kg5-h6
+Rg7xc7 Ba4-c2 e4-e5) +0.38/7 1} Bxa4 31. Rg7+ {(Rf7-g7+ Kg5-h6 Rg7-e7
+Ba4-c2 e4-e5 Bc2-d3 Nc4-e3 b7-b5 Re7xe6+) +0.31/8 3} Kf4 32. Rxc7 {(Rg7xc7
+Kf4xg4 Rc7xh7 Ba4-c6 Nc4-e5+ Kg4-g5 Rh7-e7 Bc6-d7) +0.33/8 3} Bc6 33. e5
+{(e4-e5 Kf4xg4 Rc7xh7 b7-b5 Nc4-d2 Kg4-g5 c3-c4) +0.36/7 1} Rg8 34. Rxh7
+{(Rc7xh7 Rg8xg4+ Kg1-f2 Kf4-f5 Nc4-e3+ Kf5-g6 Kf2-f1 Rg4xd4 Rh7xb7 Bc6xb7
+c3xd4) +0.23/8 3} Rxg4+ 35. Kf2 {(Kg1-f2 b7-b5 Nc4-e3 Rg4-g6 Rh7-f7+ Kf4-e4
+Kf2-e2 Ke4-d5) +0.25/8 4} Rg2+ 36. Kf1 {(Kf2-f1 Rg2-c2 Rh7-f7+ Kf4-g5
+Rf7-g7+ Kg5-h6 Rg7-g3 Bc6-g2+) +0.26/8 2} Rc2 37. Na5 {(Nc4-a5 Bc6-b5+
+Kf1-g1 b7-b6 Rh7-f7+ Kf4-e3 Rf7xa7 b6xa5 Ra7xa5) -0.40/8 1} Bb5+ 38. c4
+{(c3-c4 Bb5xc4+ Kf1-e1 Bc4-d5 Ke1-d1 Rc2-a2 Rh7-h4+ Kf4-e3 Na5-c4+) -0.48/9
+3} Bxc4+ 39. Ke1 {(Kf1-e1 Kf4-e3 Ke1-d1 Rc2-d2+ Kd1-c1 Rd2xd4 Na5xc4+
+Rd4xc4+ Rh7xb7) -0.54/9 2} Ke3 40. Kd1 {(Ke1-d1 Rc2-c3 Na5xc4+ Rc3xc4 d4-d5
+e6xd5 Rh7xb7 a7-a5 Kd1-c1) -0.60/9 1} Bd3 41. Rxb7 {(Rh7xb7 Rc2-c3 Rb7-b2
+Ke3xd4 Kd1-d2 Rc3-c7 Na5-c6+ Rc7xc6 Kd2xd3+) -0.79/8 1} Ra2 42. Nb3
+{(Na5-b3 Ra2-b2 Nb3-a5 Rb2xb7 Na5xb7 Ke3xd4 Kd1-d2 a7-a6 Kd2-c1) -0.80/9 3}
+Rb2 43. Na5 {(Nb3-a5 Rb2xb7 Na5xb7 Ke3xd4 Kd1-d2 Bd3-f5 Nb7-d8 Kd4xe5
+Nd8xe6) -0.99/9 1} Ra2 44. Nb3 {(Na5-b3 Ra2-b2 Nb3-a5 Rb2xb7 Na5xb7 Ke3xd4
+Kd1-d2 a7-a6 Kd2-c1) -0.80/9 2} Rb2 45. Na5 {(Nb3-a5 Rb2xb7 Na5xb7 Ke3xd4
+Kd1-d2 Bd3-f5 Kd2-c1 Kd4xe5 Nb7-c5 Ke5-d6 Nc5xe6) -0.95/10 6} Rxb7 46. Nxb7
+{(Na5xb7 Ke3xd4 Kd1-d2 Bd3-g6 Nb7-a5 Kd4xe5 Na5-c6+ Ke5-d6 Nc6xa7 Bg6-f5)
+-1.18/10 2} Bc4 47. d5 {(d4-d5 Bc4xd5 Nb7-c5 Ke3-d4 Nc5-d7 Bd5-c6 Nd7-f8
+Kd4xe5 Kd1-c1 Bc6-g2 Nf8xe6) -0.88/10 2} Bxd5 48. Nd6 {(Nb7-d6 Ke3-d4
+Nd6-f7 Bd5-e4 Kd1-d2 Kd4-d5 Kd2-c1 Be4-d3 Nf7-g5 Kd5xe5 Ng5xe6) -0.90/10 5}
+a6 49. Nf7 {(Nd6-f7 Ke3-f4 Kd1-e1 Bd5-e4 Ke1-f1 Be4-g6 Nf7-d8 Kf4xe5
+Nd8xe6) -0.81/9 1} Kd4 50. Ke1 {(Kd1-e1 Bd5-e4 Ke1-f1 Kd4-d5 Kf1-g1 Be4-d3
+Nf7-g5 Kd5xe5 Ng5xe6) -0.85/9 3} a5 51. Ke2 {(Ke1-e2 a5-a4 Ke2-f2 a4-a3
+Nf7-g5 Kd4xe5 Kf2-g1 Bd5-c4 Ng5xe6) -0.88/8 1} a4 52. Kd2 {(Ke2-d2 Bd5-e4
+Nf7-g5 Kd4xe5 Ng5xe4 Ke5xe4 Kd2-c3 Ke4-f5 Kc3-b4 Kf5-g6 Kb4xa4) -1.07/10 3}
+a3 53. Kc2 {(Kd2-c2 Bd5-e4+ Kc2-b3 Be4-g6 Nf7-g5 Kd4xe5 Ng5-f3+ Ke5-d5
+Kb3xa3 Bg6-d3) -1.03/10 3} Ke4 54. Kc1 {(Kc2-c1 Bd5-a2 Kc1-d1 Ke4-f4 Kd1-c1
+Kf4-f5 Kc1-c2 Ba2-d5 Kc2-b1 Bd5-c4) -0.85/10 2} a2 55. Kb2 {(Kc1-b2 a2-a1Q+
+Kb2xa1 Ke4-d4 Ka1-b2 Bd5-f3 Kb2-b1 Bf3-d1 Nf7-g5 Kd4xe5 Ng5-e4) -0.66/11 2}
+Kd4 56. Ka1 {(Kb2-a1 Bd5-e4 Ka1xa2 Be4-g6 Nf7-d6 Kd4xe5 Nd6-b5 Ke5-f6
+Nb5-d4 e6-e5 Ka2-b1) -0.85/11 3} Kc3 57. Nh6 {(Nf7-h6 Kc3-c2 Nh6-g8 Kc2-d2
+Ng8-e7 Bd5-b3 Ne7-c8 Kd2-c3 Nc8-e7 Kc3-c2) -0.42/10 2} Kc2 58. Ng8 {(Nh6-g8
+Kc2-c3 Ng8-h6 Kc3-d4 Nh6-f7 Kd4-c3 Nf7-g5 Kc3-c2 Ng5-h3 Bd5-b3) -0.50/10 1}
+Bb3 59. Nh6 {(Ng8-h6 Kc2-d2 Nh6-g4 Kd2-c3 Ng4-f2 Bb3-d5 Nf2-g4 Kc3-d2
+Ng4-f6 Bd5-c4 Ka1-b1) -0.39/11 3} Kd3 60. Nf7 {(Nh6-f7 Bb3-d5 Ka1-b2 Kd3-d4
+Kb2-a1 Kd4-c3 Nf7-g5 Kc3-c2 Ng5-h3 Bd5-b3) -0.50/10 1} Bd5 61. Nh6 {(Nf7-h6
+Kd3-c2 Nh6-g8 Kc2-d2 Ng8-e7 Bd5-b3 Ne7-c8 Kd2-c3 Nc8-e7 Kc3-c2) -0.42/10 3}
+Ke4 62. Nf7 {(Nh6-f7 Ke4-d3 Ka1-b2 Kd3-d4 Kb2-a1 Kd4-c3 Nf7-d6 Kc3-c2
+Nd6-b5 Bd5-c4 Nb5-d4+) -0.42/11 3} Kf5 63. Kb2 {(Ka1-b2 Bd5-f3 Kb2xa2
+Bf3-h5 Nf7-d6+ Kf5xe5 Nd6-b5 Ke5-f6 Nb5-d4 e6-e5 Ka2-b1) -0.75/11 2} Ke4
+64. Ka1 {(Kb2-a1 Ke4-d3 Ka1-b2 Kd3-d4 Kb2-a1 Kd4-c3 Nf7-d6 Kc3-c2 Nd6-b5
+Bd5-c4 Nb5-d4+) -0.42/11 3} Kd3 65. Nh6 {(Nf7-h6 Kd3-c2 Nh6-g8 Kc2-d2
+Ng8-e7 Bd5-b3 Ne7-c8 Kd2-c3 Nc8-e7 Kc3-c2) -0.42/10 3} Ke4 66. Nf7 {(Nh6-f7
+Ke4-d3 Ka1-b2 Kd3-d4 Kb2-a1 Kd4-c3 Nf7-d6 Kc3-c2 Nd6-b5 Bd5-c4 Nb5-d4+)
+-0.42/11 2 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "ChessNoviceR0.08"]
+[Black "Ceruleanjs"]
+[Result "0-1"]
+[BlackElo "1241"]
+[ECO "E21"]
+[Opening "Nimzo-Indian"]
+[Time "03:08:55"]
+[Variation "Nimzo-Queen's Hybrid, 5.Bg5 Bb7"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "28"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. c4 b6 2. Nc3 Bb7 3. d4 e6 4. Nf3 Bb4 {(f8b4 d1a4 b8c6 c1g5 f7f6 a2a4)
+-0.09/6 6} 5. Bg5 Nf6 {(g8f6 d1a4 b4c3 b2c3 b8c6) +0.01/5 5} 6. Ne5 a5
+{(a7a5 d4d5 b4c3 b2c3 d7d6) +0.05/5 5} 7. d5 Bxc3+ {(b4c3 b2c3 e6d5 c4d5
+d7d6) +0.08/5 6} 8. bxc3 d6 {(d7d6 e5g4 e6d5 g5f6 d7d6 e5f3) +0.09/6 5} 9.
+Ng4 h5 {(h7h5 g4f6 g7f6 g5f4 e6d5 g5e3) +0.13/6 5} 10. Nxf6+ gxf6 {(g7f6
+g5h4 d8e7 e2e3 b8d7 f1e2 d8d7) +0.19/7 5} 11. Bh4 Qe7 {(d8e7 e2e3 b8d7 a2a4
+d7e5 e3e4) +0.13/6 5} 12. Qd4 e5 {(e6e5 d4d2 b8c6 e2e3 e7e5 d4e3) +0.17/6
+6} 13. Qe4 f5 {(f6f5 h4e7 f5e4 e7f6 h8h7) +0.25/5 5} 14. Bxe7 fxe4 {(f5e4
+e7g5 b8d7 e1c1 f7f6 e1c1) +0.24/6 5 White resigns} 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Ceruleanjs"]
+[Black "Cassandre"]
+[Result "1/2-1/2"]
+[BlackElo "1200"]
+[ECO "A20"]
+[Opening "English"]
+[Time "03:13:24"]
+[Variation "KID, 2.g3"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "82"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. g3 e5 {(e7-e5 Bf1-g2 Nb8-c6 e2-e3 d7-d5 d2-d4 Bf8-b4+) +0.05/7 8} 2. c4
+d5 {(d7-d5 d2-d4 e5xd4 c4xd5 Qd8xd5 Qd1xd4) +0.03/6 2} 3. d3 {(d2d3 d5c4
+b1c3 c4d3 e2e4 c8e6) -0.31/6 5} Be6 {(Bc8-e6 c4xd5 Bf8-b4+ Bc1-d2 Bb4xd2+
+Nb1xd2 Be6xd5) +0.07/6 1} 4. e4 {(e2e4 d5c4 d3c4 f8b4 c1d2 b8c6 c4d5)
+-0.20/7 5} dxe4 {(d5xe4 d3xe4 Qd8xd1+ Ke1xd1 Bf8-c5 Bc1-e3) +0.09/6 1} 5.
+dxe4 {(d3e4 f8b4 c1d2 b8c6 d1d3 a7a5 c1e3) -0.23/7 5} Qxd1+ {(Qd8xd1+
+Ke1xd1 Bf8-c5 Bc1-e3 Bc5xe3 f2xe3) +0.05/6 1} 6. Kxd1 {(e1d1 f8c5 f2f4 b8c6
+f4f5 e6d7 g1f3 g8f6) -0.29/8 5} Nc6 {(Nb8-c6 Bc1-e3 Ng8-f6 Nb1-d2 Bf8-d6
+Bf1-d3 O-O) +0.14/7 15} 7. Nc3 {(b1c3 e8c8 c3d5 c6d4 f1h3 g8f6 c1e3)
+-0.23/7 5} Bc5 {(Bf8-c5 Nc3-d5 O-O-O Bc1-g5 f7-f6 Nd5xf6 Bc5xf2+ Nf6xh7
+Bf2xg1+ Bg5xd8 Nc6xd8) +0.03/6 1} 8. Nd5 {(c3d5 e8d7 f1h3 e6h3 g1h3 f2g1)
+-0.29/6 5} O-O-O {(O-O-O Bc1-g5 Be6xd5 c4xd5 f7-f6 Bg5xf6 g7xf6 d5xc6
+Bc5xf2+) +0.03/6 2} 9. Bg5 {(c1g5 f7f6 g5e3 d5d7 f2e3 e6c4) -0.33/6 5} Nf6
+{(Ng8-f6 f2-f4 e5xf4 g3xf4 Rd8-d7) +0.15/5 1} 10. Bxf6 {(g5f6 g7f6 d1e1
+e6d5 h3e6 a7a6) -0.27/6 5} gxf6 {(g7xf6 f2-f3 Be6xd5 c4xd5 Nc6-d4) +0.22/5
+1} 11. Kc2 {(d1c2 e6d5 c4d5 c6b4 c2c3 e5f4) -0.31/6 5} f5 {(f6-f5 f2-f3
+f5xe4 f3xe4 Be6xd5 c4xd5) +0.22/6 1} 12. Bg2 {(f1g2 f5e4 g2e4 f7f5 e4f3
+f5h3) -0.34/6 5} Bxf2 {(Bc5xf2 Ng1-h3 Nc6-d4+ Kc2-b1 Be6xd5 Nh3xf2) +0.95/5
+1} 13. Nh3 {(g1h3 f2c5 h3g5 e6d5 e4d5 g1b6) -0.33/6 5} Bc5 {(Bf2-c5 Nd5xc7
+Kc8xc7 e4xf5 Nc6-b4+ Bg2xb7) +1.10/6 2} 14. Ng5 {(h3g5 h7h6 g5e6 f7e6 d5f6
+d8d7) -0.37/6 5} fxe4 {(f5xe4 Bg2xe4 Nc6-d4+ Kc2-b1 Be6xd5 c4xd5) +1.07/5
+1} 15. Bxe4 {(g2e4 e6d5 c4d5 f7e6 d5b4 c6d4) -0.28/6 5} Bxd5 {(Be6xd5
+Be4xd5 Nc6-b4+ Kc2-b1 Nb4xd5 c4xd5) +1.00/6 2} 16. Bxd5 {(e4d5 c6b4 c2b3
+b4d5 c4d5 d8d5 g5f7) -0.38/7 5} Nb4+ {(Nc6-b4+ Kc2-b1 Nb4xd5 Ng5xf7 Nd5-f6
+b2-b4 Bc5-e3 Nf7xd8 Kc8xd8) +1.03/7 4} 17. Kc3 {(c2c3 b4d5 c4d5 d8d5 g5f7
+h8f8 b2b4 f6e4) -0.42/8 5} Nxd5+ {(Nb4xd5+ c4xd5 Rd8xd5 Ng5xf7 Bc5-d4+
+Kc3-c2 Rd5-c5+ Nf7xe5 Bd4xb2+ Kc2xb2 Rc5xe5) +1.05/7 13} 18. cxd5 {(c4d5
+d8d5 g5f7 h8e8 g5e4 e8e7 g5f7) -0.35/7 5} Bd4+ {(Bc5-d4+ Kc3-c4 Bd4xb2
+Ra1-b1 b7-b5+ Kc4-d3 Bb2-a3 Rb1xb5) +1.01/7 3} 19. Kc2 {(c3c2 d8d5 g5f7
+d5c5 c2b3 d5d2 f7d8) -0.36/7 5} Rxd5 {(Rd8xd5 Ra1-d1 Rd5-d7 Ng5-f3 Bd4-e3
+Rd1xd7 Kc8xd7 Nf3xe5+) +1.00/7 3} 20. Nxf7 {(g5f7 d5c5 c2d2 d5c5 a1f1 d7f7
+c2d2) -0.40/7 5} Rf8 {(Rh8-f8 Rh1-f1 Rd5-c5+ Kc2-b1 Kc8-b8 b2-b4 Bd4xa1
+b4xc5) +0.92/7 4} 21. Rhf1 {(h1f1 f8e8 a1d1 d5c5 c2b1 c5c6 c2b1) -0.35/7 5}
+Rc5+ {(Rd5-c5+ Kc2-b3 Rc5-b5+ Kb3-a4 Bd4xb2 Nf7-d6+ c7xd6 Rf1xf8+) +0.32/7
+6} 22. Kd3 {(c2d3 f8g8 a1b1 g8g7 f1f7 c5c6 f7h6) -0.38/7 5} Bxb2 {(Bd4xb2
+Ra1-b1 e5-e4+ Kd3-e3 Rc5-c1 Nf7-d6+ Kc8-d7 Rb1xc1 Bb2xc1+ Nd6xe4) +0.86/7
+3} 23. Nd6+ {(f7d6 c8d7 f1f8 b2a1 d6b7 c5b5 d6b7) -0.20/7 5} Kd7 {(Kc8-d7
+Rf1xf8 Bb2xa1 Nd6xb7 Rc5-b5 Rf8-b8 Rb5-b2 Nb7-c5+ Kd7-e7) +0.99/9 3} 24.
+Rxf8 {(f1f8 b2a1 d6b7 c5d5 a1f1 a1d4 f6f8) -0.36/7 5} Bxa1 {(Bb2xa1 Nd6xb7
+Rc5-b5 Rf8-b8 Rb5-b2 Nb7-c5+ Kd7-e7 Nc5-e4) +0.94/8 1} 25. Ne4 {(d6e4 c5a5
+f8f7 d7d8 h7f7 a5d5 h7f7 c5a5) -0.43/8 5} Ra5 {(Rc5-a5 Kd3-c2 Ba1-d4
+Rf8-f7+ Kd7-e8 Rf7xc7 Ra5xa2+ Rc7xb7) +1.04/7 1} 26. Rf7+ {(f8f7 d7c8 f7f8
+c8d7 h7h8 a3a2 f8f7 d7c8) -0.42/8 5} Kc8 {(Kd7-c8 Kd3-c2 Ra5-a4 Rf7-f8+
+Kc8-d7 Rf8-f7+ Kd7-c8 Rf7xc7+) +1.00/8 1} 27. Rxh7 {(f7h7 a5a3 d3c2 d7d8
+c4d3 c7c6 f7c7 c8b8) -0.40/8 5} Rxa2 {(Ra5xa2 Ne4-d2 b7-b5 Rh7-h8+ Kc8-b7
+Nd2-f3 Ba1-b2 Nf3xe5) +1.07/8 2} 28. Nc5 {(e4c5 c7c6 c5b7 c7c6 e4d6 b8c8
+h7h8 c7c6) -0.37/8 6} Ra3+ {(Ra2-a3+ Kd3-e4 c7-c6 Rh7-h8+ Kc8-c7 Nc5-d3
+Ba1-c3 Nd3xe5) +1.02/7 4} 29. Ke4 {(d3e4 c7c6 h7h8 c8c7 h7h8 c7c8 h5h8 h8c3
+h5h8) -0.28/9 5} c6 {(c7-c6 Nc5xb7 Ra3-a4+ Ke4-f5 Ba1-b2 Nb7-c5 Ra4-a1
+Kf5xe5) +0.31/7 8} 30. Nxb7 {(c5b7 a3a4 e4f5 a7a6 h8h7 c8c7 h7b7 c8b8)
+-0.27/8 5} Ra4+ {(Ra3-a4+ Ke4-f5 Ba1-b2 Nb7-d6+ Kc8-d8 Nd6-f7+ Kd8-c8
+Nf7xe5) +0.26/7 1} 31. Kf5 {(e4f5 a4a2 b7d6 c8b8 e4f5 a2f2 h7b7 c8d8 h7b7)
+-0.30/9 5} Bd4 {(Ba1-d4 Nb7-d6+ Kc8-b8 Rh7-h8+ Kb8-c7 Nd6-e4 Bd4-e3 Kf5xe5)
++0.19/7 2} 32. Nd6+ {(b7d6 c8b8 h7b7 d7e8 h7h8 c8b7 h7b7 d7c8) -0.07/8 5}
+Kb8 {(Kc8-b8 g3-g4 a7-a5 Nd6-e4 Bd4-e3 Rh7-h8+ Kb8-a7 Kf5xe5) +0.21/8 3}
+33. Rb7+ {(h7b7 b8a8 b7c7 c8b8 c6c3 a7a6 c7c8 b5b1) -0.14/8 5} Ka8 {(Kb8-a8
+Rb7-c7 Ra4-b4 Rc7xc6 Bd4-b2 Rc6-c8+ Rb4-b8 Kf5-g4) +0.21/8 2} 34. Rc7
+{(b7c7 a7a6 c7c8 a8a7 c7c8 a3f3 c7b7) -0.11/7 5} Rb4 {(Ra4-b4 Rc7xc6 Rb4-b1
+Nd6-c4 Rb1-e1 Kf5-g4 Ka8-b8) +0.22/7 1} 35. Rxc6 {(c7c6 b4b8 f5e4 b8b2 c6c8
+b2b8 f5e4 a7a5) -0.07/8 5} Rb8 {(Rb4-b8 Kf5-e4 Rb8-b4 Ke4-d3 Bd4-b2 Rc6-c8+
+Rb4-b8) +0.21/7 2} 36. Ke4 {(f5e4 b8b2 c6c8 b2b8 f5e4 b8b6 c6c8) -0.03/7 5}
+Rf8 {(Rb8-f8 Nd6-c4 Rf8-h8 h2-h4 Rh8-e8 Nc4-d6 Re8-e6) +0.17/7 3} 37. Rc2
+{(c6c2 a8b8 d6f5 f8e8 c2c8 c8f8 c4c8 d8e8) +0.02/8 5} Rb8 {(Rf8-b8 Rc2-e2
+Rb8-h8 Nd6-b5 Bd4-g1 h2-h4 a7-a6) +0.15/7 2} 38. Nf7 {(d6f7 b8e8 f7d6 e8d8
+e4d5 d8d6 f7e5 a7a6) +0.02/8 5} Re8 {(Rb8-e8 Rc2-c1 a7-a5 Rc1-f1 Ka8-b8
+Rf1-f5 Bd4-g1 Rf5xe5 Re8xe5+ Nf7xe5 Bg1xh2) +0.08/8 2} 39. Nd6 {(f7d6 e8d8
+d6f7 d8e8 f7d6 e8b8 h4h5) +0.02/7 5} Rb8 {(Re8-b8 Rc2-e2 Rb8-h8 Nd6-b5
+Bd4-g1 h2-h4 a7-a6) +0.15/7 2} 40. Nf7 {(d6f7 b8e8 f7d6 e8h8 d6f7 a8b8 d6c4
+a8a7) +0.02/8 5} Re8 {(Rb8-e8 Rc2-c1 a7-a5 Rc1-f1 Ka8-b8 Rf1-f5 Bd4-g1
+Rf5xe5 Re8xe5+ Nf7xe5 Bg1xh2) +0.08/8 2} 41. Nd6 {(f7d6 e8b8 d6f7 b8e8 f7d6
+e8b8 d6c4 h5h7) +0.02/8 6} Rb8 {(Re8-b8 Rc2-e2 Rb8-h8 Nd6-b5 Bd4-g1 h2-h4
+a7-a6) +0.15/7 2 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "ChessNoviceR0.08"]
+[Black "Cassandre"]
+[Result "1-0"]
+[BlackElo "1200"]
+[ECO "A03"]
+[Opening "Bird Opening"]
+[Time "03:20:01"]
+[Variation "1...d5 2.Nf3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "130"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. f4 d5 {(d7-d5 Ng1-f3 e7-e6 d2-d4 Bc8-d7 Bc1-e3 Bf8-d6) +0.08/7 10} 2.
+Nf3 Bf5 {(Bc8-f5 Nb1-c3 e7-e6 d2-d4 Bf8-d6 Bc1-e3) 0.00/6 2} 3. Nc3 e6
+{(e7-e6 d2-d3 Bf8-c5 e2-e4 d5xe4 Nc3xe4) +0.03/5 2} 4. d3 d4 {(d5-d4 Nc3-b5
+Bf8-c5 e2-e4 Bf5-g6) +0.10/5 2} 5. e4 dxc3 {(d4xc3 e4xf5 c3xb2 Bc1xb2 e6xf5
+Bf1-e2) +0.56/6 2} 6. exf5 cxb2 {(c3xb2 Bc1xb2 e6xf5 Qd1-e2+ Qd8-e7 Nf3-d4
+Qe7xe2+ Bf1xe2) +0.51/7 10} 7. Bxb2 exf5 {(e6xf5 Ra1-b1 a7-a6 Bf1-e2 a6-a5
+O-O) +0.48/6 1} 8. Qe2+ Qe7 {(Qd8-e7 Qe2xe7+ Ke8xe7 Bf1-e2 a7-a6 Nf3-d4
+Ng8-h6) +0.47/7 1} 9. O-O-O Qxe2 {(Qe7xe2 Bf1xe2 a7-a6 Kc1-b1 a6-a5 Nf3-e5
+f7-f6) +0.46/7 2} 10. Bxe2 Nd7 {(Nb8-d7 Kc1-b1 a7-a6 c2-c4 a6-a5 Nf3-e5
+Nd7xe5 f4xe5) +0.46/7 5} 11. Rde1 Ndf6 {(Nd7-f6 Nf3-h4 Bf8-b4 c2-c3 Bb4-d6
+Be2-g4+ Nf6-e4 Bg4xf5 Bd6xf4+ Bf5xh7) +0.06/7 61} 12. Bd1+ Kd8 {(Ke8-d8
+Nf3-g5 Ng8-h6 Bb2-a1 Kd8-d7 Kc1-d2 Bf8-c5 Ba1xf6 g7xf6 Ng5xf7) +0.11/7 6}
+13. Ng5 Nh6 {(Ng8-h6 Kc1-d2 Bf8-b4+ c2-c3 Bb4-d6 Re1-f1 c7-c5 Ng5xf7+)
++0.11/7 3} 14. Bf3 c6 {(c7-c6 Bf3-d1 c6-c5 Bb2-e5 Nf6-g4 Ng5xh7 Ng4xe5
+Nh7xf8) +0.13/6 1} 15. Kb1 Be7 {(Bf8-e7 c2-c4 Nf6-e8 Bf3-e2 Be7xg5 f4xg5)
++0.53/6 2} 16. Be5 Bf8 {(Be7-f8 Be5-b2 Nf6-g4 Bf3-e2 Ng4-f2 Ng5-e4) +0.49/6
+2} 17. d4 Nd7 {(Nf6-d7 c2-c4 Kd8-c8 d4-d5 c6xd5 c4xd5 Nd7xe5 f4xe5) +0.63/7
+13} 18. d5 Nxe5 {(Nd7xe5 f4xe5 Bf8-e7 h2-h4 c6xd5 Bf3xd5 Be7xg5 h4xg5)
++0.70/7 8} 19. fxe5 Be7 {(Bf8-e7 h2-h4 Be7-b4 Re1-d1 c6-c5 Bf3-e2 Bb4-a3)
++0.56/7 3} 20. h4 Rb8 {(Ra8-b8 d5-d6 Be7xg5 h4xg5 Nh6-g4 c2-c4 Ng4-f2)
++0.56/7 8} 21. Rd1 cxd5 {(c6xd5 Bf3xd5 Kd8-e8 Rd1-f1 a7-a6 Bd5-c4 Be7xg5
+h4xg5) +0.62/7 3} 22. Rxd5+ Kc8 {(Kd8-c8 Rh1-d1 a7-a6 Bf3-e2 f5-f4 Ng5-h3
+Be7xh4 Nh3xf4) +0.58/7 3} 23. Rhd1 Rd8 {(Rh8-d8 Rd1-h1 Rd8-h8 Bf3-e2 Be7xg5
+Rd5-c5+ Kc8-d8 h4xg5) +0.63/7 8} 24. R5d4 Rxd4 {(Rd8xd4 Rd1xd4 f7-f6
+Rd4-c4+ Kc8-d8 Ng5xh7 f6xe5 Bf3xb7) +0.02/7 4} 25. Rxd4 f6 {(f7-f6 Rd4-c4+
+Kc8-d7 Rc4-d4+ Kd7-c7 Rd4-c4+ Kc7-d8 Bf3xb7 f6xe5 Ng5xh7) +0.02/7 1} 26.
+Rc4+ Kd8 {(Kc8-d8 e5xf6 g7xf6 Ng5xh7 Nh6-f7 Rc4-a4 a7-a6 Bf3-e2) +0.03/8 4}
+27. exf6 gxf6 {(g7xf6 Rc4-d4+ Kd8-c7 Rd4-c4+ Kc7-b6 Ng5xh7 Nh6-f7) +0.04/7
+1} 28. Rd4+ Kc7 {(Kd8-c7 Ng5-e6+ Kc7-c8 Bf3-h5 Rb8-a8 Rd4-a4 Kc8-b8 Ra4xa7)
++0.12/7 1} 29. Ne6+ Kc8 {(Kc7-c8 Rd4-d5 a7-a6 g2-g3 b7-b6 Ne6-g7 Rb8-a8
+Ng7xf5 Nh6xf5 Rd5xf5) +0.03/8 6} 30. Ng7 Kc7 {(Kc8-c7 Rd4-a4 a7-a6 Kb1-a1
+Rb8-a8 a2-a3 Kc7-b8 Ng7xf5) +0.06/7 2} 31. Kb2 Rg8 {(Rb8-g8 Ng7-e6+ Kc7-c8
+Bf3xb7+ Kc8xb7 Rd4-d7+ Kb7-b8 Rd7xe7) +0.10/7 6} 32. Ne6+ Kc8 {(Kc7-c8
+Rd4-c4+ Kc8-d7 Ne6-d4 b7-b6 Rc4-a4 Kd7-c8 Nd4xf5) +0.07/7 1} 33. Kc3 b5
+{(b7-b5 a2-a4 b5xa4 Rd4xa4 Nh6-g4 Ra4xa7 Rg8-e8) +0.21/7 3} 34. Rd5 b4+
+{(b5-b4+ Kc3-b2 Nh6-f7 Rd5xf5 Nf7-d6 Rf5-h5 Nd6-c4+) +0.21/7 2} 35. Kd4 Nf7
+{(Nh6-f7 Rd5xf5 Nf7-e5 c2-c3 a7-a5 c3-c4 Kc8-d7) +0.23/7 1} 36. Rxf5 Ne5
+{(Nf7-e5 Kd4-e3 Ne5-c4+ Ke3-e2 Nc4-d6 Rf5-h5 Rg8-h8) +0.23/7 5} 37. Bd5 Kb8
+{(Kc8-b8 Kd4-e3 Ne5-g4+ Ke3-e2 Ng4-e5 Ke2-f1 a7-a5) +0.24/7 5} 38. Rh5 Rh8
+{(Rg8-h8 Kd4-e3 Ne5-g4+ Ke3-e2 Ng4-e5 Ke2-f1 a7-a5) +0.24/7 2} 39. Rh6 Ng4
+{(Ne5-g4 Rh6-h5 Ng4-e5 g2-g4 Ne5xg4 Kd4-c4 Ng4-e5+ Kc4xb4) +0.31/7 1} 40.
+Rh5 h6 {(h7-h6 Kd4-d3 Ng4-e5+ Kd3-e2 a7-a5 Ke2-f1 Be7-d6) +0.27/7 1} 41.
+Rf5 Rc8 {(Rh8-c8 Kd4-e4 Ng4-e5 Ne6-d4 Rc8-c3 Bd5-e6 a7-a5) +0.31/7 1} 42.
+Be4 Ne5 {(Ng4-e5 g2-g4 a7-a6 Be4-d3 Ne5xg4 h4-h5 Ng4-e5 Rf5xf6) +0.31/7 2}
+43. Rh5 Rc4+ {(Rc8-c4+ Kd4-e3 a7-a6 Be4-f5 Rc4-c3+ Ke3-d2 Rc3-a3 Rh5xh6
+Ra3xa2) +0.26/7 2} 44. Ke3 Ng4+ {(Ne5-g4+ Ke3-f3 Ng4-h2+ Kf3-f4 Be7-d6+
+Kf4-e3 Nh2-g4+ Rh5xh6 Rc4xc2+ Rh6xf6 Rc2xa2+) +0.26/7 2} 45. Kf3 Nh2+
+{(Ng4-h2+ Kf3-f4 Be7-d6+ Kf4-e3 Nh2-g4+ Ke3-d3 Rc4-c3+ Rh5xh6 Rc3xc2 Kd3xc2
+Ng4xh6) +0.21/8 2} 46. Ke3 Nf1+ {(Nh2-f1+ Ke3-d3 Rc4-c3+ Kd3-d4 Nf1-d2
+Be4-d3 Rc3-a3 c2-c4) +0.21/8 4} 47. Kd3 Rc3+ {(Rc4-c3+ Kd3-d4 Nf1-d2
+Rh5-b5+ Kb8-c8 Be4-d3 a7-a6 Kd4-e3) +0.17/8 3} 48. Kd4 Ne3 {(Nf1-e3 Rh5-b5+
+Kb8-c8 Be4-b7+ Kc8-b8 Bb7-c6+ Kb8-c8 Rb5xb4 Rc3xc2 Kd4xe3 Rc2xc6) +0.19/7
+2} 49. Rxh6 Nxc2+ {(Ne3xc2+ Be4xc2 Rc3xc2 Rh6-h8+ Rc2-c8 Rh8xc8+ Kb8xc8)
++0.29/7 1} 50. Bxc2 Rxc2 {(Rc3xc2 Rh6-h8+ Rc2-c8 Rh8xc8+ Kb8xc8 Kd4-d3
+Kc8-b8 Ne6-d4) +0.25/8 1} 51. Rh8+ Rc8 {(Rc2-c8 Rh8xc8+ Kb8xc8 Kd4-c4
+Be7-d6 Ne6-d4 a7-a5 Kc4-b5 Bd6-c7) +0.21/9 3} 52. Rxc8+ Kxc8 {(Kb8xc8 h4-h5
+Kc8-d7 Kd4-d5 Kd7-c8 h5-h6 f6-f5 Kd5-e5 Kc8-b8 Ke5xf5) -0.62/10 5} 53. h5
+Kd7 {(Kc8-d7 Kd4-d5 Kd7-c8 h5-h6 f6-f5 Kd5-e5 Kc8-b8 Ke5xf5) -0.62/8 1} 54.
+Kd5 Ke8 {(Kd7-e8 h5-h6 f6-f5 Kd5-e5 Ke8-f7 Ke5xf5 a7-a5 Ne6-d4 Kf7-g8)
+-0.65/9 2} 55. h6 f5 {(f6-f5 Kd5-e5 Ke8-f7 h6-h7 Be7-f6+ Ke5xf5 Bf6-b2
+g2-g4) -0.82/8 2} 56. Ke5 Kf7 {(Ke8-f7 Ke5xf5 a7-a5 g2-g4 Kf7-g8 Kf5-g6
+Be7-d6 Kg6-g5 b4-b3) -0.68/9 2} 57. h7 Bf6+ {(Be7-f6+ Ke5xf5 Bf6-b2 g2-g3
+a7-a5 g3-g4 a5-a4 g4-g5 Kf7-g8) -0.66/9 2} 58. Kxf5 Bb2 {(Bf6-b2 g2-g4
+a7-a5 g4-g5 a5-a4 g5-g6+ Kf7-e7 Ne6-f4 Ke7-f8) -0.71/9 2} 59. g4 b3 {(b4-b3
+a2xb3 a7-a6 g4-g5 a6-a5 g5-g6+ Kf7-e7 Ne6-f4 Ke7-f8) -1.80/9 2} 60. axb3
+Ke8 {(Kf7-e8 g4-g5 a7-a5 g5-g6 a5-a4 b3xa4 Ke8-e7 Ne6-f4 Ke7-f8) -2.82/9 3}
+61. g5 a5 {(a7-a5 g5-g6 a5-a4 g6-g7 a4xb3 g7-g8Q+ Ke8-d7 Ne6-f4) -9.76/8 3}
+62. g6 a4 {(a5-a4 g6-g7 Bb2xg7 Ne6xg7+ Ke8-e7 h7-h8Q Ke7-f7 Ng7-h5 a4xb3)
+-11.71/8 2} 63. bxa4 Ba1 {(Bb2-a1 g6-g7 Ba1xg7 Ne6xg7+ Ke8-e7 h7-h8Q Ke7-f7
+Ng7-h5) -13.81/8 1} 64. g7 Bxg7 {(Ba1xg7 Ne6xg7+ Ke8-e7 a4-a5 Ke7-d6 Kf5-g4
+Kd6-c7 h7-h8Q) -14.00/8 1} 65. Nxg7+ Kd8 {(Ke8-d8 h7-h8Q+ Kd8-c7 Qh8-a8
+Kc7-d6 Qa8-a7 Kd6-d5 Qa7-b6 Kd5-c4 Kf5-g4) -14.15/10 6 Black resigns} 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "Ceruleanjs"]
+[Black "ChessNoviceR0.08"]
+[Result "1/2-1/2"]
+[BlackElo "1000"]
+[ECO "A20"]
+[Opening "English"]
+[Time "03:39:17"]
+[Variation "KID, 2.g3 Nf6 3.Bg2 d5"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "130"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. c4 e5 2. g3 Nf6 3. Bg2 d5 4. cxd5 Nxd5 5. Nf3 Nc6 6. O-O e4 7. Ne1
+{(f3e1 c8f5 d2d3 d5b6 b1c3) -0.47/5 5} Bf5 8. d3 {(d2d3 d5f6 e2e4 f8b4
+b1c3) -0.40/5 6} Nf6 9. Qa4 {(d1a4 f8b4 a4b5 d8c8 b2c3) -0.36/5 5} Bb4 10.
+Nc2 {(e1c2 d8e7 c1g5 e8d8 c2b4) -0.25/5 5} Qe7 11. a3 {(a2a3 b4c5 b1c3 b4d6
+g2e4) -0.16/5 5} Bc5 12. Nc3 {(b1c3 f5d7 c3e4 c6d4 e4f6) -0.18/5 5} Bd7 13.
+Nb5 {(c3b5 d7g4 g2e4 a8b8 e4c6) -0.13/5 6} O-O-O 14. Bf4 {(c1f4 a7a6 b5c7
+g7g5 f4g5) -0.22/5 5} a6 15. Bxe4 {(g2e4 c6e5 c2d4 d7b5 d4b5) -0.43/5 5}
+Ne5 16. Ncd4 {(c2d4 f6e4 d3e4 f6e4) -0.43/4 5} Kb8 17. e3 {(e2e3 a6b5 d4b5
+d7b5) -0.41/4 5} axb5 18. Qc2 {(a4c2 c5d4 e3d4 e5c6 f2f3) -0.59/5 5} Bh3
+19. Nf5 {(d4f5 e5f3 e4f3 e5f3 b2b4) -0.63/5 5} Bxf5 20. Bxf5 {(e4f5 e5g6
+d3d4 g6f4 g3f4 c5d4) -0.53/6 5} g6 21. d4 {(d3d4 e5f3 g1g2 g6f5 g2f3 g6f5)
+-0.44/6 5} Bxd4 22. exd4 {(e3d4 e5f3 g1g2 f3d4 a1e1 g6f5) -0.80/6 5} Nf3+
+23. Kg2 {(g1g2 f3d4 a1e1 g6f5 c2f5 d4c2 d3e3) -0.80/7 5} Nxd4 24. Rae1
+{(a1e1 d4c2 e1e7 g6f5 a1e1) -0.80/5 5} Qd7 25. Bxd7 {(f5d7 d4c2 e1c1 d8d7
+c1c2 d4e2) -0.36/6 5} Nxc2 26. Rc1 {(e1c1 d8d7 c1c2 f6e4 g3f4 g5f4) -0.26/6
+5} Rxd7 27. Rxc2 {(c1c2 f6d5 c2c5 d5f4 g3f4 f6h5 f4d2) -0.23/7 5} Nd5 28.
+Re1 {(f1e1 d5f4 g3f4 c7c6 f2f3 d7d4 e2e8) -0.27/7 5} Nxf4+ 29. gxf4 {(g3f4
+c7c6 b2b4 d7d4 g2f3 h7h5 e1e5) -0.35/7 5} Ka7 30. Kg1 {(g2g1 f7f5 b2b4 c7c6
+f2f3 h7h5) -0.27/6 5} Kb6 31. Rcc1 {(c2c1 h8a8 f2f3 d7d2 e1e7 b6c7 f1e1)
+-0.28/7 5} Ra8 32. Re3 {(e1e3 f7f5 c1e1 c7c6 h2h4 f7d7 e1e2) -0.33/7 5} c5
+33. Re5 {(e3e5 c5c4 c1e1 a8a4 e5e8 b6c6 c1e1) -0.29/7 5} c4 34. Rce1 {(c1e1
+f7f5 e5e7 b6c6 c1e1 d7d2 c1c3) -0.29/7 6} Rd4 35. R5e4 {(e5e4 a8d8 f2f3
+d4d2 e1e4 a8d8 e5e7) -0.29/7 5} Rd2 36. Re7 {(e4e7 a8f8 e1e2 d2d1 e4e7 a8f8
+e4e7) -0.26/7 5} Rf8 37. R1e2 {(e1e2 d2e2 e7e2 d2b2 e1e3 d8d1 e7d7) -0.29/7
+5} Rd4 38. R2e4 {(e2e4 d4d1 e4e1 d1d4 e2e4 d5d2 e2e4 h7h5) -0.29/8 5} Rd2
+39. Re2 {(e4e2 d2d1 e2e1 d1d4 e1e4 d2e2 e1e7 b6c7) -0.29/8 5} Rd4 40. R2e4
+{(e2e4 d4e4 e7e4 f8d8 e2e4 d4e4 e4e1) -0.29/7 5} Rd1+ 41. Re1 {(e4e1 d1d4
+e7e4 f8d8 e4e1 d1d4 e4e1) -0.26/7 5} Rd3 42. R1e3 {(e1e3 d3d1 e3e1 d1d3
+e1e3 b6c6 e1d1) -0.26/7 5} Kc6 43. Rxd3 {(e3d3 c4d3 e7e3 f8d8 b2b4 d3d2
+e3c3) -0.22/7 5} cxd3 44. Kf1 {(g1f1 f8d8 e7f7 d3d2 g1f1 f8e8 e3d3 e8e2)
+-0.17/8 5} d2 45. Ke2 {(f1e2 f8d8 e2d1 f8f7 f1e2 d8d4 h3g4 d7e7) -0.16/8 5}
+Rd8 46. Kd1 {(e2d1 f7f6 e7h7 d1d3 e2d1 g6f5 h7f7 d8e8 f6f7) -0.11/9 5} Rd3
+47. Rxf7 {(e7f7 d3f3 f7h7 f3f2 e7f7 d2d1q h7h3 d2d1q f7h7) -0.03/9 5} Rf3
+48. Rxh7 {(f7h7 f3f4 d1d2 f4f2 d2c1 c6d6 b2b4 f2h2 g7g8) -0.02/9 5} Rxf2
+49. Rg7 {(h7g7 f2h2 g7g6 c6d7 g6g7 h2f2 b8b7 h4c4 b2b4) +0.06/9 5} Rxh2 50.
+Rxg6+ {(g7g6 c6c7 g6g7 c7c6 d1c2 c6c5 b2b4 f5e5 d1d2) +0.09/9 5} Kd5 51.
+Rb6 {(g6b6 h2h7 b6b5 h7b7 g6b6 h2h7 d1d2 h7d7 g6b6) +0.24/9 5} Ke4 52. Rxb5
+{(b6b5 h2h7 d1d2 e4f4 b5b4 e4f4 b7e7 f5g6 b6b5) +0.26/9 5} Kxf4 53. Rxb7
+{(b5b7 f4e3 b7e7 e3d3 b5b7 h2f2 b5e5 f3f4 b5h5 f3e3) +0.31/10 5} Ke4 54.
+Rd7 {(b7d7 e4e3 d7e7 e3d3 d7e7 d3e3 d7d2 g2g1 d1c1) +0.36/9 5} Ke3 55. Kc2
+{(d1c2 d2d1q c2d1 h2b2 d7e7 d2d1q d2c2 d2d3 c1c2) +0.36/9 5} d1=N+ 56. Kxd1
+{(c2d1 h2b2 d1c1 b2b3 d7e7 h2b2 c2c1 h7g7) +0.34/8 5} Rxb2 57. Kc1 {(d1c1
+b2a2 d7g7 b2g2 c1b2 a2a3 e4e3 d5d4 d1c1) +0.32/9 5} Ra2 58. Rg7 {(d7g7 e3d4
+g7g4 d4c3 d7h7 a2a1 d7e7 a8h8 e1e2) +0.32/9 5} Kd4 59. Rg4+ {(g7g4 d4e5
+a3a4 e5d6 g7g3 d4c3 c1b1 a2a1 g7g3) +0.31/9 5} Kc3 60. Rg3+ {(g4g3 c3c4
+g3f3 c4b5 g4g3 c4d5 g3f3 h1e1 a3a4 h7g7) +0.29/10 5} Kc4 61. Rh3 {(g3h3
+a2a1 c1b2 c4d5 c1b1 c4d5 c1b1 h7h1 g1g3) +0.30/9 5} Rf2 62. Rh4+ {(h3h4
+c4b3 h4h3 b3c4 h3g3 f2f1 e3g3 f7f3 c2b2) +0.28/9 5} Kb3 63. Rh3+ {(h4h3
+b3a2 h3e3 f2f7 h4h3 h2a2 g3f3 a4a3 d1c1) +0.26/9 5} Kc4 64. Rh4+ {(h3h4
+c4b3 h4h3 b3c4 h3g3 f2f1 e3g3 f7f3 c2b2) +0.28/9 5} Kb3 65. Rh3+ {(h4h3
+b3a2 h3e3 f2f7 h4h3 f4f2 g3f3 a4a3 d1c1) +0.26/9 5} Kc4 {3-fold repetition}
+1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "Cassandre"]
+[Black "Ceruleanjs"]
+[Result "1/2-1/2"]
+[BlackElo "1241"]
+[ECO "B06"]
+[Opening "Modern"]
+[Time "03:59:23"]
+[Variation "1.e4 g6 2.d4 d6"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "82"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 10} d6
+2. e4 {(e2-e4 f7-f5 Bf1-d3 f5xe4 Bd3xe4 Ng8-f6 Nb1-c3) +0.17/7 16} g6 3.
+Be3 {(Bc1-e3 e7-e5 d4xe5 d6xe5 Qd1xd8+ Ke8xd8) +0.15/6 2} c6 {(c7c6 b1c3
+d8b6 b5d7 g8f6 f4g5) -0.21/6 5} 4. Nf3 {(Ng1-f3 Bc8-d7 Bf1-d3 Bf8-g7 Nb1-c3
+e7-e5) +0.23/6 2} Qb6 {(d8b6 d1c1 f8g7 b4a5 g8f6 d1d3 g8f6) -0.15/7 5} 5.
+b3 {(b2-b3 Bc8-d7 Bf1-d3 Bf8-g7 Nb1-c3 e7-e5) +0.25/6 2} Nf6 {(g8f6 f1d3
+c8e6 b1c3 f8h6 e3d2) -0.17/6 5} 6. Bd3 {(Bf1-d3 Bf8-g7 O-O e7-e5 d4-d5)
++0.34/5 1} h5 {(h7h5 b1c3 b6a5 e3d2 a5h5 c6b7) -0.17/6 5} 7. Nbd2 {(Nb1-d2
+Bf8-h6 Nd2-c4 Qb6-a6 a2-a4 Bh6xe3 Nc4xe3) +0.41/5 6} Qa5 {(b6a5 e4e5 f6d5
+d1d2 d6e5 f3d2) -0.14/6 5} 8. O-O {(O-O Qa5-c3 Be3-g5 Bc8-f5 e4xf5 Qc3xd3)
++0.39/5 6} Be6 {(c8e6 d1e1 b7b5 e4e5 c8e6 b3c4) -0.03/6 5} 9. Ng5 {(Nf3-g5
+Bf8-h6 f2-f4 Bh6-g7 Ng5xe6 f7xe6) +0.41/5 5} Nbd7 {(b8d7 g5e6 f7e6 d2c4
+a5b4) +0.02/5 5} 10. Nxe6 {(Ng5xe6 f7xe6 Nd2-c4 Qa5-c3 f2-f4) +0.50/5 8}
+fxe6 {(f7e6 d2c4 a5c7 d3g6 d6e5 g4g6) -0.14/6 5} 11. Nc4 {(Nd2-c4 Qa5-c7
+c2-c3 d6-d5 e4xd5 c6xd5) +0.38/5 5} Qc3 {(a5c3 e4e5 f6d5 d3g6 b4b5 d1h5)
+-0.34/6 5} 12. Qe1 {(Qd1-e1 Qc3xe1 Ra1xe1 Bf8-g7 f2-f4) +0.35/5 6} Qxe1
+{(c3e1 f1e1 f8h6 e4e5 h6e3 f1e1) -0.15/6 5} 13. Rfxe1 {(Rf1xe1 b7-b5 Nc4-d2
+Bf8-g7 c2-c4 O-O) +0.19/6 1} Kf7 {(e8f7 e4e5 f6d5 e4e5 f8g7 e5d6) -0.18/6
+5} 14. e5 {(e4-e5 Nf6-d5 e5xd6 Nd5xe3 f2xe3 e7xd6) +0.33/5 2} Ng4 {(f6g4
+h2h3 g4e3 f2f4 f8g7 f2e3) -0.13/6 5} 15. h3 {(h2-h3 Ng4xe3 Re1xe3 Bf8-g7
+e5xd6 Bg7xd4) +0.39/5 2} d5 {(d6d5 h3g4 d5c4 b3c4 a8c8) -0.21/5 5} 16. hxg4
+{(h3xg4 d5xc4 b3xc4 h5-h4 Ra1-b1 Nd7xe5 Rb1xb7 Ne5xg4) +0.51/6 1} dxc4
+{(d5c4 b3c4 h5g4 d3e2 a7a6 d3e4 e5c7) -0.33/7 5} 17. bxc4 {(b3xc4 h5xg4
+Ra1-b1 b7-b6 f2-f4 Kf7-g8) +0.46/6 2} hxg4 {(h5g4 a1b1 b7b6 d3e2 h8h6 e2g4
+g7e5) -0.34/7 5} 18. f4 {(f2-f4 Bf8-g7 Ra1-b1 Nd7-b6 a2-a3 Kf7-g8) +0.37/6
+1} gxf3 {(g4f3 g2f3 f8g7 a1b1 a8c8 b7c7 e5d3) -0.20/7 5} 19. gxf3 {(g2xf3
+Kf7-g8 Re1-b1 b7-b6 c2-c3 Bf8-g7 Be3-f4) +0.37/7 5} c5 {(c6c5 c2c3 f8h6
+e3h6 h8h6 e3h6 h5h6) -0.24/7 5} 20. dxc5 {(d4xc5 Nd7xe5 Bd3-e2 Bf8-h6
+Be3-d4 Bh6-f4 Bd4xe5 Bf4xe5) +0.39/7 7} Nxe5 {(d7e5 g1g2 f8g7 a1b1 e5c4
+e3h6 f3e1) -0.09/7 5} 21. Be2 {(Bd3-e2 Ne5-c6 Ra1-b1 Bf8-g7 a2-a4 b7-b6
+f3-f4 b6xc5 Be3xc5) +0.35/7 6} Bg7 {(f8g7 a1b1 b7b6 e1c1 g7c3 a1b1 e5c6)
+-0.13/7 6} 22. Rab1 {(Ra1-b1 Rh8-h3 Kg1-g2 Ra8-h8 Rb1xb7 Ne5xf3 Re1-b1)
++0.23/7 4} b6 {(b7b6 c5b6 a7b6 a2a3 a8b8 e2f3) -0.17/6 5} 23. f4 {(f3-f4
+Rh8-h3 Be3-f2 Ne5-f3+ Be2xf3 Rh3xf3 Re1-e4) +0.28/7 8} Nd7 {(e5d7 c5c6 d7c5
+e3c5 g7c3 c5b6) -0.23/6 5} 24. c6 {(c5-c6 Nd7-c5 Be2-f3 Rh8-h4 Bf3-e2
+Kf7-g8 c6-c7) +0.31/7 6} Nc5 {(d7c5 e2f3 g7c3 e1e2 d8h8 h1g1) -0.27/6 5}
+25. Rb5 {(Rb1-b5 Ra8-c8 Be3xc5 b6xc5 Rb5xc5 Rc8xc6) +0.26/6 1} e5 {(e6e5
+e1f1 e5f4 f1f4 c5e4 e3c5) -0.16/6 5} 26. Bxc5 {(Be3xc5 e5xf4 Re1-f1 e7-e5
+Bc5-d6 Ra8-c8 c2-c3 Rc8xc6) +1.15/7 3} bxc5 {(b6c5 f4e5 g7e5 e1f1 f7e6 g4f3
+h4c4) -0.08/7 5} 27. fxe5 {(f4xe5 Bg7xe5 Be2-d3 Be5-d4+ Kg1-f1 Rh8-h1+
+Kf1-e2) +0.24/7 1} Bxe5 {(g7e5 e2g4 e5d4 b5b7 e7e5 d5d7 g7e5 d5d4) -0.04/8
+5} 28. Bd3 {(Be2-d3 Be5-d4+ Kg1-f1 Kf7-f8 c6-c7 Rh8-h1+ Kf1-e2) +0.15/7 4}
+Rh5 {(h8h5 e1f1 f7g7 b5b7 h5g5 g1h1 e7e6) +0.01/7 5} 29. Rb7 {(Rb5-b7
+Be5-d6 a2-a4 Rh5-g5+ Kg1-f1 Kf7-g8 c2-c3) +0.17/7 7} Rg5+ {(h5g5 g1f1 f7g8
+f1e2 c8c6 b7e7 f7g8) +0.02/7 6} 30. Kf1 {(Kg1-f1 Ra8-c8 Re1-b1 Be5-d6
+Bd3-e4 Kf7-g8 Be4-g2) +0.10/7 2} Kg8 {(f7g8 b7e7 a8f8 f1e2 f7g8 f1e2 h5h2)
+0.00/7 5} 31. Rxe7 {(Rb7xe7 Ra8-f8+ Kf1-e2 Be5-g3 Re1-a1 Rf8-f6 Re7xa7
+Rf6xc6) +0.90/7 6} Rf8+ {(a8f8 f1e2 g5g2 e2d1 g6f5 e7a7 f8f7) -0.03/7 5}
+32. Ke2 {(Kf1-e2 Be5-c3 Re1-b1 a7-a5 Rb1-c1 Rf8-c8 Bd3-e4 Bc3-b2) +0.86/8
+5} Rg2+ {(g5g2 e2d1 f8b8 e7b7 b8b7 e7a7 e5g7) -0.05/7 5} 33. Kd1 {(Ke2-d1
+Be5-f4 Re1-e6 Rf8-c8 Re7xa7 Rg2-g1+ Re6-e1 Rg1xe1+ Kd1xe1 Rc8xc6) +0.88/7
+1} Bc3 {(e5c3 d3e4 g2d2 d1c1 g2e2 e5e2 g7c3) -0.16/7 5} 34. Rh1 {(Re1-h1
+a7-a5 Re7-e2 Rg2xe2 Kd1xe2 Rf8-c8 Bd3xg6 Rc8xc6) +0.85/7 3} Rb8 {(f8b8 e7b7
+b8b7 e7e8 f8b8 e7b7 g2e2) -0.11/7 5} 35. Rb7 {(Re7-b7 Rb8-c8 Rb7xa7 Bc3-g7
+c6-c7 g6-g5 Kd1-c1 Rc8xc7) +0.92/7 4} Rc8 {(b8c8 d3e4 g2d2 d1c1 b8b7 c6b7
+g2g4) -0.27/7 5} 36. Rxa7 {(Rb7xa7 Rc8xc6 Ra7-a8+ Kg8-g7 Ra8-a7+ Kg7-g8
+Bd3-e2) +0.95/7 3} Rxc6 {(c8c6 d3e4 c6d6 e4d5 c8c6 d1c1 g1f1) -0.18/7 5}
+37. Ra8+ {(Ra7-a8+ Kg8-f7 Rh1-h7+ Bc3-g7 Bd3-e2 Rg2-g1+ Kd1-d2) +0.98/7 2}
+Kg7 {(g8g7 d3e4 c6d6 e4d5 g8g7 a8a7 f7f6 d1c1) -0.21/8 5} 38. Ra7+
+{(Ra8-a7+ Kg7-f6 Kd1-c1 Rc6-b6 Rh1-d1 Rb6-b2 a2-a4 Rb2xc2+) +0.21/7 3} Kf8
+{(g7f8 a7a8 f8g7 d3e4 c6d6 d3e4 c6c7 d3g6) -0.18/8 5} 39. Ra8+ {(Ra7-a8+
+Kf8-f7 Rh1-h7+ Bc3-g7 Bd3-e2 Rg2-g1+ Kd1-d2) +0.98/7 2} Kg7 {(f8g7 d3e4
+c6d6 d1c1 g2g1 d1e2 c3g7) -0.13/7 5} 40. Ra7+ {(Ra8-a7+ Kg7-f6 Kd1-c1
+Rc6-b6 Rh1-d1 Rb6-b2 a2-a4 Rb2xc2+) +0.21/7 3} Kf8 {(g7f8 a7a8 f8g7 a8a7
+c6b6 d1c1 e1a5) -0.15/7 5} 41. Ra8+ {(Ra7-a8+ Kf8-f7 Rh1-h7+ Bc3-g7 Bd3-e2
+Rg2-g1+ Kd1-d2) +0.98/7 2} Kg7 {(f8g7 d3e4 c6d6 d1c1 g2g1 d3e4 c3g7)
+-0.13/7 5 3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Cassandre"]
+[Black "ChessNoviceR0.08"]
+[Result "0-1"]
+[BlackElo "1000"]
+[ECO "D00"]
+[Opening "Queen's Pawn"]
+[Time "04:06:49"]
+[Variation "2.e3"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "44"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 10} d5
+2. e3 {(e2-e3 e7-e6 Bc1-d2 Bc8-d7 Bf1-d3 Bf8-d6) 0.00/6 1} Nc6 3. Nc3
+{(Nb1-c3 Bc8-f5 Bf1-d3 Bf5xd3 c2xd3) +0.13/5 1} Nf6 4. Be2 {(Bf1-e2 e7-e5
+d4xe5 Nc6xe5 Bc1-d2) +0.11/5 3} Bf5 5. g4 {(g2-g4 Bf5-d7 Bc1-d2 e7-e5 g4-g5
+Nf6-e4) +0.02/6 4} Bg6 6. Bd2 {(Bc1-d2 e7-e5 d4xe5 Nc6xe5 Ke1-f1) +0.12/5
+1} Nb4 7. Rc1 {(Ra1-c1 e7-e6 g4-g5 Nf6-d7 Ng1-f3 Bf8-c5) +0.16/6 5} e6 8.
+a3 {(a2-a3 Nb4-c6 g4-g5 Nf6-e4 f2-f4 Ne4xc3 Bd2xc3) +0.16/5 2} Nc6 9. g5
+{(g4-g5 Nf6-d7 f2-f4 Bf8-d6 Ng1-f3) +0.18/5 1} Ne4 10. Nxe4 {(Nc3xe4 d5xe4
+f2-f4 Bf8-c5 Ke1-f1) +0.09/5 1} dxe4 11. f4 {(f2-f4 f7-f6 g5xf6 g7xf6
+Ke1-f1 Bf8-d6) 0.00/6 2} f6 12. gxf6 {(g5xf6 g7xf6 Be2-c4 Bg6-f5 Qd1-h5+
+e6-e5) +0.01/6 2} Qxf6 13. c4 {(c2-c4 Bf8-e7 Qd1-b3 O-O-O Ke1-f1) +0.07/5
+1} O-O-O 14. b4 {(b2-b4 Rd8xd4 e3xd4 Qf6xd4 Ng1-f3 Qd4xd2+) +0.07/5 1} Be7
+15. Qa4 {(Qd1-a4 Nc6xd4 e3xd4 Qf6xd4 Bd2-c3 Be7xb4 a3xb4 Qd4xg1+) +0.04/5
+1} a6 16. b5 {(b4-b5 a6xb5 c4xb5 Qf6-h4+ Ke1-f1) +0.07/5 2} Nxd4 17. exd4
+{(e3xd4 Qf6xd4 Bd2-b4 Be7-h4+ Ke1-f1 a6xb5) +0.04/6 3} Qxd4 18. Qa5
+{(Qa4-a5 Be7xa3 Rc1-d1 Ba3-d6 b5xa6 b7xa6 Qa5xa6+ Bd6xf4 Bd2xf4+ Qd4xg1+)
++0.03/6 3} Bh4+ 19. Kd1 {(Ke1-d1 e4-e3 Ng1-f3 Qd4xf4 c4-c5 e3xd2 Nf3xh4)
+-0.13/6 3} e3 20. Nf3 {(Ng1-f3 Qd4xf4 c4-c5 e3xd2 Rc1-c4 Bg6-e4 Nf3xh4)
+-0.11/6 7} Qe4 21. Rc3 {(Rc1-c3 Rd8xd2+ Nf3xd2 Qe4xh1+ Rc3xe3) -0.77/5 1}
+Qb1+ 22. Rc1 {(Rc3-c1 Qb1-b3+ Bd2xe3 Qb3xd1) -M500/6 1} Bc2# 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "ChessNoviceR0.08"]
+[Black "Ceruleanjs"]
+[Result "1-0"]
+[BlackElo "1241"]
+[ECO "A01"]
+[Opening "Nimzowitsch-Larsen Attack"]
+[Time "04:12:56"]
+[Variation "Modern Variation, 1...e5 2.Bb2 Nc6 3.e3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "65"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 Nf6 4. Bb5 Bd6 5. Nc3 a6 {(a7a6 b5c4 d6c5 d1f3
+d7c6 e4b7) +0.14/6 5} 6. Bxc6 dxc6 {(d7c6 d2d4 c8g4 d1d3 e5e4 h2h3 g4e6)
++0.14/7 5} 7. Nge2 h6 {(h7h6 d2d4 c8e6 a2a4 d6e5 d4e5) +0.14/6 6} 8. O-O
+Ke7 {(e8e7 d2d4 c8g4 d1d3 e5e4 d1d2) +0.25/6 6} 9. d4 e4 {(e5e4 a2a4 c8f5
+e2f4 e4f3) +0.24/5 6} 10. Qd2 Bf5 {(c8f5 a2a4 d6c5 e2f4) +0.24/4 6} 11. f3
+Qd7 {(d8d7 f3e4 f6e4 c3e4 f5e4 e3f4) +0.19/6 5} 12. h3 exf3 {(e4f3 f1f3
+d6c5 a2a4 b7b6) +0.31/5 5} 13. Rxf3 Ne4 {(f6e4 c3e4 f5e4 d2d3 e6e4) +0.33/5
+5} 14. Nxe4 Bxe4 {(f5e4 f3f2 f7f6 c2c4 d7e6 f3f2) +0.22/6 5} 15. Rff1 f6
+{(f7f6 c2c4 a6a5 g2g4 d7e6 c2c4) +0.24/6 5} 16. Nc3 Qe6 {(d7e6 a2a4 e7d7
+c3d5 c6d5 b2a3) +0.25/6 5} 17. Nxe4 Qxe4 {(e6e4 d2d3 e4e6 e3e4 e7d7 c2c4)
++0.23/6 5} 18. Qd3 Qe6 {(e4e6 e3e4 c6c5 f1f5 a6a5 f1f5) +0.16/6 5} 19. e4
+b6 {(b7b6 f1f5 c6c5 h3h4 c5d4 e4e5) +0.15/6 5} 20. Rad1 c5 {(c6c5 f1f5 c5d4
+c2c3 c7c5 f5f2) +0.21/6 5} 21. e5 fxe5 {(f6e5 d3g3 e7e8 d4e5 d6f8 b2d4)
+-0.11/6 5} 22. dxe5 Bxe5 {(d6e5 b2e5 h8d8 d3e2 e6c4) -0.44/5 5} 23. Bxe5
+Rad8 {(a8d8 d3g3 h8h7 d1d8 a8d8 g2g4) -0.64/6 5} 24. Qg3 Rh7 {(h8h7 d1e1
+d8d2 e5d6 d2d6 g3d3) -0.95/6 5} 25. Rde1 Rd2 {(d8d2 g3e3 d2g2 g1g2 d8d2
+e1e5) -1.43/6 5} 26. Bxg7 Rd6 {(d2d6 e1e6 e7e6 e6d6 e6d7 d6e6 d2c2) -3.35/7
+5} 27. Qg6 Kd8 {(e7d8 e1e6 d6e6 g7h6 e7d8 g7h6) -3.35/6 5} 28. Rxe6 Rh8
+{(h7h8 e6d6 c7d6 d6d5 c7c6 h7e4 c7c6) -5.16/7 5} 29. Rxd6+ Kc8 {(d8c8 g7h8
+h6h5 d6c6 c7b6 g6e6 a6a5) -6.44/7 5} 30. Bxh8 Kb7 {(c8b7 g6e4 b7b8 f1f8
+a6a5 c6c5 h6h5) -M499/7 5} 31. Qe4+ Kb8 {(b7b8 f1f8 b8a7 f8a8 b7b8 d6c6
+b7a7) -M498/7 5} 32. Rf8+ Ka7 {(b8a7 f8a8 c7c6 h6h7 b8a7 f8a8 b8a7) -M497/7
+5} 33. Qa8# 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Ceruleanjs"]
+[Black "Cassandre"]
+[Result "0-1"]
+[BlackElo "1200"]
+[ECO "A01"]
+[Opening "Nimzowitsch-Larsen Attack"]
+[Time "04:22:36"]
+[Variation "Classical Variation, 1...d5 2.Bb2"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "adjudication"]
+[PlyCount "95"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. b3 d5 {(d7-d5 Bc1-b2 Nb8-c6 e2-e3 Bc8-d7 Bf1-d3 e7-e5) +0.08/7 7} 2. Bb2
+Nc6 {(Nb8-c6 d2-d4 Bc8-g4 Nb1-d2 e7-e5 d4xe5 Bg4xe2) -0.04/6 3} 3. e3
+{(e2e3 e7e5 d2d4 g8f6 b2d4 f8b4) -0.22/6 5} Bd7 {(Bc8-d7 Ng1-f3 e7-e6
+Bf1-d3 Ng8-f6) +0.04/5 1} 4. Nc3 {(b1c3 e7e6 d2d4 f8d6 d2d4 d8f6) -0.13/6
+5} e6 {(e7-e6 d2-d4 Bf8-d6 Bf1-d3 Ng8-f6) +0.08/5 7} 5. d4 {(d2d4 f8d6 d1g4
+d8f6 g1f3) -0.06/5 6} Bd6 {(Bf8-d6 Bf1-d3 Ng8-f6 Ng1-f3) -0.02/4 2} 6. Nf3
+{(g1f3 d8f6 f1d3 g8h6 f1d3) -0.06/5 6} Nf6 {(Ng8-f6 Bf1-d3 O-O O-O) -0.02/4
+2} 7. Bd3 {(f1d3 a7a6 e3e4 a7a6 e1e2) -0.04/5 6} O-O {(O-O O-O a7-a5 a2-a4)
+-0.02/4 3} 8. a4 {(a2a4 g7g6 e1d2 g8g7) +0.05/4 6} h6 {(h7-h6 O-O g7-g5)
++0.01/3 1} 9. Nd2 {(f3d2 e6e5 d4e5 g7g6) +0.05/4 6} e5 {(e6-e5 Nc3-b5 e5xd4
+Nb5xd6 c7xd6 e3xd4) +0.06/4 1} 10. dxe5 {(d4e5 d6e5 f2f4 d7g4 d2f3) +0.01/5
+6} Nxe5 {(Nc6xe5 Bd3-e2 Ne5-c6 O-O Nc6-e5) +0.10/5 8} 11. Ke2 {(e1e2 c7c6
+a4a5 d7g4 f2f3 g4e6) -0.08/6 5} Nxd3 {(Ne5xd3 c2xd3 Bd7-g4+ f2-f3 Bg4-f5)
++0.20/5 7} 12. cxd3 {(c2d3 c7c6 d1c2 d7f5 d2f3 d8b6) -0.12/6 5} c5 {(c7-c5
+Ke2-f1 a7-a5 f2-f4 g7-g5) +0.15/5 9} 13. Nb5 {(c3b5 d7b5 a4b5 f8e8 d3d4
+e4d3) -0.08/6 6} Be7 {(Bd6-e7 Ke2-f1 a7-a6 f2-f4 a6xb5 Bb2xf6) +0.18/5 3}
+14. Qc2 {(d1c2 d8b6 b2f6 e7f6 d1c2 d8d5) 0.00/6 5} a6 {(a7-a6 Nb5-c3 d5-d4
+Nc3-e4 Nf6xe4 Nd2xe4) +0.23/5 15} 15. Na3 {(b5a3 d8c7 d3d4 e7d6 d4c5 c7c5)
+-0.01/6 5} b5 {(b7-b5 Ke2-f1 b5xa4 b3xa4 Bd7-e6) +0.28/5 24} 16. axb5
+{(a4b5 a6b5 d3d4 b5b4 d4c5) +0.02/5 5} axb5 {(a6xb5 g2-g4 b5-b4 Ke2-f1
+d5-d4) +0.31/5 4} 17. d4 {(d3d4 c5d4 e3d4 b5b4 a3b1) +0.01/5 5} b4 {(b5-b4
+Na3-b1 Ra8xa1 Bb2xa1 Qd8-a5) +0.54/5 2} 18. dxc5 {(d4c5 b4a3 b2a3 d7b5 e2f3
+d8c7) -0.20/6 5} bxa3 {(b4xa3 Bb2-d4 Bd7-e6 Ke2-f1 Nf6-d7 Bd4xg7) +1.13/5
+2} 19. Bxa3 {(b2a3 d8c7 b3b4 d7b5 e2f3 d8c7) -0.18/6 5} Qc8 {(Qd8-c8 Ke2-e1
+Bd7-b5 c5-c6 Be7-d6) +1.23/5 4} 20. e4 {(e3e4 d7b5 e2e3 c8e6 f2f3 a8a3)
+-0.22/6 5} Nxe4 {(Nf6xe4 Nd2xe4 d5xe4 Ke2-f1 f7-f5 Qc2xe4) +1.24/5 2} 21.
+Nxe4 {(d2e4 d7b5 e2e3 c8f5 h2g3 d5e4) -0.24/6 5} Bf5 {(Bd7-f5 Ke2-f1
+Qc8-a6+ Kf1-g1 d5xe4 Qc2xe4) +1.17/6 7} 22. f3 {(f2f3 c8e6 e2e3 a3a1 e3d4)
+-0.26/5 5} dxe4 {(d5xe4 f3xe4 Qc8-a6+ Ke2-d1 Bf5-e6) +1.19/5 2} 23. fxe4
+{(f3e4 c8e6 e2f3 f5g4 b3c4 c8d7) -0.24/6 5} Qe6 {(Qc8-e6 Ke2-f3 Bf5-g4+
+Kf3-f2 g7-g5 Kf2-g1) +1.04/6 1} 24. Kf3 {(e2f3 f5g4 f3e3 f5g4 e3d4 e4g2)
+-0.25/6 5} Qc6 {(Qe6-c6 Rh1-f1 Be7-f6 Ba3-b2 Ra8xa1 Rf1xa1) +1.05/6 2} 25.
+g4 {(g2g4 f5e6 a3b4 a3a1 a1c1 a3b3) -0.21/6 5} Be6 {(Bf5-e6 Kf3-g3 Qc6-c7+
+Kg3-h3 g7-g5 Ba3-b2) +1.09/6 2} 26. b4 {(b3b4 f8b8 h1d1 a8a1 b3b4 a8a3)
+-0.29/6 5} f5 {(f7-f5 g4xf5 Be6xf5 Qc2-a2+ Bf5-e6+) +1.25/5 1} 27. gxf5
+{(g4f5 e6f5 f3e3 b5c4 f3e3 b5b4) -0.17/6 5} Bxf5 {(Be6xf5 Kf3-e3 Be7-g5+
+Ke3-d4 Bf5-e6) +1.23/5 1} 28. Ke3 {(f3e3 f5e4 c2e4 e7g5 d4e3 f8f2 d4c3)
+-0.82/7 5} Bg5+ {(Be7-g5+ Ke3-e2 Bf5xe4 b4-b5 Be4xc2 b5xc6) +2.08/6 1} 29.
+Ke2 {(e3e2 f5e4 c2c4 e4d5 c4d4 c6b7 g1g5) -1.76/7 5} Qxe4+ {(Qc6xe4+ Qc2xe4
+Bf5xe4 Rh1-g1 Be4-c2 Ba3-b2) +2.01/6 1} 30. Qxe4 {(c2e4 f5e4 h1f1 g5f6 h1g1
+g8h8 e4c4 g8f7) -0.73/8 5} Bxe4 {(Bf5xe4 Rh1-g1 Be4-c2 Ba3-b2 Ra8-e8+
+Bb2-e5 Re8xe5+ Rg1xg5) +2.08/7 2} 31. Rhf1 {(h1f1 g5f6 a1a2 f6e5 f1f8 f6b2)
+-0.73/6 5} Rxf1 {(Rf8xf1 Ke2xf1 Be4-d3+ Kf1-f2 Bg5-f6 Ra1-d1 Bd3-c4)
++2.23/7 4} 32. Kxf1 {(e2f1 g5f6 a1e1 e4d3 f1g2 g5f6 e2f1 a2b2) -1.24/8 5}
+Bd3+ {(Be4-d3+ Kf1-g2 Bg5-f4 Kg2-h1 Bf4-e3 Ra1-d1 Bd3-c4) +2.25/7 4} 33.
+Kg1 {(f1g1 g5f6 a1a2 a3a1 g2f2 a6a2 a3c1 a8a2) -1.13/8 5} Bf6 {(Bg5-f6
+Ra1-e1 Bf6-d4+ Kg1-h1 Bd4xc5 b4xc5 Ra8xa3) +3.12/7 3} 34. Ra2 {(a1a2 d3c4
+a2d2 a3b3 d2d6 a3d3 g2g1 d3e4) -1.34/8 6} Bc4 {(Bd3-c4 Ra2-c2 Bf6-d4+
+Kg1-h1 Bc4-d5+ Rc2-g2 Bd5xg2+ Kh1xg2) +4.09/7 1} 35. Rc2 {(a2c2 f6d4 g1g2
+c4d5 g2f1 f6c3 f2g3 f6e5) -1.43/8 5} Bb3 {(Bc4-b3 Rc2-f2 Bf6-d4 Ba3-b2
+Bd4xf2+ Kg1xf2 g7-g5) +4.02/7 1} 36. Re2 {(c2e2 f6d4 g1g2 b3d5 g2f1 a8a3
+e1e3 h7g8) -1.36/8 6} Rxa3 {(Ra8xa3 Re2-e8+ Kg8-h7 Kg1-f1 Bb3-c4+ Kf1-g1
+Bf6-b2) +4.97/7 2} 37. Re8+ {(e2e8 g8f7 e8e4 b3d5 e4f4 f6d4 e2e8 c4e2 e1e8)
+-1.39/9 5} Kh7 {(Kg8-h7 h2-h3 Ra3-a4 Re8-b8 Bf6-d4+ Kg1-f1 Bd4-e3 Kf1-g1)
++4.91/8 1} 38. Re4 {(e8e4 b3d5 e4f4 a3b3 e8e4 a2h2 h4h5 h2h5) -1.43/8 5}
+Ra1+ {(Ra3-a1+ Kg1-f2 Ra1-a2+ Kf2-f1 Ra2xh2 Re4-g4 Kh7-g8 Rg4xg7+) +4.99/7
+3} 39. Kf2 {(g1f2 b3d5 e4g4 a1h1 g2f3 f6e5 f3e2 f7d5) -1.49/8 5} h5 {(h6-h5
+Re4-f4 Bb3-e6 Rf4-e4 Be6-d7 Re4-e1 Ra1-a2+) +5.04/7 6} 40. Rf4 {(e4f4 h7g8
+f4f5 g7g6 f2e3 a1a2 e2h2) -1.37/7 5} Kg8 {(Kh7-g8 h2-h4 Bb3-c2 Kf2-g2
+Bf6-e7 Rf4-f1 Ra1-a2) +5.15/7 7} 41. Re4 {(f4e4 b3f7 h2h3 a1a2 e4f4 g7g6
+e3e8) -1.39/7 5} Ba4 {(Bb3-a4 Re4-e6 Ba4-b5 Kf2-g2 Bf6-c3 Re6-g6 Bc3xb4
+Rg6xg7+) +5.12/7 5} 42. Re6 {(e4e6 a4b5 e6b6 f6h4 e4e6 b1a1 e6b6 c6d5)
+-1.37/8 5} Ra2+ {(Ra1-a2+ Kf2-f3 Bf6-c3 Re6-g6 Ba4-b3 Rg6-g2 Ra2xg2 Kf3xg2)
++5.10/7 6} 43. Kg1 {(f2g1 a4b5 e6b6 f6d4 d6b6 g8f7 f2f3 d4e5) -1.39/8 5}
+Bd4+ {(Bf6-d4+ Kg1-h1 Ra2-a1+ Kh1-g2 Ra1-g1+ Kg2-h3 Ba4-d7) +5.17/7 1} 44.
+Kf1 {(g1f1 a4b5 f1e1 d4c3 g2g3 a2h2 b7c7 b2b4) -1.62/8 5} Bb5+ {(Ba4-b5+
+Kf1-e1 Bd4-c3+ Ke1-d1 Ra2-a1+ Kd1-c2 Bc3xb4) +6.14/7 1} 45. Re2 {(e6e2 a2e2
+h2h4 e2b2 f1e1 b2b4 b4b5 c3b4) -3.29/8 5} Rxe2 {(Ra2xe2 h2-h4 Re2-b2+
+Kf1-e1 Rb2xb4 c5-c6 Bb5xc6 Ke1-f1) +12.09/8 1} 46. h3 {(h2h3 d4e3 h3h4 e2h2
+f1e1 d4c3 g2f1 e2e7) -M499/8 5} Be3 {(Bd4-e3 Kf1xe2 Bb5xe2) +M500/9 7} 47.
+c6 {(c5c6 e2h2 f1e1 h2h1 c7c8q h2h1 e1d1 c6f3 e1d1) -M497/9 5} Rh2+
+{(Re2-h2+ Kf1-e1 Rh2xh3 Ke1-d1 Bb5-d3 Kd1-c1 Be3xc1) +M500/9 3} 48. Ke1
+{(f1e1 h2h1 c6c7 h2h1 c6c7 h2h1 e1d1 c6f3 c6c7) -M496/9 5  Arena
+Adjudication} 0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "ChessNoviceR0.08"]
+[Black "Cassandre"]
+[Result "1-0"]
+[BlackElo "1200"]
+[ECO "D20"]
+[Opening "QGA"]
+[Time "04:31:07"]
+[Variation "3.e3"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "109"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 d5 {(d7-d5 Nb1-c3 Nb8-c6 Bc1-e3 Bc8-f5 Ng1-f3 Ng8-f6) 0.00/7 5} 2. c4
+dxc4 {(d5xc4 Ng1-f3 b7-b5 Nb1-a3 e7-e6 Na3xb5 Bc8-b7) +0.10/7 9} 3. e3 Qd5
+{(Qd8-d5 Qd1-d2 c7-c5 Qd2-a5 Nb8-a6 d4xc5 Na6xc5 Qa5xa7) +0.10/6 1} 4. Nc3
+Qc6 {(Qd5-c6 e3-e4 Qc6-a6 Bc1-f4 Ke8-d7 Bf1-d3) +0.39/6 2} 5. d5 Qa6
+{(Qc6-a6 Qd1-d4 b7-b5 Qd4-c5 c7-c6 d5xc6 Nb8xc6 Nc3xb5) +0.05/6 2} 6. Nf3
+Bg4 {(Bc8-g4 Qd1-c2 Bg4xf3 g2xf3 Qa6-f6 Bf1xc4 Qf6xf3) +0.52/6 2} 7. Qd4
+Bxf3 {(Bg4xf3 g2xf3 e7-e5 d5xe6/ep Bf8-c5) -0.07/5 1} 8. gxf3 b5 {(b7-b5
+b2-b3 c7-c5 Qd4xc5 e7-e6 Qc5-d4 e6xd5 Qd4xd5) -0.06/6 3} 9. b3 e6 {(e7-e6
+b3xc4 c7-c5 d5xc6/ep Nb8xc6) -0.05/5 1} 10. bxc4 c5 {(c7-c5 d5xc6/ep Nb8xc6
+c4xb5 Nc6xd4 b5xa6 Nd4xf3+) -0.04/5 3} 11. Qf4 b4 {(b5-b4 d5xe6 Qa6xe6
+Nc3-e4 Bf8-e7) -0.01/5 2} 12. Nb5 e5 {(e6-e5 Nb5-c7+ Ke8-d8 Qf4xe5 Qa6xc4)
+-0.12/5 2} 13. Qxe5+ Kd8 {(Ke8-d8 Nb5-c7 f7-f6 Nc7xa6 f6xe5 Na6xb8 Ra8xb8)
+-1.05/6 4} 14. Qc7+ Ke8 {(Kd8-e8 Qc7xb8+ Ra8xb8 Nb5-c7+ Ke8-d8 Nc7xa6
+Bf8-d6) -3.91/7 3} 15. Qf4 Kd8 {(Ke8-d8 Nb5-c7 Bf8-d6 Nc7xa6 Bd6xf4)
+-0.96/5 1} 16. Qc7+ Ke8 {(Kd8-e8 Qc7xb8+ Ra8xb8 Nb5-c7+ Ke8-d8 Nc7xa6
+Bf8-d6) -3.91/7 3} 17. Qxb8+ Rxb8 {(Ra8xb8 Nb5-c7+ Ke8-d8 Nc7xa6 Rb8-b6
+Na6xb4 c5xb4) -2.19/7 3} 18. Nc7+ Kd8 {(Ke8-d8 Nc7xa6 Rb8-b6 Na6xb4 Rb6xb4
+Bc1-d2 Rb4-b2 Ra1-c1 Rb2xa2) -1.34/8 1} 19. Nxa6 Rb6 {(Rb8-b6 Na6xc5 Bf8xc5
+Bc1-b2 Bc5-f8 Bb2-d4 Rb6-a6 Bf1-d3 Ra6xa2) -1.44/8 6} 20. Nxb4 cxb4 {(c5xb4
+e3-e4 Ng8-e7 Bc1-e3 Rb6-a6 Bf1-d3 Ne7xd5) -1.30/7 2} 21. Bb2 Ne7 {(Ng8-e7
+Bf1-d3 f7-f5 d5-d6 Rb6xd6 O-O-O) -1.29/6 1} 22. Bd3 Kc8 {(Kd8-c8 O-O f7-f5
+d5-d6 Rb6xd6 Ra1-d1) -1.31/6 6} 23. Rg1 Rd6 {(Rb6-d6 e3-e4 f7-f6 c4-c5
+Rd6-d7 Ke1-f1 Ne7xd5) -1.31/6 3} 24. Bd4 Rd7 {(Rd6-d7 Bd4-c5 a7-a5 Bc5xe7
+Rd7xe7 Ke1-f1 Re7xe3) -1.33/6 4} 25. Kd2 f6 {(f7-f6 Bd4-c5 Ne7-g6 Bc5xf8
+Ng6xf8 Kd2-c1 Rd7xd5) -1.21/6 3} 26. Rab1 a5 {(a7-a5 Rb1-b2 Kc8-c7 d5-d6+
+Rd7xd6 Kd2-c1) -1.28/6 13} 27. Bb6 Nxd5 {(Ne7xd5 Bb6xa5 Nd5xe3 f2xe3
+Rd7xd3+) -0.95/5 1} 28. cxd5 Rxd5 {(Rd7xd5 Kd2-e2 Kc8-b8 Bd3-c4 Rd5-e5
+Ke2-f1 Re5xe3) -2.11/6 4} 29. Rbc1+ Kb7 {(Kc8-b7 e3-e4 Rd5-d6 Bb6xa5 Bf8-e7
+Ba5xb4 Rd6xd3+) -1.99/6 1} 30. Bd4 Kb8 {(Kb7-b8 Bd3-c4 Rd5-h5 Rg1-g2 Rh5-h4
+Rg2-g4 Rh4xh2) -2.01/6 6} 31. Ba6 Bd6 {(Bf8-d6 Kd2-e1 Bd6xh2 Rg1-h1 Bh2-d6
+Bd4-b2) -1.79/6 5} 32. Rxg7 b3 {(b4-b3 a2xb3 Bd6-a3 Rc1-b1 Ba3-c5 Ba6-d3
+Rd5xd4) -1.89/6 3} 33. Rb7+ Ka8 {(Kb8-a8 Rb7-f7 Bd6-b4+ Kd2-e2 b3-b2
+Ba6-b7+ Ka8-b8 Bd4xb2 Kb8xb7) -2.07/8 16} 34. Rxb3 Rxd4+ {(Rd5xd4+ e3xd4
+Bd6-f4+ Kd2-d1 a5-a4 Rc1-a1 a4xb3 a2xb3 Bf4xh2) -2.08/6 5} 35. exd4 a4
+{(a5-a4 Rb3-b1 Bd6-f4+ Kd2-d1 Bf4xc1 Kd1xc1 Rh8-d8 Ba6-d3 Rd8xd4) -4.11/8
+10} 36. Re3 Bf4 {(Bd6-f4 Kd2-d1 Ka8-a7 Re3-e7+ Ka7xa6 Rc1-a1 Bf4xh2)
+-3.15/7 1} 37. Bb5 Rg8 {(Rh8-g8 Kd2-e2 Rg8-b8 Re3-c3 Bf4xc1 Bb5xa4) -3.01/6
+2} 38. Kd3 Bxe3 {(Bf4xe3 f2xe3 a4-a3 Rc1-c3 Rg8-d8 Rc3xa3+ Rd8xd4+) -4.97/7
+2} 39. Kxe3 a3 {(a4-a3 Rc1-c3 Ka8-b8 Rc3xa3 Rg8-d8 Bb5-d3 Rd8xd4) -4.94/7
+1} 40. Rc3 Rg2 {(Rg8-g2 Rc3xa3+ Ka8-b8 h2-h4 Rg2-h2 Bb5-d3 h7-h5 d4-d5
+Rh2xh4) -5.04/8 3} 41. Rxa3+ Kb8 {(Ka8-b8 Ra3-a6 Rg2xh2 Ra6xf6 Rh2-h3
+Rf6-f8+ Kb8-a7 Bb5-d3 Rh3xf3+) -5.15/8 1} 42. h3 Rg5 {(Rg2-g5 Ra3-b3 Kb8-a7
+Bb5-d3 Rg5-h5 h3-h4 Ka7-a8 Ke3-d2 Rh5xh4) -5.13/8 5} 43. Bd3 Rh5 {(Rg5-h5
+Ke3-e2 Rh5-h4 Ra3-b3+ Kb8-a8 Rb3-b6 Rh4xh3 Rb6xf6 Rh3xf3) -5.13/8 1} 44.
+Ra6 f5 {(f6-f5 Ra6-f6 f5-f4+ Rf6xf4 Rh5xh3 Rf4-f8+ Kb8-a7 d4-d5 Rh3xf3+)
+-5.19/8 2} 45. Bf1 Kc7 {(Kb8-c7 Ke3-f4 Kc7-b8 Ra6-f6 Rh5-h4+ Kf4xf5 Rh4xd4
+Bf1-e2) -5.83/8 6} 46. Kf4 Rh4+ {(Rh5-h4+ Kf4xf5 Rh4xd4 Ra6-h6 Rd4-d2
+Rh6xh7+ Kc7-b8 Bf1-c4 Rd2xa2) -5.85/8 4} 47. Ke5 h6 {(h7-h6 Ra6-f6 Kc7-b7
+Ke5xf5 Kb7-a7 Rf6-f8 Rh4xd4 Bf1-e2) -5.95/8 5} 48. f4 Rh5 {(Rh4-h5 Bf1-g2
+Kc7-d7 Ra6-f6 Rh5-h4 Ke5xf5 Kd7-c8 Kf5-e4 Rh4xf4+) -6.01/8 1} 49. d5 Kb8
+{(Kc7-b8 Ra6-f6 Rh5-h4 Bf1-e2 h6-h5 Ke5xf5 Rh4xh3 Kf5-e4) -6.03/8 6} 50. d6
+Kb7 {(Kb8-b7 Bf1-g2+ Kb7xa6 d6-d7 Ka6-b6 d7-d8Q+ Kb6-a7 Ke5-d4 Rh5xh3)
+-8.99/8 1} 51. d7 Kc7 {(Kb7-c7 Ke5-e6 Rh5xh3 Bf1xh3 h6-h5 Bh3xf5 h5-h4
+Ke6-d5 Kc7xd7) -9.99/8 2} 52. Ra7+ Kb8 {(Kc7-b8 d7-d8Q+ Rh5xh3 Qd8xb8)
+-M500/8 5} 53. d8=Q+ Kxa7 {(Kb8xa7 Qd8-c7+ Rh5xh3 Bf1xh3+ h6-h5 Qc7xa7)
+-M500/8 1} 54. Qc7+ Ka8 {(Ka7-a8 Bf1-g2+ Rh5xh3 Bg2xh3 h6-h5 Bh3-g2+ h5-h4
+Bg2xa8) -M500/9 2} 55. Bg2# 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "Ceruleanjs"]
+[Black "ChessNoviceR0.08"]
+[Result "1-0"]
+[BlackElo "1000"]
+[ECO "B05"]
+[Opening "Alekhine"]
+[Time "04:46:39"]
+[Variation "Modern, 5.Be2 Nc6"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "31"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 Bg4 5. Be2 Nc6 6. Bb5 {(e2b5 e7e6 b5c6
+b7c6 e2f3) +0.10/5 5} e6 7. Nc3 {(b1c3 f7f6 b5c6 b7c6 d1d3) +0.07/5 5} dxe5
+8. dxe5 {(d4e5 f8c5 b5c6 b7c6 d1d3) +0.05/5 5} Bb4 9. Bd2 {(c1d2 d5e7 d2e3
+g4f3) +0.05/4 5} O-O 10. Bxc6 {(b5c6 g4f3 g2f3 b7c6) +0.19/4 5} bxc6 11.
+Ne4 {(c3e4 b4d2 d1d2 b4d2 f3d2 f7f5) +0.12/6 5} Rb8 12. c3 {(c2c3 b4e7 c3c4
+b8b2 c4d5 b4e7) +0.14/6 5} Be7 13. Qc2 {(d1c2 g4f3 g2f3 f7f5 c3c4) +0.15/5
+5} Bxf3 14. gxf3 {(g2f3 f7f5 e5f6 d5f6 d2e3 f6e4 d2e3) +0.14/7 5} f5 15.
+exf6 {(e5f6 d5f6 e1e2 b8b7 d2e3 d5b4) +0.08/6 5} Nxf6 16. Be3 {(d2e3 f6e4
+f3e4 b8b7 f2f4 h7h6) +0.04/6 5 Black resigns} 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "Cassandre"]
+[Black "Ceruleanjs"]
+[Result "1-0"]
+[BlackElo "1241"]
+[ECO "B06"]
+[Opening "Modern"]
+[Time "04:50:43"]
+[Variation "1.e4 g6 2.d4 Bg7"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "adjudication"]
+[PlyCount "78"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 10} g6
+2. e4 {(e2-e4 d7-d5 e4xd5 Qd8xd5 Bc1-e3 Bc8-f5) +0.11/6 2} Bg7 3. Be3
+{(Bc1-e3 d7-d5 Bf1-d3 e7-e5 d4xe5 d5xe4) +0.17/5 1} e6 {(e7e6 b1c3 d7d5
+e4d5 e6d5 f1b5) -0.21/6 5} 4. Nf3 {(Ng1-f3 c7-c5 Bf1-e2 d7-d5 e4-e5 c5xd4
+Qd1xd4) +0.25/5 1} d5 {(d7d5 b1c3 d5e4 f1b5 d8d5 c4b3) -0.23/6 5} 5. Nc3
+{(Nb1-c3 c7-c5 d4xc5 Bg7xc3+ b2xc3 d5xe4) +0.21/5 1} a6 {(a7a6 e4d5 e6d5
+f3e5 b8c6 f1b5) -0.18/6 5} 6. Bd3 {(Bf1-d3 d5xe4 Nc3xe4 Ng8-f6 Ne4xf6+
+Qd8xf6) +0.30/5 3} Nc6 {(b8c6 e4e5 d8e7 a2a3 h7h5 e4d3) -0.14/6 5} 7. O-O
+{(O-O d5xe4 Bd3xe4 Ng8-e7 Be4xc6+ b7xc6) +0.22/5 4} h5 {(h7h5 e4e5 d8e7
+d1e2 d6b4) +0.01/5 5} 8. Bg5 {(Be3-g5 Ng8-e7 e4xd5 e6xd5 Bg5-e3) +0.26/5 5}
+Qd6 {(d8d6 d1e1 g8e7 e4d5 e6d5 f6d8) +0.06/6 5} 9. Qe1 {(Qd1-e1 Nc6xd4
+e4xd5 c7-c5 Nf3xd4 c5xd4) +0.21/5 7} Nxd4 {(c6d4 e4d5 d4f3 g2f3 g7e5 e1e4)
++0.14/6 5} 10. Nxd4 {(Nf3xd4 Bg7xd4 e4xd5 Ke8-f8 d5xe6 Bd4xc3 Qe1xc3
+Bc8xe6) +0.06/5 7} Bxd4 {(g7d4 e4d5 g8e7 d3c4 c3e5 d5e6) +0.13/6 5} 11.
+exd5 {(e4xd5 Bd4-e5 Bg5-e3 Be5xh2+ f2-f4) -0.37/5 3} Ne7 {(g8e7 d3c4 d6b4
+c4b3 e6e5) +0.15/5 5} 12. Bxe7 {(Bg5xe7 Qd6xe7 Qe1-d2 e6xd5 Bd3xg6 f7xg6
+Qd2xd4) +0.07/5 5} Kxe7 {(e8e7 e1d2 d4e5 f2f4 e5d4 e1d2) +0.25/6 5} 13. Bc4
+{(Bd3-c4 Ke7-f8 d5xe6 Bc8xe6 Nc3-e4) +0.05/5 3} Qc5 {(d6c5 c4b3 c8d7 e1e4
+d4c3) +0.36/5 5} 14. Bb3 {(Bc4-b3 Ke7-f8 Nc3-a4 Qc5-a7 c2-c3) +0.11/5 2}
+Bd7 {(c8d7 d5e6 f7e6 e1d2 c3b2 d5c3) +0.28/6 5} 15. Ne4 {(Nc3-e4 Qc5-b6
+d5xe6 f7xe6 c2-c3 Bd4-g7) +0.04/6 6} Qb6 {(c5b6 d5e6 f7e6 a2b3 b6a5 a2b3)
++0.30/6 5} 16. dxe6 {(d5xe6 f7xe6 c2-c3 Bd4-g7 g2-g3) +0.06/5 1} fxe6
+{(f7e6 e4c3 b6c5 c3d5 e7f7) +0.32/5 5} 17. c3 {(c2-c3 Bd4-g7 Qe1-d2 Ke7-e8
+Bb3-c4 c7-c5) 0.00/6 3} Bb5 {(d7b5 c3d4 b5f1 e1d2 a8a6 e1e4) +0.21/6 5} 18.
+cxd4 {(c3xd4 Bb5xf1 Qe1xf1 Qb6xd4 Qf1-b1 c7-c5) +0.15/6 2} Bxf1 {(b5f1 e1f1
+b6d4 f1c4 b5f1 f1d3) +0.10/6 5} 19. Qxf1 {(Qe1xf1 Qb6xd4 Qf1-c4 Qd4-b6
+a2-a4 Ke7-f8) +0.11/6 2} Rad8 {(a8d8 e4g5 d8d4 f1e2 d4d6 f1d3) +0.04/6 5}
+20. Ng5 {(Ne4-g5 Qb6xd4 Bb3xe6 Qd4xb2 Ra1-b1 Qb2-d2) +0.22/6 2} Rxd4 {(d8d4
+a1e1 d4d6 e6d4 b3d1 f1d1) -0.12/6 5} 21. Re1 {(Ra1-e1 Rd4-d6 Re1xe6+ Rd6xe6
+Bb3xe6 Qb6xb2) +0.22/6 2} Rd6 {(d4d6 g5e6 e7f6 f1c4 e7e6 f1c4) -0.17/6 5}
+22. Bc4 {(Bb3-c4 Ke7-e8 Ng5-e4 Rd6-d4 b2-b3) +0.25/5 1} Qxb2 {(b6b2 g5e6
+e7d7 f1e2 b2c3 g5e6) +0.16/6 5} 23. Nxe6 {(Ng5xe6 b7-b5 Re1-e2 Qb2-a3
+Ne6xc7+ Qa3xa2) +0.18/6 3} Kd7 {(e7d7 e1b1 b2e5 e1b1 e5e1 d5b4 h6h8)
++0.05/7 5} 24. Nc5+ {(Ne6-c5+ Kd7-c8 Nc5-e4 Qb2-b4 f2-f4) +0.29/5 1} Kc6
+{(d7c6 c5d3 b2f6 d3e5 b7b5 e1b1 d6d4) -0.15/7 5} 25. Rb1 {(Re1-b1 Qb2-c2
+Nc5xb7 Rd6-d2 Bc4xa6 Qc2xa2) +1.09/6 1} Qe5 {(b2e5 c5b7 d6d4 c4f7 d4a4 c2c1
+c5b4) -0.17/7 5} 26. Nxb7 {(Nc5xb7 Rd6-d4 Bc4xa6 Qe5-d5 Rb1-a1 Kc6-d7
+Ra1-b1 Qd5xa2) +1.06/7 8} Rd4 {(d6d4 c4a6 h8a8 f1b5 c6b6 f7h6) -0.26/6 5}
+27. Qc1 {(Qf1-c1 Kc6-d7 Bc4xa6 Qe5-d5 Rb1-a1 Kd7-c8 Nb7-c5+ Qd5xa2) +1.02/7
+16} Kd7 {(c6d7 c4a6 c7c6 c1c5 h8e8 c1f4) -0.27/6 5} 28. a3 {(a2-a3 Kd7-c8
+Bc4xa6 Rd4-a4 Rb1-b5 Ra4xa3) +0.97/6 2} Ra8 {(h8a8 c4a6 c7c6 g2g3 c7c6
+c1d2) -0.22/6 5} 29. Bf1 {(Bc4-f1 g6-g5 Bf1xa6 Kd7-c8 Rb1-b5 Qe5xh2+)
++0.96/6 2} Rh4 {(d4h4 b7c5 d7d6 g2g3 h4g4 f1d3) -0.14/6 5} 30. g3 {(g2-g3
+Rh4-d4 Bf1-g2 Ra8-f8 Nb7-c5+ Kd7-c8 Nc5xa6 Qe5xg3) +1.08/7 14} Rd4 {(h4d4
+f1g2 a8g8 c1c5 d7e7 f1c4) -0.25/6 6} 31. Bg2 {(Bf1-g2 Qe5-f5 Nb7-d6 Qf5-d3
+Bg2xa8 Qd3xb1) +1.13/6 2} Rf8 {(a8f8 b7c5 d7c8 c1c6 f8f7 c6a6) -0.30/6 5}
+32. Qe3 {(Qc1-e3 Qe5-f6 Rb1-a1 Kd7-c8 Ra1-b1 Kc8-b8) +1.08/6 2} Re8 {(f8e8
+e3f3 d7c8 g2h3 f8e8 b1c1) -0.20/6 5} 33. Bh3+ {(Bg2-h3+ Kd7-c6 Qe3xe5
+Re8xe5 Bh3-g2+ Kc6-d7 f2-f3) +1.26/7 12} Kc6 {(d7c6 h3g2 c6d7 g2h3 d7c6
+e3b3) -0.27/6 5} 34. Qc1+ {(Qe3-c1+ Kc6-d5 Qc1-c5+ Kd5-e4 Rb1-e1+ Ke4-d3
+Re1xe5 Re8xe5) +6.37/7 6} Kd5 {(c6d5 c1c5 d5e4 b1e1 e8e5 h3g2 d5e4 c5a6)
+-2.75/8 5} 35. Qc5+ {(Qc1-c5+ Kd5-e4 Rb1-e1+ Ke4-f3 Re1xe5 Rd4-d1+ Bh3-f1
+Re8xe5) +6.37/7 7} Ke4 {(d5e4 b1e1 e4f3 e1e5 d5e4 b1e1 e4f3) -2.79/7 5} 36.
+Re1+ {(Rb1-e1+ Ke4-f3 Qc5-c3+ Qe5-e3 f2xe3 Re8xe3 Re1xe3+ Kf3xe3) +10.37/7
+4} Kf3 {(e4f3 e1e5 e8e5 c5e5 e4f3 e5f4) -2.85/6 5} 37. Qc3+ {(Qc5-c3+
+Rd4-d3 Qc3xd3+ Qe5-e3 f2xe3 Re8-b8 Nb7-c5 Kf3xg3) +15.31/7 4} Rd3 {(d4d3
+e1e5 e8d8 h3g2 f3g4 h3g2 d4d3 h3g2) -M499/8 5} 38. Qxd3+ {(Qc3xd3+ Kf3xf2+
+Kg1xf2) +M500/7 3} Qe3 {(e5e3 f2e3 e8e3 e1e3 a1a1 f2e3 e8e3 f2e3) -M498/8
+5} 39. fxe3 {(f2xe3 Kf3xe3 Re1xe3) +M500/8 1} Re4 {(e8e4 e1f1 e4g4 e3e4
+g4g3 h2g3 f3e4 b7c5) -M497/8 5  Arena Adjudication} 1-0
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "10"]
+[White "Cassandre"]
+[Black "ChessNoviceR0.08"]
+[Result "0-1"]
+[BlackElo "1000"]
+[ECO "A45"]
+[Opening "Indian"]
+[Time "04:57:51"]
+[Variation "2.e3"]
+[WhiteElo "1200"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "56"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. d4 {(d2-d4 e7-e5 d4xe5 Nb8-c6 Nb1-c3 a7-a5 Bc1-e3 Nc6xe5) +0.10/7 16}
+Nf6 2. e3 {(e2-e3 d7-d5 Bf1-d3 Bc8-d7 Bc1-d2 e7-e5) +0.03/6 2} Nc6 3. Nf3
+{(Ng1-f3 d7-d5 Bc1-d2 Bc8-f5 Bf1-d3) +0.14/5 2} d5 4. Bd3 {(Bf1-d3 Bc8-g4
+h2-h3 Bg4xf3 g2xf3) +0.10/5 1} Bg4 5. Bd2 {(Bc1-d2 e7-e5 d4xe5 Bg4xf3 g2xf3
+Nc6xe5) +0.06/5 1} e5 6. dxe5 {(d4xe5 Nc6xe5 h2-h3 Nf6-e4 h3xg4 Ne4xd2)
++0.04/5 2} Nxe5 7. Nc3 {(Nb1-c3 Bf8-c5 Ke1-f1 c7-c6 Bd3-e2) 0.00/5 1} Bxf3
+8. gxf3 {(g2xf3 Ne5xd3+ c2xd3 Bf8-c5 O-O O-O) +0.01/6 3} Bc5 9. O-O {(O-O
+O-O f3-f4 Ne5xd3 c2xd3) +0.04/5 1} O-O 10. f4 {(f3-f4 Ne5xd3 c2xd3 c7-c6
+a2-a4 a7-a5) +0.01/6 5} Nxd3 11. cxd3 {(c2xd3 a7-a5 d3-d4 Bc5-d6 f2-f3
+c7-c5) +0.03/6 3} Qd7 12. d4 {(d3-d4 Bc5-d6 a2-a4 c7-c5 f2-f3) +0.07/5 1}
+Bb4 13. f3 {(f2-f3 Bb4-e7 a2-a3 c7-c5 b2-b4 Nf6-e4) +0.07/6 2} Rfe8 14. Qb3
+{(Qd1-b3 c7-c5 a2-a3 Bb4xc3 b2xc3 Nf6-e4) +0.11/6 3} c5 15. a3 {(a2-a3
+Bb4xc3 b2xc3 c5-c4 Qb3-b1) +0.13/5 1} Ba5 16. dxc5 {(d4xc5 Qd7-c6 f4-f5
+Ba5-c7 h2-h4 Qc6xc5) +0.16/5 1} Rac8 17. Qc2 {(Qb3-c2 Ba5xc3 b2xc3 a7-a5
+c3-c4 Rc8xc5) +0.15/5 2} d4 18. exd4 {(e3xd4 Qd7xd4+ Kg1-h1 Ba5xc3 b2xc3
+Qd4xc5) +0.10/5 1} Qxd4+ 19. Rf2 {(Rf1-f2 Rc8xc5 b2-b4 Ba5xb4 a3xb4 Qd4xd2
+Ra1xa7) +0.13/6 7} Rxc5 20. Qb3 {(Qc2-b3 b7-b5 Ra1-d1 g7-g6 Bd2-c1) +0.04/5
+4} Bb6 21. Ne4 {(Nc3-e4 Nf6xe4 f3xe4 Qd4xe4 h2-h4 Qe4-c2) -0.86/6 7} Nxe4
+22. Be3 {(Bd2-e3 Qd4-c4 Qb3xc4 Rc5xc4 Be3xb6 Ne4xf2 Bb6xf2) -1.85/6 3} Qc4
+23. Qb4 {(Qb3-b4 Ne4xf2 Be3xf2 Rc5-c6 Qb4xc4 Rc6xc4 Bf2xb6) -1.85/6 1} Nxf2
+24. Bxc5 {(Be3xc5 Nf2-h3+ Kg1-g2 Nh3xf4+ Kg2-g1 Qc4xb4 a3xb4) -3.91/7 2}
+Qxc5 25. Qa4 {(Qb4-a4 Nf2-d3+ Kg1-h1 Re8-e1+ Ra1xe1 Nd3xe1 Qa4xa7) -4.98/7
+1} Nd3+ 26. Kg2 {(Kg1-g2 Qc5-f2+ Kg2-h3 Qf2xf3+ Kh3-h4 Re8-e2 Qa4xa7)
+-6.21/7 1} Qf2+ 27. Kh3 {(Kg2-h3 Qf2xf3+ Qa4xa7 Nd3xb2+ Qa7xb6 Qf3xh3)
+-M500/8 5} Qxf3+ 28. Kh4 {(Kh3-h4 Bb6-f2+ Qa4xa7 Bf2xh4) -M500/8 18} Bd8#
+0-1
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "10"]
+[White "ChessNoviceR0.08"]
+[Black "Ceruleanjs"]
+[Result "1/2-1/2"]
+[BlackElo "1241"]
+[ECO "E67"]
+[Opening "King's Indian"]
+[Time "05:06:02"]
+[Variation "Fianchetto, Classical Variation"]
+[WhiteElo "1000"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "91"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. c4 Nf6 2. g3 g6 3. Nc3 Bg7 4. Nf3 O-O 5. d4 d6 6. Bg2 Nbd7 7. O-O e5 8.
+Bg5 c6 {(c7c6 e2e4 d8a5 a2a4 f8e8) -0.10/5 6} 9. e4 exd4 {(e5d4 f3d4 d7e5
+d1b3 c6c5 g5f6) -0.08/6 5} 10. Qxd4 h6 {(h7h6 g5f6 d8f6 d4d2 d7c5) -0.07/5
+5} 11. Bxf6 Qxf6 {(d8f6 d4f6 g7f6 f1e1 d7e5 d4f6) 0.00/6 5} 12. Qe3 Nb6
+{(d7b6 f3d2 c8e6 c4c5 b6c4 f3d2) +0.11/6 5} 13. Nd2 Qd4 {(f6d4 f1e1 c8e6
+e3d4 g7d4) +0.16/5 5} 14. Qxd4 Bxd4 {(g7d4 f1c1 c8e6 b2b3 c8e6 d2c4 h6h5)
++0.22/7 5} 15. Rac1 Be6 {(c8e6 b2b3 d4c3 c1c3 c8e6) +0.24/5 5} 16. b3 Rfe8
+{(f8e8 d2f3 d4c3 c1c3 a7a6 f2f4) +0.15/6 5} 17. Nf3 Bxc3 {(d4c3 c1c3 e6g4
+f3d4 c6c5 c1c3) +0.14/6 5} 18. Rxc3 Bg4 {(e6g4 f3d4 h6h5 f2f3 a7a6 d4b5)
++0.10/6 5} 19. Re1 Bxf3 {(g4f3 g2f3 e8e5 h2h3 a8e8 d3d2) +0.15/6 5} 20.
+Bxf3 Rad8 {(a8d8 e1d1 h6h5 c4c5 a8d8 h2h4) +0.10/6 5} 21. Rd1 Re5 {(e8e5
+c4c5 b6c8 h2h4 f7f5 c3d3) +0.04/6 5} 22. c5 Nc8 {(b6c8 f3g2 a7a6 c3d3 b6c8
+c3d3) -0.01/6 5} 23. Rc4 d5 {(d6d5 e4d5 c6d5 c4e4 a7a6 c4e4) +0.04/6 5} 24.
+Rcd4 Ne7 {(c8e7 h2h4 f7f5 f3d5 c8e7 f3d5) +0.08/6 5} 25. Bg2 g5 {(g6g5 f2f4
+g5f4 g3f4 g6g5 d5d6) +0.01/6 5} 26. f4 gxf4 {(g5f4 g3f4 e5h5 d4b4 d8d7
+e4e5) -0.02/6 5} 27. gxf4 Rh5 {(e5h5 d1d2 a7a6 g2d5 h5h3 f4e5) -0.04/6 5}
+28. Ra4 a6 {(a7a6 g2f3 h5h4 e4d5 d8d7 a4e4 h5g5) +0.01/7 5} 29. Rb4 Rd7
+{(d8d7 g2f3 a6a5 b4b7 h5d5 g2f3) +0.02/6 5} 30. h3 Ng6 {(e7g6 e4d5 c6d5
+g2f3 d5d4 d1e1) +0.09/6 5} 31. exd5 cxd5 {(c6d5 b4d4 d7e7 g2d5 h5h3 g2d5)
++0.09/6 5} 32. Rbd4 Re7 {(d7e7 g2d5 h5h3 d5g2 h3c3 f1e1) +0.09/6 5} 33. Kf2
+Rh4 {(h5h4 f2g3 e7e3 d4d5 e3c3 f2g3 f4d5) +0.09/7 5} 34. f5 Rf4+ {(h4f4
+f2g1 f4f5 d4d5 f5d5 g2d5 f3c3) +0.19/7 5} 35. Rxf4 Nxf4 {(g6f4 f2f3 f4g2
+f3g2 e7e5 g2d5 g6f4 d1d5) +0.16/8 5} 36. f6 Re2+ {(e7e2 f2f3 e2e4 f3g3 f4g2
+f2f3 d5d4) +0.17/7 5} 37. Kf3 Rxg2 {(e2g2 f3f4 g2a2 d1d5 a2f2 d1d5 g2f4
+e5d5) +0.15/8 5} 38. Kxf4 Rxa2 {(g2a2 d1d5 a2f2 f4e5 g8h7 d8d7 g2f2 d5d8
+a2d2) +0.15/9 5} 39. Rxd5 Rf2+ {(a2f2 f4e4 f2f6 d5d8 g8g7 d7f7 f2e2 b7b8
+c1c5) +0.18/9 5} 40. Ke5 Rf3 {(f2f3 d5d8 g8h7 d8f8 f3e3 f8f7 e3b3 f8f7
+h7g8) +0.16/9 5} 41. Rd8+ Kh7 {(g8h7 d8d7 f3e3 e5f5 g8h7 d8f8 b3h3 d2g2
+h3b3 d7f7) +0.10/10 5} 42. Rd7 Re3+ {(f3e3 e5f5 e3f3 b7f7 f3e3 e5f4 h7h8
+a8a6 h3b3) +0.10/9 5} 43. Kf5 Rf3+ {(e3f3 f5e5 f3e3 b7b8 e3f3 b7b8 b3h3
+b4c4 b1b3) +0.10/9 5} 44. Ke5 Re3+ {(f3e3 e5f5 e3f3 f5e5 e3h3 b7b8 g8h7
+b7a7 h7g8) +0.10/9 6} 45. Kf5 Rf3+ {(e3f3 f5e5 f3e3 b7f7 e3f3 f7g7 b3h3
+g7g6 g7g5 f5e6) +0.10/10 5} 46. Ke5 {3-fold repetition} 1/2-1/2
+
+[Event "12-29-2026-C"]
+[Site "COREPF3JMCRQ"]
+[Date "2026.12.30"]
+[Round "10"]
+[White "Ceruleanjs"]
+[Black "Cassandre"]
+[Result "1/2-1/2"]
+[BlackElo "1200"]
+[ECO "A15"]
+[Opening "English"]
+[Time "05:19:59"]
+[Variation "Anglo-Indian, 2.g3"]
+[WhiteElo "1241"]
+[TimeControl "0+15"]
+[Termination "normal"]
+[PlyCount "37"]
+[WhiteType "program"]
+[BlackType "program"]
+
+1. c4 Nf6 {(Ng8-f6 e2-e3 d7-d5 c4xd5 a7-a6 Bf1-d3 Nf6xd5) -0.05/6 1} 2. g3
+d5 {(d7-d5 d2-d3 Bc8-f5 Bc1-e3 e7-e5 Bf1-g2) +0.04/6 1} 3. Nf3 {(g1f3 d5c4
+e2e3 d8d5 b1c3 f8b4 d2d4) -0.20/7 5} Bf5 {(Bc8-f5 c4xd5 Nf6xd5 d2-d4 Nb8-c6
+Bc1-e3) +0.05/6 1} 4. Qb3 {(d1b3 d5c4 b3b7 d8d5 b3b7 e4f3) -0.21/6 5} dxc4
+{(d5xc4 Qb3xc4 Nb8-c6 Bf1-h3 e7-e6 Bh3xf5 e6xf5) +0.24/5 2} 5. Qxb7 {(b3b7
+f5e4 b7b5 c7c6 b5c4 c7c6) -0.15/6 5} Nbd7 {(Nb8-d7 Qb7-c6 Bf5-e6 e2-e4
+Be6-g4) +0.15/5 1} 6. Nc3 {(b1c3 e7e5 b7c6 f8d6 d2d3 e7e6) -0.09/6 5} Bg4
+{(Bf5-g4 Nc3-b5 Bg4xf3 e2xf3 Nd7-c5 Nb5xc7+ Qd8xd2+ Bc1xd2+ Nc5xb7) -0.06/5
+3} 7. h3 {(h2h3 a8b8 b7c6 g4e6 c3b5 d7c5) +0.13/6 5} Bxf3 {(Bg4xf3 e2xf3
+Nd7-b6 b2-b3 c4xb3 a2xb3) -0.03/5 1} 8. exf3 {(e2f3 a8b8 b7a7 d7e5 f3f4
+e5f3) +0.19/6 5} a5 {(a7-a5 Bf1xc4 Ra8-b8 Qb7-a6 Nd7-e5 O-O Ne5xc4 Qa6xc4
+Rb8xb2) -0.14/6 2} 9. Bxc4 {(f1c4 e7e5 b7b3 d8e7 b5c7 d8a8) +0.34/6 5} e6
+{(e7-e6 Bc4-b5 Bf8-c5 d2-d3 Nf6-d5 Nc3xd5 e6xd5) -0.83/6 16} 10. d4 {(d2d4
+a8b8 b7c6 f8d6 d4c5 d7b6) +0.36/6 5} Rb8 {(Ra8-b8 Qb7-a6 Nd7-b6 Bc1-e3
+Nb6xc4 Qa6xc4 Qd8xd4) -0.17/5 1} 11. Qa6 {(b7a6 f8b4 c1f4 c7c5 a6a7 c7c5)
++0.31/6 6} c5 {(c7-c5 d4xc5 Nd7xc5 Bc4-b5+ Bf8-d6) -0.81/5 1} 12. dxc5
+{(d4c5 f8c5 c4b5 f6d5 c1f4 d5f4) +0.26/6 5} Bxc5 {(Bf8xc5 Bc4-f1 Nd7-e5
+Ke1-e2 O-O) -0.53/5 1} 13. Bb5 {(c4b5 e8e7 c1f4 e6e5 c4b5 e8d7) +0.26/6 5}
+O-O {(O-O Bb5xd7 Nf6xd7 Ra1-b1 Nd7-e5) -0.68/5 2} 14. Ke2 {(e1e2 b8a8 a6c6
+a8c8 c6b7 b5b8) +0.35/6 5} Ne5 {(Nd7-e5 Ra1-b1 Rb8-a8 Rh1-d1 Qd8xd1+ Nc3xd1
+Ra8xa6 Bb5xa6) -0.43/5 1} 15. Bg5 {(c1g5 d8c8 a6c8 e5d3 a2a3) +0.38/5 5}
+Ra8 {(Rb8-a8 Qa6-b7 Ra8-a7 Bg5xf6 Ra7xb7 Bf6xd8 Rb7xb5) -0.63/5 3} 16. Qb7
+{(a6b7 a8a7 g5f6 a7b7 a6b7 d8a8) +0.12/6 5} Rb8 {(Ra8-b8 Bg5xf6 g7xf6
+Qb7-e4 h7-h5) -0.66/5 2} 17. Qa6 {(b7a6 d8c8 a6c8 f8c8 a2a3) +0.38/5 5} Ra8
+{(Rb8-a8 Qa6-b7 Ra8-a7 Bg5xf6 Ra7xb7 Bf6xd8 Rb7xb5) -0.63/5 3} 18. Qb7
+{(a6b7 a8a7 g5f6 d8a8 e2d1) +0.12/5 5} Rb8 {(Ra8-b8 Bg5xf6 g7xf6 Qb7-e4
+h7-h5) -0.66/5 3} 19. Qa6 {(b7a6 d8c8 a6c8 f8c8 a2a3) +0.38/5 5 3-fold
+repetition} 1/2-1/2
+

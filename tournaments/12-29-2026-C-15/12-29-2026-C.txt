@@ -1,0 +1,14 @@
+   Engine           Score          Ch         Ce         Ca    S-B
+1: ChessNoviceR0.08 13.0/20 ·········· ===0=0=10= 1111==1111  100.50
+2: Ceruleanjs       10.5/20 ===1=1=01= ·········· ====1==00=  107.25
+3: Cassandre        6.5/20  0000==0000 ====0==11= ··········   70.75
+
+30 games played / Tournament is finished
+Name of the tournament: 12-29-2026-C
+Site/ Country: COREPF3JMCRQ, United States
+Level: 15 Seconds
+Hardware: AMD Ryzen 5 PRO 5650U with Radeon Graphics with 14.8 GB Memory
+Operating system: Windows 10 Enterprise Professional (Build 9200) 64 bit
+PGN-File: C:\Users\52207175\Downloads\arena_3.5.1\Tournaments\12-29-2026-C.pgn
+Website: 
+E-Mail Address: 
