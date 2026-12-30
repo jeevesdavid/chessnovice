@@ -67,16 +67,15 @@ public class EngineTest extends TestCase{
 	
 	public void testMateSearch()
 	{
+		// Only legal move for White is h7h8 (gets mated later, should not resign with null)
 		Engine.setPly(6);
 		Engine.setBoard("8/4k2K/8/6q1/8/8/8/8 w - - 35 37");
-		System.out.println(System.lineSeparator()+Engine.getBoard().toString());		
-		System.out.println(Engine.getBoard().getValidMoves());
 		Engine.go(-1);
-		System.out.println("Best move is "+Engine.getBestMove());
-		assertEquals(null, Engine.getBestMove());
-		
-		
-		 
+		Move move = Engine.getBestMove();
+		assertNotNull("White has a legal move (h7h8) and should not return null", move);
+		assertEquals("h7h8", move.getMoveString());
+		assertTrue("Expected forced-loss mate score",
+				Engine.getPositionEval() < -(Engine.INFINITY - 1000));
 	}
 	
 /*	public void testTwinBishopMate()

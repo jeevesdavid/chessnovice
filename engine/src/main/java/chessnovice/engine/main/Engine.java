@@ -40,7 +40,8 @@ public class Engine {
 	private static float positionEval = INVALID;
 	private static float positionDepth = 0;
 	private static List<Move> globalPvMoves = new ArrayList<>();
-	private static boolean stopSearch = false;
+	private static final Object SLEEP_LOCK = new Object();
+	private static volatile boolean stopSearch = false;
 	private static boolean iterativeDeepening = true;
 	//private static String[] openingMoves = new String[]{"e2e4","e2e4","e2e4","e2e4","e2e4","e2e4","e2e4"};
 	private static String[] openingMoves = new String[]{"d2d4","e2e4","c2c4","g1f3","b1c3","e2e3","d2d3"};
@@ -281,6 +282,11 @@ public class Engine {
 	public static void setStopSearch(boolean stopSearch) {
 		logger.info("stopSearch set to "+stopSearch);
 		Engine.stopSearch = stopSearch;
+		if(stopSearch){
+			synchronized (SLEEP_LOCK) {
+				SLEEP_LOCK.notifyAll();
+			}
+		}
 	}
 	
 	
@@ -490,7 +496,7 @@ public class Engine {
 	}
 	
 	public static Move getEngineMove(final long millis){
-
+		setStopSearch(false);
 		Thread thread = new Thread(new Runnable() {
 			
 			@Override
@@ -500,12 +506,14 @@ public class Engine {
 			}
 		});
 		thread.start();
-		if(millis>=0){
+		if(millis>0){
 			try {
-				Thread.sleep(millis);
+				synchronized (SLEEP_LOCK) {
+					if(!stopSearch){
+						SLEEP_LOCK.wait(millis);
+					}
+				}
 			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
 				logger.error("getEngineMove() - Thread interrupted ",e);
 			}
 			Engine.setStopSearch(true);
@@ -529,6 +537,10 @@ public class Engine {
 	
 	public static void setTimePerMove(long timePerMove) {
 		Engine.timePerMove = timePerMove;
+	}
+
+	public static long getTimePerMove() {
+		return timePerMove;
 	}
 	
 	public static void setIterativeDeepening(boolean iterativeDeepening) {

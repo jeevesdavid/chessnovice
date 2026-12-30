@@ -40,6 +40,15 @@ public class WorkerThread extends Thread {
 			case SETBOARD:
 				Engine.setBoard(command.getCommandParam());
 				break;
+			case ST:
+				long seconds = Long.parseLong(command.getCommandParam().trim());
+				long millis = Math.max(1000L, (seconds - 2) * 1000L);
+				Engine.setTimePerMove(millis);
+				logger.info("timePerMove set to " + millis + " ms from st " + seconds);
+				break;
+			case MOVENOW:
+				Engine.setStopSearch(true);
+				break;
 			default:
 				if(Move.isValidMove(command.getCommand())){
 					Engine.move(command.getCommand());

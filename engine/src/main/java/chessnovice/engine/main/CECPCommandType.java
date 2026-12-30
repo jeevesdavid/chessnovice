@@ -11,6 +11,7 @@ public enum CECPCommandType {
 	GO("go"),
 	DRAW("draw"),
 	SETBOARD("setboard"),
+	ST("st "),
 	MOVENOW("?"),
 	NONE("");
 	
