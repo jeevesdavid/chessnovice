@@ -373,13 +373,15 @@ public class Engine {
 				// this is to differentiate between a illegal and a move which leads to mate
 				if(tempEval == -INVALID){
 					tempEval = -INFINITY;
-					
-				}	
-				// this is to make shorter mate preferable
-/*				if(tempEval >= INFINITY){
-					tempEval = tempEval-1;
-					
-				}	*/				
+				}
+				else if(tempEval != INVALID && tempEval > INFINITY - 1000){
+					// prefer shorter mates
+					tempEval = tempEval - 1;
+				}
+				else if(tempEval < -(INFINITY - 1000)){
+					// delay getting mated as long as possible
+					tempEval = tempEval + 1;
+				}				
 				if(noValidMoves && (moveIndex == moveCount) && !board.isInCheck()){
 					// this is the last move and we stil have no valid move
 					//  so flag a stalemate if king is not in check
