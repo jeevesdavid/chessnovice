@@ -29,6 +29,7 @@ public class Engine {
 	public static final float INVALID=999999999;
 	
 	private static final Random RANDOM = new Random();
+	private static final double SOFT_TIME_LIMIT_RATIO = 0.6;
 	private static final TranspositionTable TT = new TranspositionTable();
 	private static int commandsInProgress = 0;
 	private static boolean forceMode = false;
@@ -222,13 +223,50 @@ public class Engine {
 	
 
 	
+	private static List<Move> getLegalMoves() {
+		List<Move> pseudoLegal = board.getValidMoves();
+		List<Move> legal = new ArrayList<>();
+		for (Move move : pseudoLegal) {
+			board.move(move);
+			boolean leavesKingInCheck = false;
+			for (Move reply : board.getCaptures()) {
+				if (reply.getCapturedPiece() != null && reply.getCapturedPiece().getPieceType().equals(PieceType.k)) {
+					leavesKingInCheck = true;
+					break;
+				}
+			}
+			if (!leavesKingInCheck) {
+				legal.add(move);
+			}
+			board.undoMove();
+		}
+		return legal;
+	}
+
 	public static float search(int ply){
+		return search(ply, 0);
+	}
+
+	public static float search(int ply, long maxMillis){
 		int moveListIndex = board.getMoveListIndex();
 		Move lastBestMove = null;
+		long startTime = System.currentTimeMillis();
 		try {
 			setStopSearch(false);
 			Engine.positionEval= INVALID;
 			Engine.positionDepth = 0;
+
+			List<Move> legalMoves = getLegalMoves();
+			if (maxMillis > 0 && legalMoves.size() == 1) {
+				Move onlyMove = legalMoves.get(0);
+				Engine.bestMove = onlyMove;
+				Engine.positionDepth = 0;
+				globalPvMoves = new ArrayList<>();
+				globalPvMoves.add(onlyMove);
+				logger.info("Only one legal move found, playing immediately: " + onlyMove.getMoveString());
+				return Engine.positionEval;
+			}
+
 			int startply = ply;
 			if(iterativeDeepening){
 				startply = 1;
@@ -251,6 +289,16 @@ public class Engine {
 				globalPvMoves = temp;
 				logger.info("PV at ply "+i+" "+bm+" : "+globalPvMoves.toString());
 				logger.info("best move at ply "+i+" "+bm+" : "+positionEval);
+
+				if (Engine.bestMove != null && Engine.positionEval >= INFINITY - i) {
+					logger.info("search() - winning forced mate found at ply " + i + ", stopping early");
+					break;
+				}
+				long elapsed = System.currentTimeMillis() - startTime;
+				if (i < ply && maxMillis > 0 && elapsed >= maxMillis * SOFT_TIME_LIMIT_RATIO) {
+					logger.info("search() - soft time limit (60%) reached after ply " + i + " (" + elapsed + " / " + maxMillis + " ms), stopping early");
+					break;
+				}
 			}
 			
 			logger.info("search() - search ended normally at ply  "+ply);
@@ -501,7 +549,7 @@ public class Engine {
 			
 			@Override
 			public void run() {
-				Engine.search(ply);
+				Engine.search(ply, millis);
 
 			}
 		});

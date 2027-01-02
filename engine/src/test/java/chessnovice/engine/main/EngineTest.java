@@ -206,6 +206,39 @@ public class EngineTest extends TestCase{
     	assertNotNull(Engine.getBestMove());
 
     	
+    }
+
+    public void testSingleLegalMoveStopsImmediately()
+    {
+    	// Black king on a8 has only one legal move: a8a7
+    	String fen = "k7/8/1R6/8/8/8/8/7K b - - 0 1";
+    	Engine.setBoard(fen);
+    	Engine.setIterativeDeepening(true);
+    	Engine.search(7, 5000);
+    	assertNotNull(Engine.getBestMove());
+    	assertEquals("a8a7", Engine.getBestMove().getMoveString());
+    	assertEquals(0f, Engine.getPositionDepth());
+    }
+
+    public void testWinningMateStopsEarly()
+    {
+    	// White has mate in 1 (e.g. f7g7#)
+    	String fen = "6k1/5Q2/6K1/8/8/8/8/8 w - - 0 1";
+    	Engine.setBoard(fen);
+    	Engine.setIterativeDeepening(true);
+    	Engine.search(7, 0);
+    	assertNotNull(Engine.getBestMove());
+    	assertTrue("Expected winning mate eval, got " + Engine.getPositionEval(), Engine.getPositionEval() >= Engine.INFINITY - 7);
+    	assertTrue("Expected search to stop before ply 7, stopped at " + Engine.getPositionDepth(), Engine.getPositionDepth() < 7);
+    }
+
+    public void testSoftTimeLimitStopsEarly()
+    {
+    	Engine.newGame();
+    	Engine.setIterativeDeepening(true);
+    	Engine.search(11, 1);
+    	assertNotNull(Engine.getBestMove());
+    	assertTrue("Expected soft time limit to stop before ply 11, stopped at " + Engine.getPositionDepth(), Engine.getPositionDepth() < 11);
     }   
 
     
